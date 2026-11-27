@@ -1,0 +1,44 @@
+{
+  "address": "0x42",
+  "name": "counter",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "initialize",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": ["&signer"],
+      "return": []
+    },
+    {
+      "name": "increment",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": ["&signer"],
+      "return": []
+    },
+    {
+      "name": "current",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": ["address"],
+      "return": ["u64"]
+    }
+  ],
+  "structs": [
+    {
+      "name": "Counter",
+      "is_native": false,
+      "is_event": false,
+      "abilities": ["key"],
+      "generic_type_params": [],
+      "fields": [{"name": "value", "type": "u64"}]
+    }
+  ]
+}

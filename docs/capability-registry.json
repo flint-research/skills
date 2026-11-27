@@ -179,6 +179,55 @@
           "output": "A validated report and portable evidence, findings and claims records."
         }
       ]
+    },
+    {
+      "id": "flint-move-audit",
+      "package_name": "flint-move-audit",
+      "category": "auditing",
+      "path": "auditing/move-audit",
+      "dependencies": [],
+      "capabilities": [
+        {
+          "id": "move-audit.move-review",
+          "purpose": "A scoped Move audit with reviewed findings, remediations and coverage gaps.",
+          "skill": "auditing/move-audit/skills/move-review/SKILL.md",
+          "routing_description": "Review an authorized local Sui or Aptos Move package end to end. Use for scoped Move authority, resource, object and interface review. Route other chains to their respective audit packages.",
+          "inputs": "An authorized Move package, chain dialect, optional local ABI exports and Move.toml, and intended security properties.",
+          "output": "A scoped Move audit with reviewed findings, remediations and coverage gaps."
+        },
+        {
+          "id": "move-audit.move-authority",
+          "purpose": "A source-linked authority map with entry points, required authorities, upgrade controls and unresolved custody evidence.",
+          "skill": "auditing/move-audit/skills/move-authority/SKILL.md",
+          "routing_description": "Map entry visibility, signer parameters, capability custody, object authority and upgrade authorization for scoped Sui or Aptos Move. Use for authorization review of local source. Route historical transaction tracing to Blockchain Forensics.",
+          "inputs": "Local Move source and the expected roles, trusted package identities, object ownership modes or signer relationships.",
+          "output": "A source-linked authority map with entry points, required authorities, upgrade controls and unresolved custody evidence."
+        },
+        {
+          "id": "move-audit.move-resource-model",
+          "purpose": "A layout and lifecycle record with serialization assumptions, accounting properties and source evidence.",
+          "skill": "auditing/move-audit/skills/move-resource-model/SKILL.md",
+          "routing_description": "Review abilities, resource and object layouts, storage transitions, and asset accounting in authorized Move modules. Use for Sui object or Aptos resource analysis. Route market analysis and historical balances separately.",
+          "inputs": "Scoped Move modules, intended resource or object lifecycle, and available ABI type declarations.",
+          "output": "A layout and lifecycle record with serialization assumptions, accounting properties and source evidence."
+        },
+        {
+          "id": "move-audit.move-diff",
+          "purpose": "Evidence-linked changes and an assessment of compatibility risks, migration needs and coverage gaps.",
+          "skill": "auditing/move-audit/skills/move-diff/SKILL.md",
+          "routing_description": "Compare two authorized revisions of the same Sui or Aptos Move package for changed functions, layouts, abilities, friends and manifest declarations. Use for local interface or upgrade review. Route cross-chain provenance to the appropriate domain.",
+          "inputs": "Two local versions of the same dialect with scoped source modules, local ABI exports, or both.",
+          "output": "Evidence-linked changes and an assessment of compatibility risks, migration needs and coverage gaps."
+        },
+        {
+          "id": "move-audit.move-verify",
+          "purpose": "A validated Move report and portable evidence and claim records.",
+          "skill": "auditing/move-audit/skills/move-verify/SKILL.md",
+          "routing_description": "Independently review and render findings for authorized Sui or Aptos Move source. Use for exact citations, hashes, verdict, reviewer rationale and remediation. Route an initial full-package review to Move Review.",
+          "inputs": "The authorized source revision, scoped finding records and optional supplied protective regression outcomes.",
+          "output": "A validated Move report and portable evidence and claim records."
+        }
+      ]
     }
   ]
 }

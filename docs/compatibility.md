@@ -23,3 +23,7 @@ The Solana v1 evidence and claim records use their own schema and taxonomy. The 
 ## TON Audit
 
 `flint-ton-audit` runs as a standalone Python 3.11+ package with five skills. The CLI recognizes common Tact, Tolk, and FunC source declarations and accepts TON Core/Tact ABI or Tolk ABI schema 1.0 JSON. Source facts are lexical and native layouts, generated code and TVM behavior require separate confirmation. Interactive host installation, Windows, and model evaluations are unverified.
+
+## Move Audit
+
+`flint-move-audit` is a standalone Python 3.11+ package for Sui and Aptos dialects. The CLI reads lexical Move source, supplied Move.toml, Aptos REST module ABI JSON, or legacy Sui normalized module exports. Modern Sui gRPC and GraphQL signature shapes, VM execution, interactive host installation, Windows, and comparative model evaluation remain unverified.

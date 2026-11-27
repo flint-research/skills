@@ -1,0 +1,18 @@
+{
+  "name": "flint-move-audit",
+  "version": "0.1.0",
+  "description": "Offline defensive auditing for Sui and Aptos Move source and local ABI exports, with authority, layout and evidence review.",
+  "author": {
+    "name": "Flint Research",
+    "url": "https://github.com/flint-research"
+  },
+  "homepage": "https://github.com/flint-research/skills/tree/main/auditing/move-audit",
+  "repository": "https://github.com/flint-research/skills",
+  "license": "MIT",
+  "keywords": [
+    "move",
+    "sui",
+    "aptos",
+    "audit"
+  ]
+}
