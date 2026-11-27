@@ -1,0 +1,18 @@
+{
+  "name": "swarmsec-audit",
+  "version": "0.2.0",
+  "description": "Defensive review for scoped Solidity and EVM projects, with evidence validation and offline reporting.",
+  "author": {
+    "name": "Flint Research",
+    "url": "https://github.com/flint-research"
+  },
+  "homepage": "https://github.com/flint-research/skills/tree/main/auditing/evm-audit",
+  "repository": "https://github.com/flint-research/skills",
+  "license": "MIT",
+  "keywords": [
+    "solidity",
+    "evm",
+    "defi",
+    "audit"
+  ]
+}

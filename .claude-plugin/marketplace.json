@@ -1,0 +1,14 @@
+{
+  "name": "flint-research",
+  "owner": {
+    "name": "Flint Research"
+  },
+  "plugins": [
+    {
+      "name": "swarmsec-audit",
+      "source": "./auditing/evm-audit",
+      "description": "Defensive review for scoped Solidity and EVM projects, with evidence validation and offline reporting.",
+      "category": "security"
+    }
+  ]
+}

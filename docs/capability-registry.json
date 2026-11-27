@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "plugins": [
+    {
+      "id": "flint-evm-audit",
+      "package_name": "swarmsec-audit",
+      "category": "auditing",
+      "path": "auditing/evm-audit",
+      "dependencies": [],
+      "capabilities": [
+        {
+          "id": "evm-audit.audit",
+          "purpose": "Orchestrate scoped contract review and independent finding verification.",
+          "skill": "auditing/evm-audit/skills/audit/SKILL.md",
+          "routing_description": "Review an authorized local Solidity or EVM codebase across contracts. Use for a full scoped source review that needs evidence, mitigations, and coverage. Route narrow DeFi, change-only, bytecode, and existing-report requests to the corresponding specialized skill.",
+          "inputs": "A local checkout, authorized Solidity scope, and revision. Record the compiler version and supplied artifacts when available.",
+          "output": "A scoped report with substantiated issues, unresolved hypotheses, rejected claims and coverage. Name the smallest remediation and a protective regression assertion for each supported issue."
+        },
+        {
+          "id": "evm-audit.defi-audit",
+          "purpose": "Analyze accounting, solvency, economic assumptions and oracle dependencies.",
+          "skill": "auditing/evm-audit/skills/defi-audit/SKILL.md",
+          "routing_description": "Review authorized Solidity DeFi accounting, solvency, rounding, oracle and liquidation assumptions. Use for local protocol implementation and supplied designs. Send token-market due diligence or transfer tracing to their own domains.",
+          "inputs": "Scoped Solidity and intended economic rules, including asset units, decimal conventions, supported assets and oracle assumptions.",
+          "output": "An accounting and dependency map, cited exceptions, affected guarantees and proposed controls. Specify the configuration and units behind each conclusion."
+        },
+        {
+          "id": "evm-audit.attack-surface",
+          "purpose": "Inventory entry points, privileges, external calls and proxy relationships.",
+          "skill": "auditing/evm-audit/skills/attack-surface/SKILL.md",
+          "routing_description": "Inventory externally reachable entry points, roles, external call boundaries and proxies in authorized local Solidity. Use for a contract surface map before an audit. Send requests for protocol tracing or external scanning to the appropriate domain.",
+          "inputs": "Scoped local Solidity files and any supplied ABI, deployment mapping or role configuration.",
+          "output": "An entry-point and trust-boundary inventory with source references, authorization assumptions and gaps. Escalate issues to verify."
+        },
+        {
+          "id": "evm-audit.invariants",
+          "purpose": "Specify and optionally test behavioral invariants in isolated fixtures.",
+          "skill": "auditing/evm-audit/skills/invariants/SKILL.md",
+          "routing_description": "Specify defensive behavioral invariants for authorized Solidity code or review results of supplied local regression tests. Use for accounting, access-control, state-transition, and upgrade properties. Route mathematical proof requests to Formal Verification.",
+          "inputs": "Bounded local code and intended behaviors. If supplied, include results of tests from an authorized offline environment.",
+          "output": "A property table with predicates, assumptions, protective regression assertions, observed outcomes and remaining coverage gaps."
+        },
+        {
+          "id": "evm-audit.verify",
+          "purpose": "Falsify or substantiate an individual finding.",
+          "skill": "auditing/evm-audit/skills/verify/SKILL.md",
+          "routing_description": "Independently check a specific defensive finding against authorized Solidity source, the intended guarantee, and supplied evidence. Use for claim review and confidence decisions. Use audit for whole-project review or audit-quality-review for a supplied report.",
+          "inputs": "One finding record, authorized local source, intended guarantee, and any independent review or tool records.",
+          "output": "A v1 finding with a clear verdict, reviewer rationale, cited evidence and remediation. Record what remains unknown."
+        },
+        {
+          "id": "evm-audit.diff-audit",
+          "purpose": "Review changes including storage layouts and impacted unchanged callers.",
+          "skill": "auditing/evm-audit/skills/diff-audit/SKILL.md",
+          "routing_description": "Review a local Solidity Git change and related unchanged callers, with optional compiler storage layouts. Use for pull request diffs and EVM upgrade comparisons. Use audit for whole-project review or bytecode-review for runtime artifacts.",
+          "inputs": "Authorized local Git root, revision range, and optional storage-layout artifacts at both revisions.",
+          "output": "A change-scoped report with attributed findings, review of impacted callers, storage-layout differences and explicit gaps."
+        },
+        {
+          "id": "evm-audit.report",
+          "purpose": "Render validated audit findings and coverage.",
+          "skill": "auditing/evm-audit/skills/report/SKILL.md",
+          "routing_description": "Validate and render a completed local Solidity audit run into legacy v1 Markdown and JSON reports and evidence records. Use for audit-run output or drafts. Use audit-quality-review for an existing supplied report.",
+          "inputs": "An audit run with scoped source and v1 finding records, plus a caller-selected source root for custom output locations.",
+          "output": "`report.md`, `report.json`, `evidence.jsonl`, and `claims.json` in the run directory."
+        },
+        {
+          "id": "evm-audit.bytecode-review",
+          "purpose": "Compare authorized bytecode/build artifacts and flag unverifiable source assumptions.",
+          "skill": "auditing/evm-audit/skills/bytecode-review/SKILL.md",
+          "routing_description": "Compare supplied local EVM deployed runtime hex against a Solidity build artifact or solc standard JSON output. Use for byte comparison and artifact provenance review. Use diff-audit for source changes or storage comparisons.",
+          "inputs": "A local Foundry-style artifact or Solidity standard JSON output and a separate file containing supplied deployed runtime hex.",
+          "output": "JSON comparing local runtimes with a provenance summary. A match establishes equality of the supplied bytes only."
+        },
+        {
+          "id": "evm-audit.audit-quality-review",
+          "purpose": "Check supplied audit reports against actual cited source and scope.",
+          "skill": "auditing/evm-audit/skills/audit-quality-review/SKILL.md",
+          "routing_description": "Check a supplied Solidity audit report for v1 schema, source citations, scope, duplicate claims, verdict and severity rationale. Use with a local authorized source revision. Send a fresh code review to audit.",
+          "inputs": "A v1 report JSON and the matching authorized local Solidity checkout. Preserve any original review notes separately.",
+          "output": "A report quality assessment with corroborated citations, disagreements, duplication candidates and unresolved evidence gaps."
+        }
+      ]
+    }
+  ]
+}
