@@ -130,6 +130,55 @@
           "output": "A validated audit run with report, claim and evidence records."
         }
       ]
+    },
+    {
+      "id": "flint-ton-audit",
+      "package_name": "flint-ton-audit",
+      "category": "auditing",
+      "path": "auditing/ton-audit",
+      "dependencies": [],
+      "capabilities": [
+        {
+          "id": "ton-audit.ton-review",
+          "purpose": "A source-cited TON audit with reviewed claims and documented coverage.",
+          "skill": "auditing/ton-audit/skills/ton-review/SKILL.md",
+          "routing_description": "Review an authorized local TON contract written in Tact, Tolk, or FunC. Use for scoped TON message, state, and authority review. Route Solidity and Solana source to their chain-specific audit plugins.",
+          "inputs": "Local TON contract source, optional ABI, compiler information, and intended contract guarantees.",
+          "output": "A source-cited TON audit with reviewed claims and documented coverage."
+        },
+        {
+          "id": "ton-audit.ton-message-flow",
+          "purpose": "A source-backed message and action inventory with sender assumptions, failure handling and coverage gaps.",
+          "skill": "auditing/ton-audit/skills/ton-message-flow/SKILL.md",
+          "routing_description": "Review internal, external, and bounced message handling in authorized TON source. Use for sender authorization, replay guards, value, and action-phase send modes. Route historical transaction tracing to Blockchain Forensics.",
+          "inputs": "Scoped Tact, Tolk, or FunC source, plus the intended senders, message formats and value behavior.",
+          "output": "A source-backed message and action inventory with sender assumptions, failure handling and coverage gaps."
+        },
+        {
+          "id": "ton-audit.ton-state-model",
+          "purpose": "A state and layout map with protective properties, authority checks, and explicit encoding limitations.",
+          "skill": "auditing/ton-audit/skills/ton-state-model/SKILL.md",
+          "routing_description": "Map TON contract storage, cell layouts, serialization, lifecycle, and value accounting in an authorized workspace. Use for state and upgrade review. Route historical chain state or balance reconstruction to Blockchain Forensics.",
+          "inputs": "Local TON source, expected invariants and any supplied compiler ABI or serialized layout description.",
+          "output": "A state and layout map with protective properties, authority checks, and explicit encoding limitations."
+        },
+        {
+          "id": "ton-audit.ton-diff",
+          "purpose": "Evidence-linked declaration differences with manual compatibility and migration conclusions identified.",
+          "skill": "auditing/ton-audit/skills/ton-diff/SKILL.md",
+          "routing_description": "Compare two authorized TON revisions for receiver, send, getter, message-tag, and serialized layout changes. Use for local TON interface and upgrade review. Route bytecode-only analyses and other chains separately.",
+          "inputs": "Two authorized local versions with matching ABI families, TON source on both sides, or both.",
+          "output": "Evidence-linked declaration differences with manual compatibility and migration conclusions identified."
+        },
+        {
+          "id": "ton-audit.ton-verify",
+          "purpose": "A validated report and portable evidence, findings and claims records.",
+          "skill": "auditing/ton-audit/skills/ton-verify/SKILL.md",
+          "routing_description": "Independently verify and render findings for authorized TON source. Use for exact source citations, evidence digests, reviewer decisions, and remediation. Route new whole-contract review to TON Review.",
+          "inputs": "The matching source revision, scoped findings, and optional pre-existing protective regression results.",
+          "output": "A validated report and portable evidence, findings and claims records."
+        }
+      ]
     }
   ]
 }

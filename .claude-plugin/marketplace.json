@@ -15,6 +15,12 @@
       "source": "./auditing/solana-audit",
       "description": "Offline defensive review of scoped Solana Rust programs and Anchor artifacts, with account, CPI, interface and evidence workflows.",
       "category": "security"
+    },
+    {
+      "name": "flint-ton-audit",
+      "source": "./auditing/ton-audit",
+      "description": "Offline defensive review of TON contracts and supplied ABIs, covering messages, storage, interface changes, and findings.",
+      "category": "security"
     }
   ]
 }

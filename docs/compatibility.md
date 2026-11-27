@@ -19,3 +19,7 @@ The catalogs follow the documented host manifest formats. CLI and isolated packa
 `flint-solana-audit` is listed in both repository catalogs. Its five workflows and Python 3.11+ helper run from a standalone package. The helper ingests current and legacy Anchor IDL flag names, supplied Cargo metadata v1 or Cargo.lock formats 2–4, and lexical Rust source. Native Solana dispatch and compiler-expanded account semantics require manual review. No build, validator or RPC access is needed.
 
 The Solana v1 evidence and claim records use their own schema and taxonomy. The EVM v1 report contract remains specific to the EVM package. Interactive host installation, Windows and comparative model evaluations for Solana are unverified.
+
+## TON Audit
+
+`flint-ton-audit` runs as a standalone Python 3.11+ package with five skills. The CLI recognizes common Tact, Tolk, and FunC source declarations and accepts TON Core/Tact ABI or Tolk ABI schema 1.0 JSON. Source facts are lexical and native layouts, generated code and TVM behavior require separate confirmation. Interactive host installation, Windows, and model evaluations are unverified.

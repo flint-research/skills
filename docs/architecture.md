@@ -4,9 +4,9 @@ Each shipped plugin owns one capability family and packages all of its runtime r
 
 | Category | Shipped | Planned |
 |---|---|---|
-| `auditing/` | [EVM Audit](../auditing/evm-audit/), [Solana Audit](../auditing/solana-audit/) | secure-architecture, cryptography-review, formal-verification, api-security, cloud-security, privacy-review |
+| `auditing/` | [EVM Audit](../auditing/evm-audit/), [Solana Audit](../auditing/solana-audit/), [TON Audit](../auditing/ton-audit/) | secure-architecture, cryptography-review, formal-verification, api-security, cloud-security, privacy-review |
 | `forensics/` | — | blockchain-forensics, digital-forensics, osint, incident-response, token-intelligence |
 | `intelligence/` | — | threat-intelligence, vulnerability-research, security-research |
 | `security/` | — | agent-security, supply-chain-security, detection-engineering, malware-analysis |
 
-The shared evidence library is planned under `shared/evidence-core/`. Both audit packages bundle their own offline data handling and v1 evidence exporters. Other plugins and shared packages are added when their runtime and user-facing documentation are ready.
+The shared evidence library is planned under `shared/evidence-core/`. The audit packages bundle their own offline data handling and v1 evidence exporters. Other plugins and shared packages are added when their runtime and user-facing documentation are ready.

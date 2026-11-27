@@ -1,0 +1,19 @@
+{
+  "name": "flint-ton-audit",
+  "version": "0.1.0",
+  "description": "Offline defensive review of TON contracts and supplied ABIs, covering messages, storage, interface changes, and findings.",
+  "author": {
+    "name": "Flint Research",
+    "url": "https://github.com/flint-research"
+  },
+  "homepage": "https://github.com/flint-research/skills/tree/main/auditing/ton-audit",
+  "repository": "https://github.com/flint-research/skills",
+  "license": "MIT",
+  "keywords": [
+    "ton",
+    "tact",
+    "tolk",
+    "func",
+    "audit"
+  ]
+}
