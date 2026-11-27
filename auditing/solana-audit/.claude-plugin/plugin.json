@@ -1,0 +1,18 @@
+{
+  "name": "flint-solana-audit",
+  "version": "0.1.0",
+  "description": "Offline defensive review of scoped Solana Rust programs and Anchor artifacts, with account, CPI, interface and evidence workflows.",
+  "author": {
+    "name": "Flint Research",
+    "url": "https://github.com/flint-research"
+  },
+  "homepage": "https://github.com/flint-research/skills/tree/main/auditing/solana-audit",
+  "repository": "https://github.com/flint-research/skills",
+  "license": "MIT",
+  "keywords": [
+    "solana",
+    "anchor",
+    "rust",
+    "audit"
+  ]
+}

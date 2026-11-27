@@ -1,0 +1,30 @@
+{
+  "address": "11111111111111111111111111111111",
+  "metadata": {
+    "name": "review_example",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "check_counter",
+      "accounts": [
+        {"name": "authority", "signer": true},
+        {"name": "counter"}
+      ],
+      "args": []
+    }
+  ],
+  "types": [
+    {
+      "name": "Counter",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {"name": "authority", "type": "pubkey"},
+          {"name": "count", "type": "u64"}
+        ]
+      }
+    }
+  ]
+}

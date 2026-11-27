@@ -13,3 +13,9 @@ The existing `swarmsec-audit` package name and seven skill names are preserved. 
 The standalone `run`, `sandbox`, `tools` and `contractmap` CLI entry points are absent in this package. Review uses supplied source, build artifacts, and static-analysis exports. Slither and ContractMap exports can be imported as leads. Reproduced verdicts in existing records need a successful referenced tool record and independent review, with the method and provenance documented.
 
 The catalogs follow the documented host manifest formats. CLI and isolated package checks ran on Linux. Interactive Claude Code and ChatGPT installation, Windows, OpenCode, and model evaluation remain unverified.
+
+## Solana Audit
+
+`flint-solana-audit` is listed in both repository catalogs. Its five workflows and Python 3.11+ helper run from a standalone package. The helper ingests current and legacy Anchor IDL flag names, supplied Cargo metadata v1 or Cargo.lock formats 2–4, and lexical Rust source. Native Solana dispatch and compiler-expanded account semantics require manual review. No build, validator or RPC access is needed.
+
+The Solana v1 evidence and claim records use their own schema and taxonomy. The EVM v1 report contract remains specific to the EVM package. Interactive host installation, Windows and comparative model evaluations for Solana are unverified.

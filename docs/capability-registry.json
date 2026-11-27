@@ -81,6 +81,55 @@
           "output": "A report quality assessment with corroborated citations, disagreements, duplication candidates and unresolved evidence gaps."
         }
       ]
+    },
+    {
+      "id": "flint-solana-audit",
+      "package_name": "flint-solana-audit",
+      "category": "auditing",
+      "path": "auditing/solana-audit",
+      "dependencies": [],
+      "capabilities": [
+        {
+          "id": "solana-audit.solana-review",
+          "purpose": "Scoped review with evidence-linked findings, protective controls and coverage gaps.",
+          "skill": "auditing/solana-audit/skills/solana-review/SKILL.md",
+          "routing_description": "Review an authorized local Solana Rust or Anchor program end to end. Use for scoped instruction, account, state and dependency review. Route Solidity to EVM Audit and general system design to Secure Architecture.",
+          "inputs": "Local Solana Rust scope and any supplied Anchor IDL, Cargo lockfile or metadata, runtime version, and documented guarantees.",
+          "output": "Scoped review with evidence-linked findings, protective controls and coverage gaps."
+        },
+        {
+          "id": "solana-audit.account-model",
+          "purpose": "An account graph with declaration differences, evidence IDs and open questions about effective constraints.",
+          "skill": "auditing/solana-audit/skills/account-model/SKILL.md",
+          "routing_description": "Map account order, ownership checks, signer and writable declarations, authorities, and PDA seed metadata for authorized Solana instructions. Use when the user needs an account model, not transaction tracing or account balance analysis.",
+          "inputs": "A scoped Solana Rust program or supplied Anchor IDL, plus the intended address and authority relationships when available.",
+          "output": "An account graph with declaration differences, evidence IDs and open questions about effective constraints."
+        },
+        {
+          "id": "solana-audit.cpi-review",
+          "purpose": "A list of CPI boundaries with validated target identity assumptions, privileges, token semantics, evidence and coverage gaps.",
+          "skill": "auditing/solana-audit/skills/cpi-review/SKILL.md",
+          "routing_description": "Review CPI trust boundaries for authorized Solana Rust code. Use for program identity, forwarded writable accounts, signer scope, and SPL Token or Token-2022 integration. Route historical transfers to Blockchain Forensics.",
+          "inputs": "Authorized Solana source, relevant interfaces and supplied dependency, token and deployment configuration.",
+          "output": "A list of CPI boundaries with validated target identity assumptions, privileges, token semantics, evidence and coverage gaps."
+        },
+        {
+          "id": "solana-audit.solana-diff",
+          "purpose": "Evidence-linked declaration differences and an assessment of compatibility risks and missing deployment or migration evidence.",
+          "skill": "auditing/solana-audit/skills/solana-diff/SKILL.md",
+          "routing_description": "Compare two authorized Solana revisions for instruction, account order, signer, writable, PDA, and serialized layout changes. Use for Anchor interface and upgrade review. Route full reviews to Solana Review and EVM changes to EVM Audit.",
+          "inputs": "Two local revisions with corresponding Anchor IDLs and optional matching Rust source.",
+          "output": "Evidence-linked declaration differences and an assessment of compatibility risks and missing deployment or migration evidence."
+        },
+        {
+          "id": "solana-audit.solana-verify",
+          "purpose": "A validated audit run with report, claim and evidence records.",
+          "skill": "auditing/solana-audit/skills/solana-verify/SKILL.md",
+          "routing_description": "Independently assess and render a specific authorized Solana finding or finding set. Use for source span, digest, reviewer rationale, remediation and evidence review. Route new source-wide review to Solana Review.",
+          "inputs": "The authorized Rust revision, source-backed claim records and optional supplied protective regression outcomes.",
+          "output": "A validated audit run with report, claim and evidence records."
+        }
+      ]
     }
   ]
 }
