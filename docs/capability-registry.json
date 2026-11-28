@@ -228,6 +228,47 @@
           "output": "A validated Move report and portable evidence and claim records."
         }
       ]
+    },
+    {
+      "id": "flint-privacy-review",
+      "package_name": "flint-privacy-review",
+      "category": "auditing",
+      "path": "auditing/privacy-review",
+      "dependencies": [],
+      "capabilities": [
+        {
+          "id": "privacy-review.data-inventory",
+          "purpose": "A category-only inventory with evidence, unknown classifications and coverage gaps.",
+          "skill": "auditing/privacy-review/skills/data-inventory/SKILL.md",
+          "routing_description": "Classify personal-data categories, purposes and stores from authorized schemas and data inventories. Use for privacy engineering inventories or aggregate checks of synthetic samples. Route live extraction, individual profiling and identity resolution outside this workflow.",
+          "inputs": "A scoped data inventory or schema, declared systems and purposes, and optional synthetic or redacted samples.",
+          "output": "A category-only inventory with evidence, unknown classifications and coverage gaps."
+        },
+        {
+          "id": "privacy-review.privacy-flow-review",
+          "purpose": "An evidence-linked flow map, retention matrix and list of missing lifecycle declarations.",
+          "skill": "auditing/privacy-review/skills/privacy-flow-review/SKILL.md",
+          "routing_description": "Map personal-data transfers, storage, retention and deletion paths from authorized architecture and policy metadata. Use for privacy engineering review of processors, copies and downstream reach. Route API authorization and cloud IAM implementation reviews to their own audits.",
+          "inputs": "A data inventory, declared processing flows, recipient roles and available retention or deletion policies.",
+          "output": "An evidence-linked flow map, retention matrix and list of missing lifecycle declarations."
+        },
+        {
+          "id": "privacy-review.minimization-review",
+          "purpose": "Evidence-linked minimization observations with unresolved purpose and scope questions.",
+          "skill": "auditing/privacy-review/skills/minimization-review/SKILL.md",
+          "routing_description": "Compare declared personal-data collection, access, logging and transfers against purpose-specific field allowlists. Use for engineering review of data necessity or scope. Route legal basis decisions and individual consent determinations for separate assessment.",
+          "inputs": "Declared dataset fields and categories, purpose-specific allowlists, and collection, flow or access metadata.",
+          "output": "Evidence-linked minimization observations with unresolved purpose and scope questions."
+        },
+        {
+          "id": "privacy-review.privacy-controls",
+          "purpose": "A control checklist and proposed synthetic checks tied to evidence and scope.",
+          "skill": "auditing/privacy-review/skills/privacy-controls/SKILL.md",
+          "routing_description": "Recommend and verify privacy engineering controls for scoped data processing, minimization, retention or deletion findings. Use for remediation checklists and synthetic verification plans. Route compliance certification and live data changes outside this workflow.",
+          "inputs": "A reviewed privacy inventory, evidence-linked observations and intended control behavior.",
+          "output": "A control checklist and proposed synthetic checks tied to evidence and scope."
+        }
+      ]
     }
   ]
 }

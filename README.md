@@ -8,9 +8,10 @@ A catalog of defensive security plugins.
 | [Solana Audit](auditing/solana-audit/) | `flint-solana-audit` |
 | [TON Audit](auditing/ton-audit/) | `flint-ton-audit` |
 | [Move Audit](auditing/move-audit/) | `flint-move-audit` |
+| [Privacy Review](auditing/privacy-review/) | `flint-privacy-review` |
 
 - **Codex** — register the repository with `codex plugin marketplace add flint-research/skills` and select your package from the Flint Research marketplace.
 - **Claude Code** — run `/plugin marketplace add flint-research/skills`, then use `/plugin install <catalog-name>@flint-research` with a name from the table.
-- **Local CLI** — see the [EVM](auditing/evm-audit/#local-cli), [Solana](auditing/solana-audit/#local-cli), [TON](auditing/ton-audit/#local-cli), or [Move](auditing/move-audit/#local-cli) CLI instructions.
+- **Local CLI** — see the [EVM](auditing/evm-audit/#local-cli), [Solana](auditing/solana-audit/#local-cli), [TON](auditing/ton-audit/#local-cli), [Move](auditing/move-audit/#local-cli), or [Privacy Review](auditing/privacy-review/#local-cli) CLI instructions.
 
 See the [repository architecture](docs/architecture.md), [capability registry](docs/capability-registry.json), and [compatibility notes](docs/compatibility.md).

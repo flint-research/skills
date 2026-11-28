@@ -4,7 +4,7 @@ Each shipped plugin owns one capability family and packages all of its runtime r
 
 | Category | Shipped | Planned |
 |---|---|---|
-| `auditing/` | [EVM Audit](../auditing/evm-audit/), [Solana Audit](../auditing/solana-audit/), [TON Audit](../auditing/ton-audit/), [Move Audit](../auditing/move-audit/) | secure-architecture, cryptography-review, formal-verification, api-security, cloud-security, privacy-review |
+| `auditing/` | [EVM Audit](../auditing/evm-audit/), [Solana Audit](../auditing/solana-audit/), [TON Audit](../auditing/ton-audit/), [Move Audit](../auditing/move-audit/), [Privacy Review](../auditing/privacy-review/) | secure-architecture, cryptography-review, formal-verification, api-security, cloud-security |
 | `forensics/` | — | blockchain-forensics, digital-forensics, osint, incident-response, token-intelligence |
 | `intelligence/` | — | threat-intelligence, vulnerability-research, security-research |
 | `security/` | — | agent-security, supply-chain-security, detection-engineering, malware-analysis |

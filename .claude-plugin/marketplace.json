@@ -27,6 +27,12 @@
       "source": "./auditing/move-audit",
       "description": "Offline defensive auditing for Sui and Aptos Move source and local ABI exports, with authority, layout and evidence review.",
       "category": "security"
+    },
+    {
+      "name": "flint-privacy-review",
+      "source": "./auditing/privacy-review",
+      "description": "Offline privacy engineering review of declared data categories, processing, retention, deletion and minimization.",
+      "category": "security"
     }
   ]
 }

@@ -1,0 +1,953 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/flint-research/skills/auditing/privacy-review/schemas/output-1.0.json",
+  "title": "Flint Privacy Review v1 output artifacts",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Inventory"
+    },
+    {
+      "$ref": "#/$defs/FlowReport"
+    },
+    {
+      "$ref": "#/$defs/RetentionReport"
+    },
+    {
+      "$ref": "#/$defs/Controls"
+    },
+    {
+      "$ref": "#/$defs/Claims"
+    },
+    {
+      "$ref": "#/$defs/Evidence"
+    },
+    {
+      "$ref": "#/$defs/Run"
+    }
+  ],
+  "$defs": {
+    "System": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "boundary",
+        "role",
+        "transfer_reviewed",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "kind": {
+          "enum": [
+            "service",
+            "store",
+            "log",
+            "analytics",
+            "backup",
+            "vendor",
+            "recipient",
+            "unknown"
+          ]
+        },
+        "boundary": {
+          "enum": [
+            "internal",
+            "external",
+            "unknown"
+          ]
+        },
+        "role": {
+          "enum": [
+            "internal",
+            "processor",
+            "independent-recipient",
+            "unknown"
+          ]
+        },
+        "transfer_reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^privacy-[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "Purpose": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "necessary_field_ids",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^P[0-9]{3,8}$"
+        },
+        "category": {
+          "enum": [
+            "service",
+            "security",
+            "analytics",
+            "support",
+            "marketing",
+            "recordkeeping",
+            "other",
+            "unknown"
+          ]
+        },
+        "necessary_field_ids": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "pattern": "^F[0-9]{3,8}$"
+          },
+          "maxItems": 256,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^privacy-[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "Field": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^F[0-9]{3,8}$"
+        },
+        "category": {
+          "enum": [
+            "identity",
+            "contact",
+            "account",
+            "usage",
+            "device",
+            "precise-location",
+            "health",
+            "biometric",
+            "financial",
+            "authentication-secret",
+            "other-personal",
+            "non-personal",
+            "unknown"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^privacy-[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "Dataset": {
+      "type": "object",
+      "required": [
+        "id",
+        "origin_system_id",
+        "origin_persists",
+        "purpose_id",
+        "fields",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^D[0-9]{3,8}$"
+        },
+        "origin_system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "origin_persists": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "purpose_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^P[0-9]{3,8}$"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Field"
+          },
+          "maxItems": 256,
+          "minItems": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^privacy-[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "Flow": {
+      "type": "object",
+      "required": [
+        "id",
+        "dataset_id",
+        "from_system_id",
+        "to_system_id",
+        "kind",
+        "persists",
+        "purpose_id",
+        "field_ids",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^X[0-9]{3,8}$"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^D[0-9]{3,8}$"
+        },
+        "from_system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "to_system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "kind": {
+          "enum": [
+            "process",
+            "store",
+            "log",
+            "backup",
+            "share",
+            "export",
+            "replicate"
+          ]
+        },
+        "persists": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "purpose_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^P[0-9]{3,8}$"
+        },
+        "field_ids": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "pattern": "^F[0-9]{3,8}$"
+          },
+          "maxItems": 256,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^privacy-[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "Retention": {
+      "type": "object",
+      "required": [
+        "id",
+        "dataset_id",
+        "system_id",
+        "duration_days",
+        "trigger",
+        "disposal",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^R[0-9]{3,8}$"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^D[0-9]{3,8}$"
+        },
+        "system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "duration_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 365250
+        },
+        "trigger": {
+          "enum": [
+            "collection",
+            "last-activity",
+            "account-close",
+            "case-close",
+            "backup-created",
+            null
+          ]
+        },
+        "disposal": {
+          "enum": [
+            "delete",
+            "irreversibly-deidentify",
+            "expire",
+            "manual",
+            null
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^privacy-[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "Deletion": {
+      "type": "object",
+      "required": [
+        "id",
+        "dataset_id",
+        "from_system_id",
+        "to_system_id",
+        "mechanism",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^E[0-9]{3,8}$"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^D[0-9]{3,8}$"
+        },
+        "from_system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "to_system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "mechanism": {
+          "enum": [
+            "event",
+            "job",
+            "manual",
+            "vendor-request",
+            null
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^privacy-[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "Access": {
+      "type": "object",
+      "required": [
+        "id",
+        "dataset_id",
+        "system_id",
+        "audience",
+        "reviewed",
+        "purpose_id",
+        "field_ids",
+        "evidence_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^A[0-9]{3,8}$"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^D[0-9]{3,8}$"
+        },
+        "system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "audience": {
+          "enum": [
+            "service",
+            "support",
+            "engineering",
+            "analytics",
+            "vendor",
+            "unknown"
+          ]
+        },
+        "reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "purpose_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^P[0-9]{3,8}$"
+        },
+        "field_ids": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "pattern": "^F[0-9]{3,8}$"
+          },
+          "maxItems": 256,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^privacy-[0-9a-f]{64}$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Inventory": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "systems",
+        "purposes",
+        "datasets",
+        "sample_summaries"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "systems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/System"
+          }
+        },
+        "purposes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Purpose"
+          }
+        },
+        "datasets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Dataset"
+          }
+        },
+        "sample_summaries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "dataset_id",
+              "evidence_ids",
+              "rows_checked",
+              "rows_with_unmapped_fields"
+            ],
+            "properties": {
+              "dataset_id": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^privacy-[0-9a-f]{64}$"
+                }
+              },
+              "rows_checked": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rows_with_unmapped_fields": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "FlowReport": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "flows",
+        "deletion",
+        "access"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Flow"
+          }
+        },
+        "deletion": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Deletion"
+          }
+        },
+        "access": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Access"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "RetentionReport": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "rows",
+        "unmapped_policies"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "dataset_id",
+              "system_id",
+              "persistent",
+              "policy",
+              "deletion_status",
+              "evidence_ids",
+              "deletion_evidence_ids"
+            ],
+            "properties": {
+              "dataset_id": {
+                "type": "string"
+              },
+              "system_id": {
+                "type": "string"
+              },
+              "persistent": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "policy": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Retention"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "deletion_status": {
+                "enum": [
+                  "origin",
+                  "declared-path",
+                  "path-unmapped",
+                  "not-applicable",
+                  "persistence-unknown"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^privacy-[0-9a-f]{64}$"
+                }
+              },
+              "deletion_evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^privacy-[0-9a-f]{64}$"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "unmapped_policies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Retention"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Controls": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "controls"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "claim_id",
+              "claim_type",
+              "evidence_ids",
+              "verdict",
+              "confidence_rationale",
+              "reviewer_record",
+              "dataset_id",
+              "scope_ids",
+              "priority",
+              "control",
+              "synthetic_check"
+            ],
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "pattern": "^PRV-[a-f0-9]{16}$"
+              },
+              "claim_type": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^privacy-[0-9a-f]{64}$"
+                }
+              },
+              "verdict": {
+                "enum": [
+                  "observed",
+                  "unknown"
+                ]
+              },
+              "confidence_rationale": {
+                "type": "string"
+              },
+              "reviewer_record": {
+                "type": "null"
+              },
+              "dataset_id": {
+                "type": "string"
+              },
+              "scope_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "priority": {
+                "enum": [
+                  "high",
+                  "medium"
+                ]
+              },
+              "control": {
+                "type": "string"
+              },
+              "synthetic_check": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Claims": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "run_id",
+        "claims"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "claim_id",
+              "claim_type",
+              "evidence_ids",
+              "verdict",
+              "confidence_rationale",
+              "reviewer_record"
+            ],
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "pattern": "^PRV-[a-f0-9]{16}$"
+              },
+              "claim_type": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^privacy-[0-9a-f]{64}$"
+                }
+              },
+              "verdict": {
+                "enum": [
+                  "observed",
+                  "unknown"
+                ]
+              },
+              "confidence_rationale": {
+                "type": "string"
+              },
+              "reviewer_record": {
+                "type": "null"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Evidence": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "evidence_id",
+        "kind",
+        "source_locator",
+        "sha256",
+        "location",
+        "observation",
+        "limitations",
+        "retrieved_at"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^privacy-[0-9a-f]{64}$"
+        },
+        "kind": {
+          "const": "artifact"
+        },
+        "source_locator": {
+          "enum": [
+            "input:inventory",
+            "input:samples"
+          ]
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "type": "object",
+          "required": [
+            "json_pointer"
+          ],
+          "properties": {
+            "json_pointer": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "observation": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Run": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "run_id",
+        "plugin_id",
+        "plugin_version",
+        "inputs",
+        "started_at",
+        "finished_at",
+        "status",
+        "coverage_gaps"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "plugin_id": {
+          "const": "flint-privacy-review"
+        },
+        "plugin_version": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source_locator",
+              "sha256"
+            ],
+            "properties": {
+              "source_locator": {
+                "enum": [
+                  "input:inventory",
+                  "input:samples"
+                ]
+              },
+              "sha256": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "completed-with-gaps"
+          ]
+        },
+        "coverage_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
