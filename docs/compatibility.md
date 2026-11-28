@@ -39,3 +39,7 @@ The Solana v1 evidence and claim records use their own schema and taxonomy. The 
 ## API Security
 
 `flint-api-security` is a standalone Python 3.11+ package with four skills. The offline helper reads OpenAPI 3.0 or 3.1 JSON and GraphQL introspection JSON. Its FastAPI adapter recognizes direct literal route decorators. Handler enforcement, GraphQL nested resolvers, dynamic routes, external references, and deployment settings require separate review. Interactive host installation, Windows and model routing evaluations remain unverified.
+
+## Cloud Security
+
+`flint-cloud-security` is a standalone Python 3.11+ package with four skills. The CLI reads Terraform plan or state JSON 1.x, CloudFormation JSON templates, supported Kubernetes v1 JSON resources and sanitized AWS IAM policy JSON. The [adapter reference](../auditing/cloud-security/references/formats.md) lists the declarations reviewed offline. Interactive host installation, Windows and model routing evaluations remain unverified.

@@ -351,6 +351,47 @@
           "output": "A defensive regression plan with expected controls, evidence links and outstanding coverage."
         }
       ]
+    },
+    {
+      "id": "flint-cloud-security",
+      "package_name": "flint-cloud-security",
+      "category": "auditing",
+      "path": "auditing/cloud-security",
+      "dependencies": [],
+      "capabilities": [
+        {
+          "id": "cloud-security.cloud-inventory",
+          "purpose": "An evidence-linked resource inventory with opaque resource IDs, supported controls and unreviewed coverage.",
+          "skill": "auditing/cloud-security/skills/cloud-inventory/SKILL.md",
+          "routing_description": "Inventory resources, network declarations and identity-bearing objects from authorized local Terraform plan or state JSON, CloudFormation JSON or Kubernetes manifests. Use for cloud configuration inventory. Route application API contracts to API Security and data-processing inventories to Privacy Review.",
+          "inputs": "A scoped infrastructure artifact, its source and version, and the account, stack or cluster scope it represents.",
+          "output": "An evidence-linked resource inventory with opaque resource IDs, supported controls and unreviewed coverage."
+        },
+        {
+          "id": "cloud-security.iam-review",
+          "purpose": "Evidence-linked policy declarations and unresolved conditions, attachments and policy layers.",
+          "skill": "auditing/cloud-security/skills/iam-review/SKILL.md",
+          "routing_description": "Review principal, action and resource declarations in authorized AWS policy JSON or supported Terraform, CloudFormation and Kubernetes artifacts. Use for cloud IAM and Kubernetes RBAC review. Route caller, tenant and object permissions in application handlers to API Security.",
+          "inputs": "Sanitized AWS IAM policy JSON or an authorized configuration artifact with identity and policy declarations.",
+          "output": "Evidence-linked policy declarations and unresolved conditions, attachments and policy layers."
+        },
+        {
+          "id": "cloud-security.cloud-config-review",
+          "purpose": "Evidence-linked posture observations, prioritized follow-up and unresolved controls.",
+          "skill": "auditing/cloud-security/skills/cloud-config-review/SKILL.md",
+          "routing_description": "Review declared cloud and Kubernetes exposure, encryption, logging and admission settings from authorized Terraform, CloudFormation or Kubernetes JSON. Use for infrastructure configuration baselines. Route TLS implementation and primitive use to Cryptography Review.",
+          "inputs": "A scoped configuration artifact, provider version and the baseline or deployment policy applicable to it.",
+          "output": "Evidence-linked posture observations, prioritized follow-up and unresolved controls."
+        },
+        {
+          "id": "cloud-security.cloud-diff",
+          "purpose": "A two-sided evidence record of added, removed and changed scoped resource projections.",
+          "skill": "auditing/cloud-security/skills/cloud-diff/SKILL.md",
+          "routing_description": "Compare authorized before and after Terraform, CloudFormation, Kubernetes or AWS IAM JSON for supported posture and permission changes. Use for infrastructure changes and cloud IAM regressions. Route application endpoint changes to API Security.",
+          "inputs": "Before and after artifacts in the same format and scope, with their version and environment context.",
+          "output": "A two-sided evidence record of added, removed and changed scoped resource projections."
+        }
+      ]
     }
   ]
 }

@@ -45,6 +45,12 @@
       "source": "./auditing/api-security",
       "description": "Offline review of API contracts, route declarations and supplied authentication, authorization and data controls.",
       "category": "security"
+    },
+    {
+      "name": "flint-cloud-security",
+      "source": "./auditing/cloud-security",
+      "description": "Offline cloud security review of Terraform, CloudFormation, Kubernetes and AWS IAM declarations.",
+      "category": "security"
     }
   ]
 }

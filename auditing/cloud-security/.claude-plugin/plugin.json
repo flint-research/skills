@@ -1,0 +1,19 @@
+{
+  "name": "flint-cloud-security",
+  "version": "0.1.0",
+  "description": "Offline cloud security review of Terraform, CloudFormation, Kubernetes and AWS IAM declarations.",
+  "author": {
+    "name": "Flint Research",
+    "url": "https://github.com/flint-research"
+  },
+  "homepage": "https://github.com/flint-research/skills/tree/main/auditing/cloud-security",
+  "repository": "https://github.com/flint-research/skills",
+  "license": "MIT",
+  "keywords": [
+    "cloud",
+    "terraform",
+    "kubernetes",
+    "iam",
+    "audit"
+  ]
+}
