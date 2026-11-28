@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "flint-formal-verification",
+  "version": "0.1.0",
+  "description": "Check explicit properties of local Boolean and linear-integer models with exhaustive enumeration or Z3.",
+  "author": {
+    "name": "Flint Research",
+    "url": "https://github.com/flint-research"
+  },
+  "homepage": "https://github.com/flint-research/skills/tree/main/auditing/formal-verification",
+  "repository": "https://github.com/flint-research/skills",
+  "license": "MIT",
+  "keywords": [
+    "formal-verification",
+    "proof",
+    "invariants",
+    "z3",
+    "smt"
+  ]
+}

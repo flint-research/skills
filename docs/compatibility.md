@@ -43,3 +43,7 @@ The Solana v1 evidence and claim records use their own schema and taxonomy. The 
 ## Cloud Security
 
 `flint-cloud-security` is a standalone Python 3.11+ package with four skills. The CLI reads Terraform plan or state JSON 1.x, CloudFormation JSON templates, supported Kubernetes v1 JSON resources and sanitized AWS IAM policy JSON. The [adapter reference](../auditing/cloud-security/references/formats.md) lists the declarations reviewed offline. Interactive host installation, Windows and model routing evaluations remain unverified.
+
+## Formal Verification
+
+`flint-formal-verification` is a standalone Python 3.11+ package. The default engine exhaustively checks Boolean and explicitly bounded integer models. The optional Z3 adapter was tested with `z3-solver==4.16.0.0` on Linux. The JSON model language covers quantifier-free linear integer arithmetic and Booleans. Interactive host installation, Windows and model routing evaluations remain unverified.

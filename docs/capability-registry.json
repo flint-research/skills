@@ -392,6 +392,47 @@
           "output": "A two-sided evidence record of added, removed and changed scoped resource projections."
         }
       ]
+    },
+    {
+      "id": "flint-formal-verification",
+      "package_name": "flint-formal-verification",
+      "category": "auditing",
+      "path": "auditing/formal-verification",
+      "dependencies": [],
+      "capabilities": [
+        {
+          "id": "formal-verification.property-formalization",
+          "purpose": "A typed property declaration, model-to-source mapping, and a list of assumptions that need agreement.",
+          "skill": "auditing/formal-verification/skills/property-formalization/SKILL.md",
+          "routing_description": "Formalize an explicit requirement or mathematical invariant as a Boolean or linear-integer predicate with source mapping and stated assumptions. Route requests for fuzzing or framework invariant tests to EVM Audit or Solana Audit.",
+          "inputs": "An approved requirement, the relevant source lines, and the intended domain and semantics.",
+          "output": "A typed property declaration, model-to-source mapping, and a list of assumptions that need agreement."
+        },
+        {
+          "id": "formal-verification.proof-plan",
+          "purpose": "A proof plan with assumptions, engine, explicit search bounds and decision criteria.",
+          "skill": "auditing/formal-verification/skills/proof-plan/SKILL.md",
+          "routing_description": "Choose a verification engine and explicit bounds for supplied mathematical properties. Use for proof obligations, model abstraction and feasibility plans. Route general security auditing and test coverage to the relevant audit plugin.",
+          "inputs": "A typed model, property IDs, approved assumptions, and the precision the conclusion needs.",
+          "output": "A proof plan with assumptions, engine, explicit search bounds and decision criteria."
+        },
+        {
+          "id": "formal-verification.proof-run-review",
+          "purpose": "A checked receipt with feasibility, negated-property result, and any locally validated mathematical counterexample.",
+          "skill": "auditing/formal-verification/skills/proof-run-review/SKILL.md",
+          "routing_description": "Check proof receipts and replay returned assignments in an authorized local mathematical model. Use for Z3 or exhaustive-check verdicts, vacuity, timeouts, and model counterexamples. Route deployed behavior and software test reproduction to the relevant audit plugin.",
+          "inputs": "The approved model, scoped source, engine, search bounds, and time budget or the matching local run artifacts.",
+          "output": "A checked receipt with feasibility, negated-property result, and any locally validated mathematical counterexample."
+        },
+        {
+          "id": "formal-verification.proof-report",
+          "purpose": "An evidence-linked proof summary with explicit bounds, uncertainty and model-to-source review gaps.",
+          "skill": "auditing/formal-verification/skills/proof-report/SKILL.md",
+          "routing_description": "Report recorded mathematical verification results with source mapping, assumptions, bounds, engine versions and evidence. Use for a scoped proof summary after a model check. Route whole-system audit and compliance conclusions to the relevant review plugin.",
+          "inputs": "A validated model and the results and evidence from its matching proof run.",
+          "output": "An evidence-linked proof summary with explicit bounds, uncertainty and model-to-source review gaps."
+        }
+      ]
     }
   ]
 }

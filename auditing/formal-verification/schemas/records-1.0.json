@@ -1,0 +1,754 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flint Formal Verification v1.0 records",
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+    },
+    "term": {
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        {
+          "type": "object",
+          "required": [
+            "var"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "var": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "op",
+            "args"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/term"
+              },
+              "maxItems": 199
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "path",
+        "line_start",
+        "line_end"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "variables": {
+      "type": "object",
+      "maxProperties": 16,
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "enum": [
+          "int",
+          "bool"
+        ]
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "maxProperties": 16,
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^formal-[0-9a-f]{64}$"
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "run_id",
+        "plugin_id",
+        "plugin_version",
+        "status",
+        "started_at",
+        "finished_at",
+        "engine",
+        "abstraction",
+        "variables",
+        "bounds",
+        "inputs",
+        "tools",
+        "coverage_gaps",
+        "execution"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^formal-[0-9a-f]{32}$"
+        },
+        "plugin_id": {
+          "const": "flint-formal-verification"
+        },
+        "plugin_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "status": {
+          "const": "completed"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "engine": {
+          "enum": [
+            "enumerate",
+            "z3"
+          ]
+        },
+        "abstraction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "variables": {
+          "$ref": "#/$defs/variables"
+        },
+        "bounds": {
+          "$ref": "#/$defs/bounds"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "locator",
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "locator": {
+                "type": "string",
+                "pattern": "^input:(model|source:[1-8])$"
+              },
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 320
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 9
+        },
+        "tools": {
+          "type": "object",
+          "required": [
+            "python",
+            "engine_versions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "python": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "engine_versions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "coverage_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "minItems": 1
+        },
+        "execution": {
+          "const": "local-solver-process"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/property"
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          }
+        }
+      }
+    },
+    "proofRuns": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/proofRun"
+          }
+        }
+      }
+    },
+    "counterexamples": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/counterexample"
+          }
+        }
+      }
+    },
+    "solverLog": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/receipt"
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        }
+      }
+    },
+    "property": {
+      "type": "object",
+      "required": [
+        "id",
+        "predicate",
+        "description",
+        "source",
+        "sha256",
+        "supported",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "predicate": {
+          "$ref": "#/$defs/term"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "supported": {
+          "type": "boolean"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "required": [
+        "id",
+        "predicate",
+        "justification",
+        "supported",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "predicate": {
+          "$ref": "#/$defs/term"
+        },
+        "justification": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "supported": {
+          "type": "boolean"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "proofRun": {
+      "type": "object",
+      "required": [
+        "property_id",
+        "property_sha256",
+        "obligation_sha256",
+        "status",
+        "bounded",
+        "engine",
+        "engine_version",
+        "timeout_ms",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "property_id": {
+          "$ref": "#/$defs/name"
+        },
+        "property_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "obligation_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "status": {
+          "enum": [
+            "proven-under-assumptions",
+            "bounded-only",
+            "counterexample",
+            "infeasible-domain",
+            "unknown",
+            "timeout",
+            "unsupported"
+          ]
+        },
+        "bounded": {
+          "type": "boolean"
+        },
+        "engine": {
+          "enum": [
+            "enumerate",
+            "z3"
+          ]
+        },
+        "engine_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "counterexample": {
+      "type": "object",
+      "required": [
+        "property_id",
+        "obligation_sha256",
+        "assignment",
+        "validated",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "property_id": {
+          "$ref": "#/$defs/name"
+        },
+        "obligation_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "assignment": {
+          "type": "object",
+          "maxProperties": 16,
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "type": [
+              "integer",
+              "boolean"
+            ]
+          }
+        },
+        "validated": {
+          "const": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "required": [
+        "property_id",
+        "obligation_sha256",
+        "engine",
+        "engine_version",
+        "timeout_ms",
+        "domain",
+        "violation",
+        "reason",
+        "assignment_sha256",
+        "replay"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "property_id": {
+          "$ref": "#/$defs/name"
+        },
+        "obligation_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "engine": {
+          "enum": [
+            "enumerate",
+            "z3"
+          ]
+        },
+        "engine_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "domain": {
+          "enum": [
+            "sat",
+            "unsat",
+            "unknown",
+            "skipped"
+          ]
+        },
+        "violation": {
+          "enum": [
+            "sat",
+            "unsat",
+            "unknown",
+            "skipped"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "assignment_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "replay": {
+          "enum": [
+            "not-run",
+            "validated",
+            "failed"
+          ]
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "claim_id",
+        "claim_type",
+        "property_id",
+        "verdict",
+        "confidence_rationale",
+        "reviewer",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "pattern": "^C-[0-9a-f]{64}$"
+        },
+        "claim_type": {
+          "const": "mathematical_property"
+        },
+        "property_id": {
+          "$ref": "#/$defs/name"
+        },
+        "verdict": {
+          "enum": [
+            "supported",
+            "rejected",
+            "unknown"
+          ]
+        },
+        "confidence_rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "reviewer": {
+          "const": "flint-formal-verification"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "evidence_id",
+        "kind",
+        "source_locator",
+        "location",
+        "sha256",
+        "observation",
+        "retrieved_at",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "evidence_id": {
+          "$ref": "#/$defs/evidenceId"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "declaration",
+            "artifact",
+            "tool",
+            "replay"
+          ]
+        },
+        "source_locator": {
+          "type": "string",
+          "pattern": "^(input:(model|source:[1-8])|output:solver-log)$"
+        },
+        "location": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "observation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

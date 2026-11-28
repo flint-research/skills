@@ -51,6 +51,12 @@
       "source": "./auditing/cloud-security",
       "description": "Offline cloud security review of Terraform, CloudFormation, Kubernetes and AWS IAM declarations.",
       "category": "security"
+    },
+    {
+      "name": "flint-formal-verification",
+      "source": "./auditing/formal-verification",
+      "description": "Check explicit properties of local Boolean and linear-integer models with exhaustive enumeration or Z3.",
+      "category": "security"
     }
   ]
 }

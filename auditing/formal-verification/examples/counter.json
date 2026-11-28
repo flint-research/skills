@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "abstraction": "One call to next_count, with Python integers and a nonnegative increment. Callers and repeated transitions are outside scope.",
+  "variables": {
+    "count": "int",
+    "increment": "int"
+  },
+  "bounds": {},
+  "assumptions": [
+    {
+      "id": "nonnegative-increment",
+      "justification": "The caller contract admits zero and positive increments.",
+      "predicate": {
+        "op": "ge",
+        "args": [
+          {
+            "var": "increment"
+          },
+          0
+        ]
+      }
+    }
+  ],
+  "properties": [
+    {
+      "id": "nondecreasing",
+      "description": "The new count is at least the old count.",
+      "predicate": {
+        "op": "ge",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "var": "count"
+              },
+              {
+                "var": "increment"
+              }
+            ]
+          },
+          {
+            "var": "count"
+          }
+        ]
+      },
+      "source": {
+        "path": "counter.py",
+        "line_start": 4,
+        "line_end": 5
+      }
+    },
+    {
+      "id": "strictly-increasing",
+      "description": "The new count always exceeds the old count.",
+      "predicate": {
+        "op": "gt",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "var": "count"
+              },
+              {
+                "var": "increment"
+              }
+            ]
+          },
+          {
+            "var": "count"
+          }
+        ]
+      },
+      "source": {
+        "path": "counter.py",
+        "line_start": 4,
+        "line_end": 5
+      }
+    }
+  ]
+}

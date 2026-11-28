@@ -12,9 +12,10 @@ A catalog of defensive security plugins.
 | [Cryptography Review](auditing/cryptography-review/) | `flint-cryptography-review` |
 | [API Security](auditing/api-security/) | `flint-api-security` |
 | [Cloud Security](auditing/cloud-security/) | `flint-cloud-security` |
+| [Formal Verification](auditing/formal-verification/) | `flint-formal-verification` |
 
 - **Codex** — register the repository with `codex plugin marketplace add flint-research/skills` and select your package from the Flint Research marketplace.
 - **Claude Code** — run `/plugin marketplace add flint-research/skills`, then use `/plugin install <catalog-name>@flint-research` with a name from the table.
-- **Local CLI** — see the [EVM](auditing/evm-audit/#local-cli), [Solana](auditing/solana-audit/#local-cli), [TON](auditing/ton-audit/#local-cli), [Move](auditing/move-audit/#local-cli), [Privacy Review](auditing/privacy-review/#local-cli), [Cryptography Review](auditing/cryptography-review/#local-cli), [API Security](auditing/api-security/#local-cli), or [Cloud Security](auditing/cloud-security/#local-cli) CLI instructions.
+- **Local CLI** — see the [EVM](auditing/evm-audit/#local-cli), [Solana](auditing/solana-audit/#local-cli), [TON](auditing/ton-audit/#local-cli), [Move](auditing/move-audit/#local-cli), [Privacy Review](auditing/privacy-review/#local-cli), [Cryptography Review](auditing/cryptography-review/#local-cli), [API Security](auditing/api-security/#local-cli), [Cloud Security](auditing/cloud-security/#local-cli), or [Formal Verification](auditing/formal-verification/#local-cli) CLI instructions.
 
 See the [repository architecture](docs/architecture.md), [capability registry](docs/capability-registry.json), and [compatibility notes](docs/compatibility.md).
