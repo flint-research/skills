@@ -269,6 +269,47 @@
           "output": "A control checklist and proposed synthetic checks tied to evidence and scope."
         }
       ]
+    },
+    {
+      "id": "flint-cryptography-review",
+      "package_name": "flint-cryptography-review",
+      "category": "auditing",
+      "path": "auditing/cryptography-review",
+      "dependencies": [],
+      "capabilities": [
+        {
+          "id": "cryptography-review.crypto-inventory",
+          "purpose": "A scoped configuration inventory with opaque key identifiers, source pointers and unresolved facts.",
+          "skill": "auditing/cryptography-review/skills/crypto-inventory/SKILL.md",
+          "routing_description": "Inventory primitives, libraries, logical keys, nonce and IV lifecycle, and cryptographic boundaries from authorized source and configuration. Use for cryptographic scope and configuration inventories. Route whole-protocol and wallet business logic to their domain audits.",
+          "inputs": "Authorized source or configuration, protocol scope, library and version information, and purpose and key-lifecycle metadata.",
+          "output": "A scoped configuration inventory with opaque key identifiers, source pointers and unresolved facts."
+        },
+        {
+          "id": "cryptography-review.crypto-misuse-review",
+          "purpose": "Evidence-linked configuration deviations, unresolved implementation questions, and corrective controls.",
+          "skill": "auditing/cryptography-review/skills/crypto-misuse-review/SKILL.md",
+          "routing_description": "Review authorized uses of established cryptographic primitives for configuration and API misuse, including nonce allocation, authentication, randomness, KDF context and TLS. Use for defensive cryptography implementation review. Route primitive design and formal proofs elsewhere.",
+          "inputs": "A scoped inventory, the applicable protocol specification and versioned provider documentation.",
+          "output": "Evidence-linked configuration deviations, unresolved implementation questions, and corrective controls."
+        },
+        {
+          "id": "cryptography-review.test-vector-review",
+          "purpose": "Recorded vector outcomes with clear provenance and separate executable and supplied coverage.",
+          "skill": "auditing/cryptography-review/skills/test-vector-review/SKILL.md",
+          "routing_description": "Review approved cryptographic known-answer and negative tests for authorized implementations. Use for test provenance, expected rejection and recorded results. Route exploratory cryptanalysis and formal proof outside this workflow.",
+          "inputs": "Published or synthetic test definitions, the intended operation, and optional sanitized outcome metadata.",
+          "output": "Recorded vector outcomes with clear provenance and separate executable and supplied coverage."
+        },
+        {
+          "id": "cryptography-review.crypto-report",
+          "purpose": "A cryptography review report with evidence, remedial actions and explicit unresolved coverage.",
+          "skill": "auditing/cryptography-review/skills/crypto-report/SKILL.md",
+          "routing_description": "Report verified cryptographic configuration observations and unresolved assumptions for authorized source and configuration. Use for defensive cryptography review reports with evidence and remediation. Route protocol-wide reports to the appropriate domain.",
+          "inputs": "A validated inventory, spec mapping, recorded outcomes and scoped review conclusions.",
+          "output": "A cryptography review report with evidence, remedial actions and explicit unresolved coverage."
+        }
+      ]
     }
   ]
 }

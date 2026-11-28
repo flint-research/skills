@@ -33,6 +33,12 @@
       "source": "./auditing/privacy-review",
       "description": "Offline privacy engineering review of declared data categories, processing, retention, deletion and minimization.",
       "category": "security"
+    },
+    {
+      "name": "flint-cryptography-review",
+      "source": "./auditing/cryptography-review",
+      "description": "Offline review of declared cryptographic operations, key lifecycle, nonce policy, TLS settings, and test evidence.",
+      "category": "security"
     }
   ]
 }

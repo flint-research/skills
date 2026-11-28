@@ -31,3 +31,7 @@ The Solana v1 evidence and claim records use their own schema and taxonomy. The 
 ## Privacy Review
 
 `flint-privacy-review` is a standalone Python 3.11+ package with four skills. Its helper reads v1 JSON metadata and optional synthetic or redacted sample batches locally. No third-party runtime dependencies are needed. The output describes supplied declarations and unresolved coverage. Interactive host installation, Windows and model routing evaluations remain unverified.
+
+## Cryptography Review
+
+`flint-cryptography-review` is a standalone Python 3.11+ package with four skills. The helper reads declared configuration metadata locally and runs fixed public SHA-256 and HMAC-SHA-256 checks in Python. Project-side vector results are accepted as sanitized attestations. Raw source, provider configuration and runtime behavior require manual review. Interactive host installation, Windows and model routing evaluations remain unverified.

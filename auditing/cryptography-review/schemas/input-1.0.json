@@ -1,0 +1,479 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/flint-research/skills/auditing/cryptography-review/schemas/input-1.0.json",
+  "title": "Flint Cryptography Review inventory metadata contract",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Key"
+      },
+      "maxItems": 256
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Operation"
+      },
+      "maxItems": 512,
+      "minItems": 1
+    },
+    "synthetic_nonce_observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SampleNonce"
+      },
+      "maxItems": 512
+    },
+    "test_results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TestRecord"
+      },
+      "maxItems": 512
+    }
+  },
+  "required": [
+    "schema_version",
+    "keys",
+    "operations",
+    "synthetic_nonce_observations",
+    "test_results"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Key": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^K[0-9]{3,8}$"
+        },
+        "storage": {
+          "enum": [
+            "kms",
+            "hsm",
+            "keystore",
+            "environment",
+            "inline",
+            "unknown"
+          ]
+        },
+        "generation": {
+          "enum": [
+            "system-csprng",
+            "managed-provider",
+            "non-cryptographic",
+            "unknown"
+          ]
+        },
+        "rotation": {
+          "enum": [
+            "documented-policy",
+            "none",
+            "unknown"
+          ]
+        },
+        "exportable": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "storage",
+        "generation",
+        "rotation",
+        "exportable"
+      ],
+      "additionalProperties": false
+    },
+    "Provider": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "enum": [
+            "openssl",
+            "boringssl",
+            "libressl",
+            "libsodium",
+            "platform-native",
+            "python-stdlib",
+            "webcrypto",
+            "bouncycastle",
+            "rustcrypto",
+            "other",
+            "unknown"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9][0-9A-Za-z.+_-]{0,31}$"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "Settings": {
+      "type": "object",
+      "properties": {
+        "key_bits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 32768
+        },
+        "tag_bits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "nonce_bits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "nonce_strategy": {
+          "enum": [
+            "counter",
+            "system-random",
+            "protocol-managed",
+            "fixed",
+            "non-cryptographic",
+            "unknown",
+            null
+          ]
+        },
+        "uniqueness_evidenced": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "random_source": {
+          "enum": [
+            "system-csprng",
+            "managed-provider",
+            "non-cryptographic",
+            "unknown",
+            null
+          ]
+        },
+        "authentication_order": {
+          "enum": [
+            "encrypt-then-mac",
+            "aead",
+            "none",
+            "unknown",
+            null
+          ]
+        },
+        "signature_hash": {
+          "enum": [
+            "sha256",
+            "sha384",
+            "sha512",
+            "sha1",
+            "md5",
+            null
+          ]
+        },
+        "purpose_bound_context": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "password_salt": {
+          "enum": [
+            "per-record-random",
+            "fixed",
+            "absent",
+            "unknown",
+            null
+          ]
+        },
+        "work_factor": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 100000000
+        },
+        "memory_kib": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "parallelism": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 128
+        },
+        "tls_min": {
+          "enum": [
+            "ssl3",
+            "tls1.0",
+            "tls1.1",
+            "tls1.2",
+            "tls1.3",
+            null
+          ]
+        },
+        "tls_max": {
+          "enum": [
+            "ssl3",
+            "tls1.0",
+            "tls1.1",
+            "tls1.2",
+            "tls1.3",
+            null
+          ]
+        },
+        "tls_role": {
+          "enum": [
+            "client",
+            "server",
+            null
+          ]
+        },
+        "peer_certificate_verified": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "peer_identity_verified": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "tls12_key_exchange": {
+          "enum": [
+            "ecdhe",
+            "dhe",
+            "static-rsa",
+            "static-dh",
+            "static-ecdh",
+            "anonymous",
+            "other",
+            null
+          ]
+        },
+        "tls12_aead_only": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "tls_auth": {
+          "enum": [
+            "certificate",
+            "pre-shared-key",
+            "unknown",
+            null
+          ]
+        },
+        "block_size": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "aead_direction": {
+          "enum": [
+            "seal",
+            "open",
+            "both",
+            null
+          ]
+        },
+        "tag_verified_before_use": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Operation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^O[0-9]{3,8}$"
+        },
+        "purpose": {
+          "enum": [
+            "encryption",
+            "signature",
+            "signature-verification",
+            "mac",
+            "security-digest",
+            "checksum",
+            "password-storage",
+            "key-derivation",
+            "key-agreement",
+            "randomness",
+            "transport"
+          ]
+        },
+        "algorithm": {
+          "enum": [
+            "aes-gcm",
+            "chacha20-poly1305",
+            "aes-gcm-siv",
+            "aes-cbc",
+            "aes-ctr",
+            "aes-ecb",
+            "des",
+            "3des",
+            "rc4",
+            "rsa-pss",
+            "rsa-pkcs1-v1_5",
+            "ed25519",
+            "ecdsa-p256",
+            "x25519",
+            "hmac-sha256",
+            "hmac-sha384",
+            "hmac-sha512",
+            "sha256",
+            "sha384",
+            "sha512",
+            "sha1",
+            "md5",
+            "argon2id",
+            "pbkdf2-sha256",
+            "scrypt",
+            "bcrypt",
+            "hkdf-sha256",
+            "csprng",
+            "tls",
+            "other",
+            null
+          ]
+        },
+        "key_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^K[0-9]{3,8}$"
+        },
+        "provider": {
+          "$ref": "#/$defs/Provider"
+        },
+        "settings": {
+          "$ref": "#/$defs/Settings"
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "algorithm",
+        "key_id",
+        "provider",
+        "settings"
+      ],
+      "additionalProperties": false
+    },
+    "SampleNonce": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "operation_id": {
+          "type": "string",
+          "pattern": "^O[0-9]{3,8}$"
+        },
+        "nonce_label": {
+          "type": "string",
+          "pattern": "^N[0-9]{3,8}$"
+        }
+      },
+      "required": [
+        "id",
+        "operation_id",
+        "nonce_label"
+      ],
+      "additionalProperties": false
+    },
+    "TestRecord": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^V[0-9]{3,8}$"
+        },
+        "operation_id": {
+          "type": "string",
+          "pattern": "^O[0-9]{3,8}$"
+        },
+        "case": {
+          "enum": [
+            "known-answer",
+            "tamper-rejection",
+            "nonce-restart",
+            "key-rotation",
+            "peer-identity-mismatch",
+            "untrusted-peer",
+            "domain-binding"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "pass",
+            "fail",
+            "inconclusive"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "operation_id",
+        "case",
+        "outcome"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

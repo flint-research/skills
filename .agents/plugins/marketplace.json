@@ -63,6 +63,18 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Security"
+    },
+    {
+      "name": "flint-cryptography-review",
+      "source": {
+        "source": "local",
+        "path": "./auditing/cryptography-review"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Security"
     }
   ]
 }

@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "keys": [
+    {
+      "id": "K001",
+      "storage": "kms",
+      "generation": "managed-provider",
+      "rotation": "documented-policy",
+      "exportable": false
+    },
+    {
+      "id": "K002",
+      "storage": "inline",
+      "generation": "unknown",
+      "rotation": "none",
+      "exportable": true
+    }
+  ],
+  "operations": [
+    {
+      "id": "O001",
+      "purpose": "encryption",
+      "algorithm": "aes-gcm",
+      "key_id": "K001",
+      "provider": {
+        "name": "openssl",
+        "version": "3.5.0"
+      },
+      "settings": {
+        "key_bits": 256,
+        "nonce_bits": 96,
+        "tag_bits": 128,
+        "nonce_strategy": "counter",
+        "uniqueness_evidenced": true,
+        "aead_direction": "both",
+        "tag_verified_before_use": true
+      }
+    },
+    {
+      "id": "O002",
+      "purpose": "encryption",
+      "algorithm": "chacha20-poly1305",
+      "key_id": "K002",
+      "provider": {
+        "name": "libsodium",
+        "version": "1.0.20"
+      },
+      "settings": {
+        "key_bits": 256,
+        "nonce_bits": 96,
+        "tag_bits": 128,
+        "nonce_strategy": "fixed",
+        "uniqueness_evidenced": false,
+        "aead_direction": "both",
+        "tag_verified_before_use": true
+      }
+    },
+    {
+      "id": "O003",
+      "purpose": "transport",
+      "algorithm": "tls",
+      "key_id": null,
+      "provider": {
+        "name": "openssl",
+        "version": "3.5.0"
+      },
+      "settings": {
+        "tls_role": "client",
+        "tls_auth": "certificate",
+        "tls_min": "tls1.0",
+        "tls_max": "tls1.3",
+        "peer_certificate_verified": true,
+        "peer_identity_verified": false,
+        "tls12_key_exchange": "static-rsa",
+        "tls12_aead_only": null
+      }
+    }
+  ],
+  "synthetic_nonce_observations": [
+    {
+      "id": "S001",
+      "operation_id": "O002",
+      "nonce_label": "N001"
+    },
+    {
+      "id": "S002",
+      "operation_id": "O002",
+      "nonce_label": "N001"
+    }
+  ],
+  "test_results": [
+    {
+      "id": "V001",
+      "operation_id": "O001",
+      "case": "tamper-rejection",
+      "outcome": "pass"
+    },
+    {
+      "id": "V002",
+      "operation_id": "O003",
+      "case": "peer-identity-mismatch",
+      "outcome": "inconclusive"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "flint-cryptography-review",
+  "version": "0.1.0",
+  "description": "Offline review of declared cryptographic operations, key lifecycle, nonce policy, TLS settings, and test evidence.",
+  "author": {
+    "name": "Flint Research",
+    "url": "https://github.com/flint-research"
+  },
+  "homepage": "https://github.com/flint-research/skills/tree/main/auditing/cryptography-review",
+  "repository": "https://github.com/flint-research/skills",
+  "license": "MIT",
+  "keywords": [
+    "cryptography",
+    "tls",
+    "key-management",
+    "audit"
+  ]
+}
