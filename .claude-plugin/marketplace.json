@@ -39,6 +39,12 @@
       "source": "./auditing/cryptography-review",
       "description": "Offline review of declared cryptographic operations, key lifecycle, nonce policy, TLS settings, and test evidence.",
       "category": "security"
+    },
+    {
+      "name": "flint-api-security",
+      "source": "./auditing/api-security",
+      "description": "Offline review of API contracts, route declarations and supplied authentication, authorization and data controls.",
+      "category": "security"
     }
   ]
 }

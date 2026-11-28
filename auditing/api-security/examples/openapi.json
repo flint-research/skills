@@ -1,0 +1,30 @@
+{
+  "openapi": "3.1.2",
+  "info": {"title": "Synthetic task API", "version": "1.0.0"},
+  "servers": [{"url": "https://example.invalid"}],
+  "components": {
+    "securitySchemes": {"fixtureIdentity": {"type": "http", "scheme": "bearer"}},
+    "schemas": {"Task": {"type": "object", "properties": {"name": {"type": "string", "maxLength": 64}}}}
+  },
+  "security": [{"fixtureIdentity": []}],
+  "paths": {
+    "/health": {
+      "get": {"security": [], "responses": {"200": {"description": "Service status"}}}
+    },
+    "/tasks/{task_id}": {
+      "parameters": [{"name": "task_id", "in": "path", "required": true, "schema": {"type": "string"}}],
+      "get": {
+        "responses": {"200": {"description": "Task", "content": {
+          "application/json": {"schema": {"$ref": "#/components/schemas/Task"}}
+        }}}
+      },
+      "patch": {
+        "security": [{}],
+        "requestBody": {"content": {"application/json": {"schema": {
+          "type": "object", "properties": {"name": {"type": "string", "minLength": 64, "maxLength": 32}}
+        }}}},
+        "responses": {"204": {"description": "Updated"}}
+      }
+    }
+  }
+}

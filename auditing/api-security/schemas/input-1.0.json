@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/flint-research/skills/auditing/api-security/schemas/input-1.0.json",
+  "title": "Flint API Security v1 policy declarations",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "operations": {
+      "type": "array",
+      "maxItems": 2048,
+      "items": {
+        "$ref": "#/$defs/Operation"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "operations"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Controls": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "function_authorization": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "object_authorization": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "property_authorization": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "input_validation": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "resource_limits": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "safe_errors": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "outbound_destination_control": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "authentication",
+        "function_authorization",
+        "object_authorization",
+        "property_authorization",
+        "input_validation",
+        "resource_limits",
+        "safe_errors",
+        "outbound_destination_control"
+      ],
+      "additionalProperties": false
+    },
+    "Source": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_./-]{1,360}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "start_line",
+        "end_line"
+      ],
+      "additionalProperties": false
+    },
+    "Operation": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "HEAD",
+            "OPTIONS",
+            "TRACE",
+            "QUERY",
+            "MUTATION",
+            "SUBSCRIPTION"
+          ]
+        },
+        "route": {
+          "type": "string",
+          "pattern": "^.{1,301}$"
+        },
+        "access": {
+          "enum": [
+            "public",
+            "authenticated",
+            "privileged",
+            "unknown"
+          ]
+        },
+        "object_scope": {
+          "enum": [
+            "tenant",
+            "object",
+            "not-applicable",
+            "unknown"
+          ]
+        },
+        "property_controls_required": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "outbound_requests": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "controls": {
+          "$ref": "#/$defs/Controls"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "method",
+        "route",
+        "access",
+        "object_scope",
+        "property_controls_required",
+        "outbound_requests",
+        "controls",
+        "source"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

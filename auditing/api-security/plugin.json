@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "flint-api-security",
+  "version": "0.1.0",
+  "description": "Offline review of API contracts, route declarations and supplied authentication, authorization and data controls.",
+  "author": {
+    "name": "Flint Research",
+    "url": "https://github.com/flint-research"
+  },
+  "homepage": "https://github.com/flint-research/skills/tree/main/auditing/api-security",
+  "repository": "https://github.com/flint-research/skills",
+  "license": "MIT",
+  "keywords": [
+    "api",
+    "openapi",
+    "graphql",
+    "authorization",
+    "audit"
+  ]
+}

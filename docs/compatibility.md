@@ -35,3 +35,7 @@ The Solana v1 evidence and claim records use their own schema and taxonomy. The 
 ## Cryptography Review
 
 `flint-cryptography-review` is a standalone Python 3.11+ package with four skills. The helper reads declared configuration metadata locally and runs fixed public SHA-256 and HMAC-SHA-256 checks in Python. Project-side vector results are accepted as sanitized attestations. Raw source, provider configuration and runtime behavior require manual review. Interactive host installation, Windows and model routing evaluations remain unverified.
+
+## API Security
+
+`flint-api-security` is a standalone Python 3.11+ package with four skills. The offline helper reads OpenAPI 3.0 or 3.1 JSON and GraphQL introspection JSON. Its FastAPI adapter recognizes direct literal route decorators. Handler enforcement, GraphQL nested resolvers, dynamic routes, external references, and deployment settings require separate review. Interactive host installation, Windows and model routing evaluations remain unverified.

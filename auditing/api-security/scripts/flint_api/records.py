@@ -1,0 +1,139 @@
+"""Bounded local reads and evidence records for API review."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import stat
+from datetime import UTC, datetime
+from pathlib import Path, PurePosixPath
+
+from . import SCHEMA_VERSION
+
+MAX_BYTES = 2 * 1024 * 1024
+SCHEMA = Path(__file__).resolve().parents[2] / "schemas" / "input-1.0.json"
+TYPES = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool, "null": type(None)}
+
+
+def checked_path(path: Path) -> Path:
+    if ".." in path.parts:
+        raise ValueError("parent traversal is not allowed")
+    path = path.absolute()
+    if any(part.is_symlink() for part in (*reversed(path.parents), path)):
+        raise ValueError("symlink paths are not allowed")
+    return path
+
+
+def relative(root: Path, value: str) -> Path:
+    if not value or "\\" in value or ":" in value or any(ord(c) < 32 for c in value):
+        raise ValueError("input paths must be project-relative POSIX paths")
+    path = PurePosixPath(value)
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError("input paths must stay within the project")
+    return checked_path(root / path)
+
+
+def unique(items):
+    result = {}
+    for key, value in items:
+        if key in result:
+            raise ValueError("input contains a duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def invalid_number(_value):
+    raise ValueError("input contains a nonfinite number")
+
+
+def read_bytes(path: Path):
+    try:
+        if not stat.S_ISREG(path.stat().st_mode):
+            raise ValueError("input must be a regular file")
+        with path.open("rb") as stream:
+            data = stream.read(MAX_BYTES + 1)
+    except OSError:
+        raise ValueError("input could not be read") from None
+    if len(data) > MAX_BYTES:
+        raise ValueError("input exceeds the two MiB limit")
+    return data
+
+
+def read(path: Path):
+    data = read_bytes(path)
+    try:
+        obj = json.loads(data.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid_number)
+    except (UnicodeError, json.JSONDecodeError, RecursionError):
+        raise ValueError("input must be valid bounded UTF-8 JSON") from None
+    return obj, digest(data)
+
+
+def canonical(value) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode()
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def validate(value, schema, definitions, path):
+    """Check the keywords used by this package's input schema."""
+    if "$ref" in schema:
+        return validate(value, definitions[schema["$ref"].rsplit("/", 1)[-1]], definitions, path)
+    if "type" in schema:
+        choices = schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
+        if not any(type(value) is TYPES[name] for name in choices):
+            raise ValueError(f"{path} has the wrong JSON type")
+    if "const" in schema and value != schema["const"] or "enum" in schema and value not in schema["enum"]:
+        raise ValueError(f"{path} has an unsupported value")
+    if type(value) is dict:
+        props = schema.get("properties", {})
+        if any(k not in value for k in schema.get("required", [])):
+            raise ValueError(f"{path} is missing required fields")
+        if schema.get("additionalProperties") is False and value.keys() - props.keys():
+            raise ValueError(f"{path} has unrecognized fields")
+        for key in sorted(props.keys() & value.keys()):
+            validate(value[key], props[key], definitions, f"{path}/{key}")
+    elif type(value) is list:
+        if len(value) > schema.get("maxItems", len(value)) or len(value) < schema.get("minItems", 0):
+            raise ValueError(f"{path} has an unsupported number of entries")
+        if "items" in schema:
+            for idx, item in enumerate(value):
+                validate(item, schema["items"], definitions, f"{path}/{idx}")
+        if schema.get("uniqueItems") and len({canonical(item) for item in value}) != len(value):
+            raise ValueError(f"{path} has duplicate entries")
+    elif type(value) is str and "pattern" in schema and not re.fullmatch(schema["pattern"], value):
+        raise ValueError(f"{path} has an invalid format")
+    elif type(value) is int and not schema.get("minimum", value) <= value <= schema.get("maximum", value):
+        raise ValueError(f"{path} is outside permitted bounds")
+
+
+def policy(root, path):
+    doc, sha256 = read(relative(root, path))
+    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+    validate(doc, schema, schema["$defs"], "policy")
+    return doc, sha256
+
+
+def now(epoch=None):
+    current = datetime.fromtimestamp(epoch, UTC) if epoch is not None else datetime.now(UTC)
+    return current.isoformat(timespec="seconds")
+
+
+class Evidence:
+    def __init__(self, timestamp):
+        self.timestamp = timestamp
+        self.records = {}
+
+    def add(self, locator, sha256, location, observation, kind="artifact"):
+        ref = "api-" + digest(canonical([locator, sha256, location, observation]))
+        if ref not in self.records and len(self.records) >= 12000:
+            raise ValueError("evidence limit reached. Narrow the operation scope")
+        self.records[ref] = {
+            "schema_version": SCHEMA_VERSION, "evidence_id": ref, "kind": kind,
+            "source_locator": locator, "location": location, "sha256": sha256,
+            "observation": observation, "retrieved_at": self.timestamp,
+            "limitations": ["Static evidence or a supplied declaration. Effective controls are unverified."],
+        }
+        return ref

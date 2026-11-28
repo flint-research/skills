@@ -310,6 +310,47 @@
           "output": "A cryptography review report with evidence, remedial actions and explicit unresolved coverage."
         }
       ]
+    },
+    {
+      "id": "flint-api-security",
+      "package_name": "flint-api-security",
+      "category": "auditing",
+      "path": "auditing/api-security",
+      "dependencies": [],
+      "capabilities": [
+        {
+          "id": "api-security.api-inventory",
+          "purpose": "A source-linked endpoint inventory with declarations, unresolved references and coverage gaps.",
+          "skill": "auditing/api-security/skills/api-inventory/SKILL.md",
+          "routing_description": "Inventory authorized application API routes, methods, request and response declarations and documented authentication. Use for local OpenAPI or GraphQL exports and source registration review. Route privacy inventories and cloud IAM to their own review workflows.",
+          "inputs": "A scoped OpenAPI JSON file or GraphQL introspection export and optional authorized route source.",
+          "output": "A source-linked endpoint inventory with declarations, unresolved references and coverage gaps."
+        },
+        {
+          "id": "api-security.api-authz-review",
+          "purpose": "An authorization matrix with cited discrepancies and unverified enforcement.",
+          "skill": "auditing/api-security/skills/api-authz-review/SKILL.md",
+          "routing_description": "Review expected API caller identity, operation privileges, object ownership, tenant scope and property authorization against authorized policies and handler source. Use for application API authorization. Route cloud IAM and agent tool authority to their own audits.",
+          "inputs": "An API inventory, authorized handler or middleware source, and documented caller, role and object policy.",
+          "output": "An authorization matrix with cited discrepancies and unverified enforcement."
+        },
+        {
+          "id": "api-security.api-input-review",
+          "purpose": "Evidence-linked observations on request bounds, response declarations and operational control gaps.",
+          "skill": "auditing/api-security/skills/api-input-review/SKILL.md",
+          "routing_description": "Review application API input validation, response property controls, error behavior, resource limits and outbound destination policy from authorized contracts and source. Use for API request and response review. Route data retention and minimization inventories to Privacy Review.",
+          "inputs": "Scoped OpenAPI or GraphQL declarations and available local source and control metadata.",
+          "output": "Evidence-linked observations on request bounds, response declarations and operational control gaps."
+        },
+        {
+          "id": "api-security.api-regression",
+          "purpose": "A defensive regression plan with expected controls, evidence links and outstanding coverage.",
+          "skill": "auditing/api-security/skills/api-regression/SKILL.md",
+          "routing_description": "Design authorized local API regression checks with synthetic identities or mock services. Use for expected authentication, access, validation and resource-control behavior. Route live probing and exploit testing outside this workflow.",
+          "inputs": "An API inventory and findings with a documented expected control and scoped local test setup.",
+          "output": "A defensive regression plan with expected controls, evidence links and outstanding coverage."
+        }
+      ]
     }
   ]
 }
