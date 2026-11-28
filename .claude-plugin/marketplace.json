@@ -57,6 +57,12 @@
       "source": "./auditing/formal-verification",
       "description": "Check explicit properties of local Boolean and linear-integer models with exhaustive enumeration or Z3.",
       "category": "security"
+    },
+    {
+      "name": "flint-secure-architecture",
+      "source": "./auditing/secure-architecture",
+      "description": "Offline design review of trust boundaries, STRIDE questions, proposed controls and architecture changes.",
+      "category": "security"
     }
   ]
 }

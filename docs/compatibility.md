@@ -47,3 +47,7 @@ The Solana v1 evidence and claim records use their own schema and taxonomy. The 
 ## Formal Verification
 
 `flint-formal-verification` is a standalone Python 3.11+ package. The default engine exhaustively checks Boolean and explicitly bounded integer models. The optional Z3 adapter was tested with `z3-solver==4.16.0.0` on Linux. The JSON model language covers quantifier-free linear integer arithmetic and Booleans. Interactive host installation, Windows and model routing evaluations remain unverified.
+
+## Secure Architecture
+
+`flint-secure-architecture` is a standalone Python 3.11+ package with four skills. The CLI reviews v1 design JSON, checks mapped design excerpts and reconciles a restricted Mermaid flowchart subset. Its protocol traceability records describe design requirements and handoffs. Interactive host installation, Windows and model routing evaluations remain unverified.

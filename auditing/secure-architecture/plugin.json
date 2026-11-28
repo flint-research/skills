@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "flint-secure-architecture",
+  "version": "0.1.0",
+  "description": "Offline design review of trust boundaries, STRIDE questions, proposed controls and architecture changes.",
+  "author": {
+    "name": "Flint Research",
+    "url": "https://github.com/flint-research"
+  },
+  "homepage": "https://github.com/flint-research/skills/tree/main/auditing/secure-architecture",
+  "repository": "https://github.com/flint-research/skills",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "threat-model",
+    "stride",
+    "trust-boundaries",
+    "adr"
+  ]
+}

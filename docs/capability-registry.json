@@ -433,6 +433,47 @@
           "output": "An evidence-linked proof summary with explicit bounds, uncertainty and model-to-source review gaps."
         }
       ]
+    },
+    {
+      "id": "flint-secure-architecture",
+      "package_name": "flint-secure-architecture",
+      "category": "auditing",
+      "path": "auditing/secure-architecture",
+      "dependencies": [],
+      "capabilities": [
+        {
+          "id": "secure-architecture.system-model",
+          "purpose": "A normalized design model with source mappings, trust-boundary evidence and unresolved design assumptions.",
+          "skill": "auditing/secure-architecture/skills/system-model/SKILL.md",
+          "routing_description": "Normalize architecture for an authorized design review from design notes, data-flow diagrams and topology. Use for trust zones, identities, asset flows, external dependencies and protocol assumptions. Route live cloud inventory and IAM configuration to Cloud Security.",
+          "inputs": "Design notes or diagrams with scope, actors, data classifications, deployment zones and ownership.",
+          "output": "A normalized design model with source mappings, trust-boundary evidence and unresolved design assumptions."
+        },
+        {
+          "id": "secure-architecture.threat-model",
+          "purpose": "An evidence-linked register of STRIDE-style design questions with open, unresolved and addressed-in-design status.",
+          "skill": "auditing/secure-architecture/skills/threat-model/SKILL.md",
+          "routing_description": "Review authorized design-level security scenarios tied to declared data flows and protocol transitions. Use for STRIDE questions, trust crossings and design coverage. Route implementation vulnerabilities and live endpoint behavior to the owning audit plugin.",
+          "inputs": "A scoped design model with assets, identities, trust zones and declared controls.",
+          "output": "An evidence-linked register of STRIDE-style design questions with open, unresolved and addressed-in-design status."
+        },
+        {
+          "id": "secure-architecture.design-controls",
+          "purpose": "A linked control plan and draft ADRs with defensive alternatives and confirmation criteria.",
+          "skill": "auditing/secure-architecture/skills/design-controls/SKILL.md",
+          "routing_description": "Map architectural design risks and requirements to control choices, accountable owners and confirmation criteria. Use for design-stage control plans and draft ADRs. Route deployed control settings to Cloud Security and mathematical proof to Formal Verification.",
+          "inputs": "A reviewed design register, stated requirements, owner information and constraints on proposed controls.",
+          "output": "A linked control plan and draft ADRs with defensive alternatives and confirmation criteria."
+        },
+        {
+          "id": "secure-architecture.architecture-diff",
+          "purpose": "A two-sided evidence-linked record of design changes and the resulting unresolved decisions.",
+          "skill": "auditing/secure-architecture/skills/architecture-diff/SKILL.md",
+          "routing_description": "Compare before and after architecture design snapshots for changed trust boundaries, dependencies, assumptions, control decisions and protocol requirements. Use for design change reviews. Route source implementation diffs and infrastructure-as-code diffs to their owning audit plugins.",
+          "inputs": "Two design models for the same system with stable IDs and any supporting before and after diagrams or design notes.",
+          "output": "A two-sided evidence-linked record of design changes and the resulting unresolved decisions."
+        }
+      ]
     }
   ]
 }
