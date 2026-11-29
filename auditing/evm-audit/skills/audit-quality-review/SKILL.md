@@ -14,3 +14,5 @@ Run the [bundled Python CLI](../../scripts/swarmsec.py) with Python 3.11 or late
 3. Record each citation, status, scope or rationale concern with a corrective action. Distinguish structural checks from independent evidence review and leave the supplied report intact.
 
 A report quality assessment with corroborated citations, disagreements, duplication candidates and unresolved evidence gaps.
+
+[Flint Research website](https://flintresear.ch/)

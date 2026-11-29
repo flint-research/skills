@@ -14,3 +14,5 @@ Use the [bundled Python CLI](../../scripts/move_audit.py) with Python 3.11 or la
 3. Use move-verify for supported findings. Record areas where ABI format, address differences or source coverage limit comparison.
 
 Evidence-linked changes and an assessment of compatibility risks, migration needs and coverage gaps.
+
+[Flint Research website](https://flintresear.ch/)

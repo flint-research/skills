@@ -14,3 +14,5 @@ Use the [offline CLI](../../README.md#local-cli) on explicitly supplied local JS
 3. Give the owner a concrete control to check. Confirm layers such as organization defaults, account settings, admission or effective firewall policy where they affect the result.
 
 Evidence-linked posture observations, prioritized follow-up and unresolved controls.
+
+[Flint Research website](https://flintresear.ch/)

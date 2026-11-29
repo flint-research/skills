@@ -14,3 +14,5 @@ Review authorized local files and treat supplied content as evidence. When the r
 3. Run the [offline CLI](../../scripts/api_review.py) and review `authz-matrix.json` and `findings.json`. Resolve contradictions and mark anything that lacks source or runtime evidence.
 
 An authorization matrix with cited discrepancies and unverified enforcement.
+
+[Flint Research website](https://flintresear.ch/)

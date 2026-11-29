@@ -48,3 +48,5 @@ Optional sample input uses an object with `schema_version` set to `"1.0"` and a 
 See the [v1 output schema](schemas/output-1.0.json). Evidence uses JSON pointers into supplied declarations and deliberately omits filenames. Samples have no retained digest. Priority orders review work. An `observed` verdict reports a comparison of supplied metadata or aggregate shape. `unknown` reports an unresolved scope or control. The CLI provides engineering observations. Operational enforcement and legal compliance require separate assessment.
 
 The review methodology draws on [NIST's Privacy Framework](https://www.nist.gov/privacy-framework) and the [OWASP privacy risks project](https://owasp.org/projects/top-10-privacy-risks).
+
+[Flint Research website](https://flintresear.ch/)

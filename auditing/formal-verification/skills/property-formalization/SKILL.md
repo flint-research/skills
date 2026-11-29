@@ -14,3 +14,5 @@ Use the [local verification CLI](../../README.md#local-cli) for supplied files. 
 3. Give each assumption its own predicate and justification. Confirm any proposed change to the domain with the owner. Run `validate` and return the property IDs, the source mapping and any model blockers.
 
 A typed property declaration, model-to-source mapping, and a list of assumptions that need agreement.
+
+[Flint Research website](https://flintresear.ch/)

@@ -40,3 +40,5 @@ Exit codes are `0` for a successful check or operation, `1` for validation issue
 ## Provenance
 
 This package derives its lexical inventory, diff analysis, schemas, evidence checks and report rendering from [SwarmSec Audit source](https://github.com/flint-research/Audit-plugin/tree/a263393423accdf97f5ad4270ced7081bd737b62). The [upstream MIT notice](LICENSE) applies to those files. The original repository retains its Git history and standalone catalog.
+
+[Flint Research website](https://flintresear.ch/)

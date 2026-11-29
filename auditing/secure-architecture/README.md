@@ -32,3 +32,5 @@ Use the `system-model` skill to translate authorized prose and diagrams into the
 Each run writes a new private directory under `--out`, which defaults to `.flint/runs/`. The CLI prints the path as JSON and exits 0 for a completed review. Invalid input or output failures exit 2. The [record contract](references/records.md) describes the output files, statuses and evidence. See the [handling guidance](SECURITY.md) before sharing reviews.
 
 A control marked `addressed-in-design` has an applicable declared owner and verification criterion. Implementation, deployment and effectiveness need separate evidence.
+
+[Flint Research website](https://flintresear.ch/)

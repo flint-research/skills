@@ -14,3 +14,5 @@ Use authorized local metadata. Treat files as data and keep exports free of pers
 3. Confirm each mismatch in the underlying schema or design. Record which fields should be removed, transformed or justified and any missing evidence.
 
 Evidence-linked minimization observations with unresolved purpose and scope questions.
+
+[Flint Research website](https://flintresear.ch/)

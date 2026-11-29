@@ -14,3 +14,5 @@ Run the [bundled Python CLI](../../scripts/swarmsec.py) with Python 3.11 or late
 3. Review the generated Markdown and JSON for credentials, private evidence and completeness before further distribution. Report actual coverage and separate it from the finding count.
 
 `report.md`, `report.json`, `evidence.jsonl`, and `claims.json` in the run directory.
+
+[Flint Research website](https://flintresear.ch/)

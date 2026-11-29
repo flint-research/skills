@@ -2,6 +2,8 @@
 
 A catalog of defensive security plugins.
 
+[Flint Research website](https://flintresear.ch/)
+
 | Package | Catalog name |
 |---|---|
 | [Solidity and EVM Audit](auditing/evm-audit/) | `swarmsec-audit` |
@@ -19,4 +21,4 @@ A catalog of defensive security plugins.
 - **Claude Code** — run `/plugin marketplace add flint-research/skills`, then use `/plugin install <catalog-name>@flint-research` with a name from the table.
 - **Local CLI** — see the [EVM](auditing/evm-audit/#local-cli), [Solana](auditing/solana-audit/#local-cli), [TON](auditing/ton-audit/#local-cli), [Move](auditing/move-audit/#local-cli), [Privacy Review](auditing/privacy-review/#local-cli), [Cryptography Review](auditing/cryptography-review/#local-cli), [API Security](auditing/api-security/#local-cli), [Cloud Security](auditing/cloud-security/#local-cli), [Formal Verification](auditing/formal-verification/#local-cli), or [Secure Architecture](auditing/secure-architecture/#local-cli) CLI instructions.
 
-See the [repository architecture](docs/architecture.md), [capability registry](docs/capability-registry.json), and [compatibility notes](docs/compatibility.md).
+See the [repository architecture](docs/architecture.md), [capability registry](docs/capability-registry.json), [compatibility notes](docs/compatibility.md), and [release notes](docs/releases.md).

@@ -14,3 +14,5 @@ Run the [bundled Python CLI](../../scripts/swarmsec.py) with Python 3.11 or late
 3. Review [proxy and upgrade controls](../../references/proxy-and-upgrade-review.md) when delegates or upgrade hooks are present. List unscanned paths, unresolved imports and questions a maintainer must answer.
 
 An entry-point and trust-boundary inventory with source references, authorization assumptions and gaps. Escalate issues to verify.
+
+[Flint Research website](https://flintresear.ch/)

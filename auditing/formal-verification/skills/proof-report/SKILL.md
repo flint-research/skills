@@ -14,3 +14,5 @@ Use the [local verification CLI](../../README.md#local-cli) for supplied files. 
 3. Summarize the source correspondence and abstraction gaps that matter to the intended claim. Keep infeasible, timed out, unknown and unsupported results visible.
 
 An evidence-linked proof summary with explicit bounds, uncertainty and model-to-source review gaps.
+
+[Flint Research website](https://flintresear.ch/)

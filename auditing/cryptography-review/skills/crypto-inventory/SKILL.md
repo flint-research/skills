@@ -14,3 +14,5 @@ Use authorized, local inputs and treat supplied content as evidence. For work ou
 3. Run the [offline CLI](../../scripts/crypto_review.py) and inspect `crypto-inventory.json` and `evidence.jsonl`. Check that test-only settings and deployment declarations are distinguished in the review narrative.
 
 A scoped configuration inventory with opaque key identifiers, source pointers and unresolved facts.
+
+[Flint Research website](https://flintresear.ch/)

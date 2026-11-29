@@ -14,3 +14,5 @@ Use the [bundled Python CLI](../../scripts/move_audit.py) with Python 3.11 or la
 3. Run `review --findings` on the original scope. Review generated artifacts and coverage before sharing them.
 
 A validated Move report and portable evidence and claim records.
+
+[Flint Research website](https://flintresear.ch/)

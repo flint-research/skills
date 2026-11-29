@@ -14,3 +14,5 @@ Run the [bundled Python CLI](../../scripts/swarmsec.py) with Python 3.11 or late
 3. Explain exact match or mismatch using byte counts, SHA-256 digests and known build inputs. Exact comparison includes metadata, links and immutables. Treat absent source maps or unknown provenance as limits.
 
 JSON comparing local runtimes with a provenance summary. A match establishes equality of the supplied bytes only.
+
+[Flint Research website](https://flintresear.ch/)

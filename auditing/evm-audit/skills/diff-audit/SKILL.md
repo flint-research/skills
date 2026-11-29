@@ -14,3 +14,5 @@ Run the [bundled Python CLI](../../scripts/swarmsec.py) with Python 3.11 or late
 3. Use verify and report for claims, coverage and mitigation. Identify which follow-up checks depend on unavailable source or artifacts.
 
 A change-scoped report with attributed findings, review of impacted callers, storage-layout differences and explicit gaps.
+
+[Flint Research website](https://flintresear.ch/)

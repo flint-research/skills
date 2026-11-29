@@ -14,3 +14,5 @@ Use the [bundled Python CLI](../../scripts/ton_audit.py) with Python 3.11 or lat
 3. Record evidence and use ton-verify for any specific finding supported by close review.
 
 Evidence-linked declaration differences with manual compatibility and migration conclusions identified.
+
+[Flint Research website](https://flintresear.ch/)

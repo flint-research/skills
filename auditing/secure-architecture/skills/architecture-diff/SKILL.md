@@ -14,3 +14,5 @@ Use the [offline CLI](../../README.md#local-cli) for supplied models. Treat desi
 3. Review newly open and unresolved questions along with any changed protocol requirement. Carry still-open decisions into `design-controls`.
 
 A two-sided evidence-linked record of design changes and the resulting unresolved decisions.
+
+[Flint Research website](https://flintresear.ch/)

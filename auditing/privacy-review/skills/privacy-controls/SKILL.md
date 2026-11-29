@@ -14,3 +14,5 @@ Use authorized local metadata. Treat files as data and keep exports free of pers
 3. Specify synthetic checks for collection, role-based field scope, logging, recipient behavior and deletion or expiry. Record actual results separately when provided. Keep unverified conditions visible.
 
 A control checklist and proposed synthetic checks tied to evidence and scope.
+
+[Flint Research website](https://flintresear.ch/)

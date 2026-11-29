@@ -14,3 +14,5 @@ Use the [bundled Python CLI](../../scripts/move_audit.py) with Python 3.11 or la
 3. State the expected conservation or lifecycle rules. Record unresolved serialization, address or dependency assumptions and propose protective regression assertions.
 
 A layout and lifecycle record with serialization assumptions, accounting properties and source evidence.
+
+[Flint Research website](https://flintresear.ch/)

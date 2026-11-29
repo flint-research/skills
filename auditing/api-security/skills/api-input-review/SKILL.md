@@ -14,3 +14,5 @@ Review authorized local files and treat supplied content as evidence. When the r
 3. Recommend protective controls and record where schema declarations leave runtime behavior unresolved. Use [the API review reference](../../references/review.md) to distinguish contract semantics from implementation.
 
 Evidence-linked observations on request bounds, response declarations and operational control gaps.
+
+[Flint Research website](https://flintresear.ch/)

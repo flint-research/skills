@@ -14,3 +14,5 @@ Use the [offline CLI](../../README.md#local-cli) for supplied models. Treat desi
 3. For a protocol design, add states, transitions, actors, privileged operations, economic assumptions, failure modes and safety or liveness requirements. Run `review` and inspect the architecture, trust boundaries and protocol traceability.
 
 A normalized design model with source mappings, trust-boundary evidence and unresolved design assumptions.
+
+[Flint Research website](https://flintresear.ch/)

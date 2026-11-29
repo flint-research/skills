@@ -14,3 +14,5 @@ Use the [offline CLI](../../README.md#local-cli) for supplied models. Treat desi
 3. For each open or uncertain scenario, state the specific design decision and owner needed. Carry the reviewed register into `design-controls`.
 
 An evidence-linked register of STRIDE-style design questions with open, unresolved and addressed-in-design status.
+
+[Flint Research website](https://flintresear.ch/)

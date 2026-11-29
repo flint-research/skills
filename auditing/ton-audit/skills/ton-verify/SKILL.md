@@ -14,3 +14,5 @@ Use the [bundled Python CLI](../../scripts/ton_audit.py) with Python 3.11 or lat
 3. Run `review --findings` on the same scope and read the generated report and evidence references. Review the artifacts for sensitive content before distribution.
 
 A validated report and portable evidence, findings and claims records.
+
+[Flint Research website](https://flintresear.ch/)

@@ -50,3 +50,5 @@ A successful command returns JSON with `run_dir` and exits 0 even when it report
 In a diff run, resource, IAM, finding and claim files describe the after artifact. The comparison contains both sides. See the [record contract](references/records.md) for schemas, identifiers and unknown values. Keep the [input and output handling guidance](SECURITY.md) with review artifacts.
 
 Live access, effective network reachability and the state of external policy layers require separate evidence. The CLI parses JSON locally and starts no providers, deployments, or cluster operations.
+
+[Flint Research website](https://flintresear.ch/)

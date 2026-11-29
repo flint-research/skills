@@ -14,3 +14,5 @@ Use the [offline CLI](../../README.md#local-cli) on explicitly supplied local JS
 3. Identify the additional identity policy, resource policy, organization policy, permission boundary, session policy or Kubernetes binding evidence needed to close the question.
 
 Evidence-linked policy declarations and unresolved conditions, attachments and policy layers.
+
+[Flint Research website](https://flintresear.ch/)

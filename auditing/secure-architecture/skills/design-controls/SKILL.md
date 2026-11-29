@@ -14,3 +14,5 @@ Use the [offline CLI](../../README.md#local-cli) for supplied models. Treat desi
 3. For protocol requirements, read the traceability rows. Hand off candidate predicates to Formal Verification and behavioral review objectives to the relevant chain audit.
 
 A linked control plan and draft ADRs with defensive alternatives and confirmation criteria.
+
+[Flint Research website](https://flintresear.ch/)

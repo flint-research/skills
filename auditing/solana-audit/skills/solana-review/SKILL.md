@@ -15,3 +15,5 @@ Use the [bundled Python CLI](../../scripts/solana_audit.py) with Python 3.11 or 
 4. Use solana-verify for claims and report rendering. When an issue has no independent assessment or adequate evidence, keep it unresolved.
 
 Scoped review with evidence-linked findings, protective controls and coverage gaps.
+
+[Flint Research website](https://flintresear.ch/)

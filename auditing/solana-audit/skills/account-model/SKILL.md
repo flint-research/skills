@@ -14,3 +14,5 @@ Use the [bundled Python CLI](../../scripts/solana_audit.py) with Python 3.11 or 
 3. Evaluate unchecked and remaining accounts, optional groups and initialization, resizing and close behavior. Compare input constraints with the intended state transitions and mark gaps from unexpanded macros or missing configuration.
 
 An account graph with declaration differences, evidence IDs and open questions about effective constraints.
+
+[Flint Research website](https://flintresear.ch/)

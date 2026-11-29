@@ -8,61 +8,71 @@
       "name": "swarmsec-audit",
       "source": "./auditing/evm-audit",
       "description": "Defensive review for scoped Solidity and EVM projects, with evidence validation and offline reporting.",
-      "category": "security"
+      "category": "security",
+      "homepage": "https://flintresear.ch/"
     },
     {
       "name": "flint-solana-audit",
       "source": "./auditing/solana-audit",
       "description": "Offline defensive review of scoped Solana Rust programs and Anchor artifacts, with account, CPI, interface and evidence workflows.",
-      "category": "security"
+      "category": "security",
+      "homepage": "https://flintresear.ch/"
     },
     {
       "name": "flint-ton-audit",
       "source": "./auditing/ton-audit",
       "description": "Offline defensive review of TON contracts and supplied ABIs, covering messages, storage, interface changes, and findings.",
-      "category": "security"
+      "category": "security",
+      "homepage": "https://flintresear.ch/"
     },
     {
       "name": "flint-move-audit",
       "source": "./auditing/move-audit",
       "description": "Offline defensive auditing for Sui and Aptos Move source and local ABI exports, with authority, layout and evidence review.",
-      "category": "security"
+      "category": "security",
+      "homepage": "https://flintresear.ch/"
     },
     {
       "name": "flint-privacy-review",
       "source": "./auditing/privacy-review",
       "description": "Offline privacy engineering review of declared data categories, processing, retention, deletion and minimization.",
-      "category": "security"
+      "category": "security",
+      "homepage": "https://flintresear.ch/"
     },
     {
       "name": "flint-cryptography-review",
       "source": "./auditing/cryptography-review",
       "description": "Offline review of declared cryptographic operations, key lifecycle, nonce policy, TLS settings, and test evidence.",
-      "category": "security"
+      "category": "security",
+      "homepage": "https://flintresear.ch/"
     },
     {
       "name": "flint-api-security",
       "source": "./auditing/api-security",
       "description": "Offline review of API contracts, route declarations and supplied authentication, authorization and data controls.",
-      "category": "security"
+      "category": "security",
+      "homepage": "https://flintresear.ch/"
     },
     {
       "name": "flint-cloud-security",
       "source": "./auditing/cloud-security",
       "description": "Offline cloud security review of Terraform, CloudFormation, Kubernetes and AWS IAM declarations.",
-      "category": "security"
+      "category": "security",
+      "homepage": "https://flintresear.ch/"
     },
     {
       "name": "flint-formal-verification",
       "source": "./auditing/formal-verification",
       "description": "Check explicit properties of local Boolean and linear-integer models with exhaustive enumeration or Z3.",
-      "category": "security"
+      "category": "security",
+      "homepage": "https://flintresear.ch/"
     },
     {
       "name": "flint-secure-architecture",
       "source": "./auditing/secure-architecture",
       "description": "Offline design review of trust boundaries, STRIDE questions, proposed controls and architecture changes.",
-      "category": "security"
+      "category": "security",
+      "homepage": "https://flintresear.ch/"
     }
   ]
 }

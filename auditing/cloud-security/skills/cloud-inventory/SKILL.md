@@ -14,3 +14,5 @@ Use the [offline CLI](../../README.md#local-cli) on explicitly supplied local JS
 3. Record unresolved modules and templates, unsupported types and any environment excluded from the supplied snapshot.
 
 An evidence-linked resource inventory with opaque resource IDs, supported controls and unreviewed coverage.
+
+[Flint Research website](https://flintresear.ch/)

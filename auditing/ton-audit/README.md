@@ -60,3 +60,5 @@ To render reviewed findings, add `--findings path/to/findings.json`. The input i
 Severity is `critical`, `high`, `medium`, `low`, or `informational`. Verdict is `observed`, `supported`, `rejected`, or `unknown`. Report rendering checks citation and record integrity. The submitted review establishes the claim's substance.
 
 Add `--test-runs` to include existing protective outcomes. Supply a v1 object with a `test_runs` array and record `test_run_id`, `tool`, `tool_version`, `property`, and an `outcome` of `pass`, `fail`, or `inconclusive`. Outcome records are supplied attestations.
+
+[Flint Research website](https://flintresear.ch/)

@@ -14,3 +14,5 @@ Use the [bundled Python CLI](../../scripts/solana_audit.py) with Python 3.11 or 
 3. Run `review --findings` against the original scope with any supplied protective regression outcomes. Check the report against the validated findings and review for private material before sharing.
 
 A validated audit run with report, claim and evidence records.
+
+[Flint Research website](https://flintresear.ch/)

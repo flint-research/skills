@@ -14,3 +14,5 @@ Review authorized local files and treat supplied content as evidence. When the r
 3. Record actual test provenance only when evidence is supplied. Leave the rest as proposed checks and explain what implementation coverage is missing.
 
 A defensive regression plan with expected controls, evidence links and outstanding coverage.
+
+[Flint Research website](https://flintresear.ch/)

@@ -14,3 +14,5 @@ Run the [bundled Python CLI](../../scripts/swarmsec.py) with Python 3.11 or late
 3. Use [specialist review](../../references/specialist-review.md) for bridges. Use invariants for behavioral properties and verify for candidate evidence. Keep scanner leads separate from source-backed conclusions.
 
 An accounting and dependency map, cited exceptions, affected guarantees and proposed controls. Specify the configuration and units behind each conclusion.
+
+[Flint Research website](https://flintresear.ch/)

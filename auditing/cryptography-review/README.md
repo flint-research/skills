@@ -44,3 +44,5 @@ Units for key, tag and nonce sizes are bits. Argon2id memory is in KiB. Work fac
 | `run.json`, `claims.json`, `evidence.jsonl` | Run metadata, review claims and evidence pointers |
 
 The [v1 output schema](schemas/output-1.0.json) describes the records. An `observed` result identifies a deviation in the supplied declarations. `unknown` indicates incomplete or unsupported evidence. `consistent` means the supplied settings fit that check. SHA-256 and HMAC-SHA-256 public vectors exercise this CLI's Python runtime. Application AEAD, TLS and provider behavior require separately verified evidence.
+
+[Flint Research website](https://flintresear.ch/)

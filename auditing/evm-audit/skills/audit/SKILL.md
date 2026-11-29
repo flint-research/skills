@@ -16,3 +16,5 @@ Run the [bundled Python CLI](../../scripts/swarmsec.py) with Python 3.11 or late
 5. Use report to validate and render the result. State source and configuration gaps even when no finding survives review.
 
 A scoped report with substantiated issues, unresolved hypotheses, rejected claims and coverage. Name the smallest remediation and a protective regression assertion for each supported issue.
+
+[Flint Research website](https://flintresear.ch/)

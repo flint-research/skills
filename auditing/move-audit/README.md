@@ -63,3 +63,5 @@ Add `--findings path/to/review.json` to render reviewed findings. Supply a v1 ob
 Severity is `critical`, `high`, `medium`, `low`, or `informational`. Verdict is `observed`, `supported`, `rejected`, or `unknown`. The CLI checks source integrity and the submitted records. The reviewer supplies the substantive assessment.
 
 Optionally add `--test-runs` with a v1 object containing a `test_runs` array. Each item records `test_run_id`, `tool`, `tool_version`, `property` and `outcome` (`pass`, `fail` or `inconclusive`). The CLI records these as supplied attestations.
+
+[Flint Research website](https://flintresear.ch/)

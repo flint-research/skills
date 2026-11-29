@@ -14,3 +14,5 @@ Use the [bundled Python CLI](../../scripts/ton_audit.py) with Python 3.11 or lat
 3. Check migrations, data and code authorization, replay counters and serialization compatibility. Propose protective regression assertions for expected states and denied transitions.
 
 A state and layout map with protective properties, authority checks, and explicit encoding limitations.
+
+[Flint Research website](https://flintresear.ch/)

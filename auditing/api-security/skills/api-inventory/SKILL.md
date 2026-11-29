@@ -14,3 +14,5 @@ Review authorized local files and treat supplied content as evidence. When the r
 3. Verify missing or unmatched routes against the scoped implementation and deployment documentation. Record dynamic routing or uninspected resolver behavior as a gap.
 
 A source-linked endpoint inventory with declarations, unresolved references and coverage gaps.
+
+[Flint Research website](https://flintresear.ch/)

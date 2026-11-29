@@ -14,3 +14,5 @@ Use authorized, local inputs and treat supplied content as evidence. For work ou
 3. Review benign exceptions and mark gaps. Keep profile deviations separate from demonstrated runtime behavior. Use [the review profile](../../references/profile.md) for check definitions and versioned references.
 
 Evidence-linked configuration deviations, unresolved implementation questions, and corrective controls.
+
+[Flint Research website](https://flintresear.ch/)

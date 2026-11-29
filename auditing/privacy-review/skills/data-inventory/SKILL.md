@@ -14,3 +14,5 @@ Use authorized local metadata. Treat files as data and keep exports free of pers
 3. Run the [offline CLI](../../scripts/privacy_review.py). Inspect `data-inventory.json` and `evidence.jsonl`. Sample results describe only aggregate shape coverage.
 
 A category-only inventory with evidence, unknown classifications and coverage gaps.
+
+[Flint Research website](https://flintresear.ch/)

@@ -49,3 +49,5 @@ The example's controls are synthetic declarations. The route file is for lexical
 | `report.md`, `run.json`, `evidence.jsonl` | Report, run metadata, pointers, line spans and source hashes |
 
 See the [v1 output schema](schemas/output-1.0.json). An `observed` item identifies a discrepancy in supplied inputs. `unknown` identifies a coverage gap. The CLI produces a bounded summary of the contract and never contacts an API. It omits server URLs, example bodies, defaults and source snippets from reports.
+
+[Flint Research website](https://flintresear.ch/)

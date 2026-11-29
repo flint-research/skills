@@ -15,3 +15,5 @@ Run the [bundled Python CLI](../../scripts/swarmsec.py) with Python 3.11 or late
 4. Apply [severity and confidence](../../references/severity-and-confidence.md) separately. Preserve rejected hypotheses and their reasons.
 
 A v1 finding with a clear verdict, reviewer rationale, cited evidence and remediation. Record what remains unknown.
+
+[Flint Research website](https://flintresear.ch/)

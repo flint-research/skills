@@ -45,3 +45,5 @@ The model's directory is the default root for mapped files. Use `--source-root` 
 | `unknown` | The engine or replay did not establish a verdict. The receipt records which step was inconclusive. |
 | `timeout` | The check reached its time budget. |
 | `unsupported` | The model or engine falls outside the supported contract. |
+
+[Flint Research website](https://flintresear.ch/)

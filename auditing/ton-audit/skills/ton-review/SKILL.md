@@ -15,3 +15,5 @@ Use the [bundled Python CLI](../../scripts/ton_audit.py) with Python 3.11 or lat
 4. Use ton-verify for independent assessment, counterevidence, remediation and report delivery.
 
 A source-cited TON audit with reviewed claims and documented coverage.
+
+[Flint Research website](https://flintresear.ch/)

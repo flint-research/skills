@@ -14,3 +14,5 @@ Use the [bundled Python CLI](../../scripts/solana_audit.py) with Python 3.11 or 
 3. For token integrations, confirm the intended token program and extension assumptions using [the review reference](../../references/review.md). Mark actual deployment and runtime behavior unknown if the inputs do not establish them.
 
 A list of CPI boundaries with validated target identity assumptions, privileges, token semantics, evidence and coverage gaps.
+
+[Flint Research website](https://flintresear.ch/)

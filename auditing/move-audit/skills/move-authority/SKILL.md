@@ -14,3 +14,5 @@ Use the [bundled Python CLI](../../scripts/move_audit.py) with Python 3.11 or la
 3. Document where authorization is enforced and where it depends on external state or policy. Treat lexical markers and parameter names as evidence to verify.
 
 A source-linked authority map with entry points, required authorities, upgrade controls and unresolved custody evidence.
+
+[Flint Research website](https://flintresear.ch/)

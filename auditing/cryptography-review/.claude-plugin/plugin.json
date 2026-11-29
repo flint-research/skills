@@ -4,7 +4,7 @@
   "description": "Offline review of declared cryptographic operations, key lifecycle, nonce policy, TLS settings, and test evidence.",
   "author": {
     "name": "Flint Research",
-    "url": "https://github.com/flint-research"
+    "url": "https://flintresear.ch/"
   },
   "homepage": "https://github.com/flint-research/skills/tree/main/auditing/cryptography-review",
   "repository": "https://github.com/flint-research/skills",

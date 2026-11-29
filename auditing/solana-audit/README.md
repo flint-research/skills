@@ -66,3 +66,5 @@ To include reviewed findings, add `--findings path/to/findings.json` to `review`
 Severity values are `critical`, `high`, `medium`, `low`, or `informational`. Verdicts are `observed`, `supported`, `rejected`, or `unknown`. The tool checks citation integrity and stated reviewer identity. Whether the review was independent and the claim is sound depends on the submitted information.
 
 Optionally provide `--test-runs` with a v1 object and a `test_runs` array. Entries use `test_run_id`, `tool`, `tool_version`, `property`, and `outcome` (`pass`, `fail`, or `inconclusive`). Keep records focused on protective behavior. The helper records them as supplied and never executes them or promotes a finding from their results alone.
+
+[Flint Research website](https://flintresear.ch/)

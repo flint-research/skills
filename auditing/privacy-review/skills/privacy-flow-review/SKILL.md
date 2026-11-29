@@ -14,3 +14,5 @@ Use authorized local metadata. Treat files as data and keep exports free of pers
 3. Run the [offline CLI](../../scripts/privacy_review.py) and inspect `processing-flows.json` and `retention-matrix.json`. Confirm declarations with the responsible owners before treating a control as operational.
 
 An evidence-linked flow map, retention matrix and list of missing lifecycle declarations.
+
+[Flint Research website](https://flintresear.ch/)

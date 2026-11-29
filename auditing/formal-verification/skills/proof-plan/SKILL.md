@@ -14,3 +14,5 @@ Use the [local verification CLI](../../README.md#local-cli) for supplied files. 
 3. Plan a domain-feasibility check followed by the negated property. Decide what evidence would justify each verdict. For implication properties, add a separate feasibility check for the antecedent when that case matters.
 
 A proof plan with assumptions, engine, explicit search bounds and decision criteria.
+
+[Flint Research website](https://flintresear.ch/)

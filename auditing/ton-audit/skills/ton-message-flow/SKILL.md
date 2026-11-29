@@ -14,3 +14,5 @@ Use the [bundled Python CLI](../../scripts/ton_audit.py) with Python 3.11 or lat
 3. Review value, reserves and forwarding fees for each outgoing action. Separate the message bounce bit from send-mode flags and verify obligations when an action fails. See [TON review boundaries](../../references/review.md).
 
 A source-backed message and action inventory with sender assumptions, failure handling and coverage gaps.
+
+[Flint Research website](https://flintresear.ch/)

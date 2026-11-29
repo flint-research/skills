@@ -14,7 +14,10 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Security"
+      "category": "Security",
+      "interface": {
+        "websiteURL": "https://flintresear.ch/"
+      }
     },
     {
       "name": "flint-solana-audit",
@@ -26,7 +29,10 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Security"
+      "category": "Security",
+      "interface": {
+        "websiteURL": "https://flintresear.ch/"
+      }
     },
     {
       "name": "flint-ton-audit",
@@ -38,7 +44,10 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Security"
+      "category": "Security",
+      "interface": {
+        "websiteURL": "https://flintresear.ch/"
+      }
     },
     {
       "name": "flint-move-audit",
@@ -50,7 +59,10 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Security"
+      "category": "Security",
+      "interface": {
+        "websiteURL": "https://flintresear.ch/"
+      }
     },
     {
       "name": "flint-privacy-review",
@@ -62,7 +74,10 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Security"
+      "category": "Security",
+      "interface": {
+        "websiteURL": "https://flintresear.ch/"
+      }
     },
     {
       "name": "flint-cryptography-review",
@@ -74,7 +89,10 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Security"
+      "category": "Security",
+      "interface": {
+        "websiteURL": "https://flintresear.ch/"
+      }
     },
     {
       "name": "flint-api-security",
@@ -86,7 +104,10 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Security"
+      "category": "Security",
+      "interface": {
+        "websiteURL": "https://flintresear.ch/"
+      }
     },
     {
       "name": "flint-cloud-security",
@@ -98,7 +119,10 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Security"
+      "category": "Security",
+      "interface": {
+        "websiteURL": "https://flintresear.ch/"
+      }
     },
     {
       "name": "flint-formal-verification",
@@ -110,7 +134,10 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Security"
+      "category": "Security",
+      "interface": {
+        "websiteURL": "https://flintresear.ch/"
+      }
     },
     {
       "name": "flint-secure-architecture",
@@ -122,7 +149,10 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Security"
+      "category": "Security",
+      "interface": {
+        "websiteURL": "https://flintresear.ch/"
+      }
     }
   ]
 }

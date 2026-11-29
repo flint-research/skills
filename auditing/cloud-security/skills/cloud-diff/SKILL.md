@@ -14,3 +14,5 @@ Use the [offline CLI](../../README.md#local-cli) on explicitly supplied local JS
 3. Treat removed finding rules as changes in the supplied view. Check for omissions, re-addressed resources and unresolved values before interpreting them as improvements.
 
 A two-sided evidence record of added, removed and changed scoped resource projections.
+
+[Flint Research website](https://flintresear.ch/)

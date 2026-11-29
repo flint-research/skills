@@ -14,3 +14,5 @@ Use the [local verification CLI](../../README.md#local-cli) for supplied files. 
 3. For a counterexample, match the recorded assignment hash and require successful replay against assumptions, bounds and the negated predicate. Explain which mapping or abstraction still requires human review.
 
 A checked receipt with feasibility, negated-property result, and any locally validated mathematical counterexample.
+
+[Flint Research website](https://flintresear.ch/)

@@ -14,3 +14,5 @@ Run the [bundled Python CLI](../../scripts/swarmsec.py) with Python 3.11 or late
 3. Review supplied test output as evidence. Record the test identity, scoped revision, configuration and exact result. If evidence is absent or incomplete, mark the property as untested or inconclusive.
 
 A property table with predicates, assumptions, protective regression assertions, observed outcomes and remaining coverage gaps.
+
+[Flint Research website](https://flintresear.ch/)

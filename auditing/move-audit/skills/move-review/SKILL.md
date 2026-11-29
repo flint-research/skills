@@ -15,3 +15,5 @@ Use the [bundled Python CLI](../../scripts/move_audit.py) with Python 3.11 or la
 4. Use move-verify for reviewed claims. Identify where lexical or supplied ABI evidence leaves uncertainty.
 
 A scoped Move audit with reviewed findings, remediations and coverage gaps.
+
+[Flint Research website](https://flintresear.ch/)

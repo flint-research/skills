@@ -14,3 +14,5 @@ Use the [bundled Python CLI](../../scripts/solana_audit.py) with Python 3.11 or 
 3. Document harmless descriptor changes separately from changes with a supported impact. Label source-only, generated, or runtime behaviors that the supplied artifacts cannot establish.
 
 Evidence-linked declaration differences and an assessment of compatibility risks and missing deployment or migration evidence.
+
+[Flint Research website](https://flintresear.ch/)
