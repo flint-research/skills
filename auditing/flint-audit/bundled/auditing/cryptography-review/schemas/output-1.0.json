@@ -1,0 +1,856 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/flint-research/skills/auditing/cryptography-review/schemas/output-1.0.json",
+  "title": "Flint Cryptography Review v1 output artifacts",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Inventory"
+    },
+    {
+      "$ref": "#/$defs/Mapping"
+    },
+    {
+      "$ref": "#/$defs/VectorResults"
+    },
+    {
+      "$ref": "#/$defs/Claims"
+    },
+    {
+      "$ref": "#/$defs/Run"
+    },
+    {
+      "$ref": "#/$defs/Evidence"
+    }
+  ],
+  "$defs": {
+    "Key": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^K[0-9]{3,8}$"
+        },
+        "storage": {
+          "enum": [
+            "kms",
+            "hsm",
+            "keystore",
+            "environment",
+            "inline",
+            "unknown"
+          ]
+        },
+        "generation": {
+          "enum": [
+            "system-csprng",
+            "managed-provider",
+            "non-cryptographic",
+            "unknown"
+          ]
+        },
+        "rotation": {
+          "enum": [
+            "documented-policy",
+            "none",
+            "unknown"
+          ]
+        },
+        "exportable": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^crypto-[a-f0-9]{64}$"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "storage",
+        "generation",
+        "rotation",
+        "exportable",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "Provider": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "enum": [
+            "openssl",
+            "boringssl",
+            "libressl",
+            "libsodium",
+            "platform-native",
+            "python-stdlib",
+            "webcrypto",
+            "bouncycastle",
+            "rustcrypto",
+            "other",
+            "unknown"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9][0-9A-Za-z.+_-]{0,31}$"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "Settings": {
+      "type": "object",
+      "properties": {
+        "key_bits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 32768
+        },
+        "tag_bits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "nonce_bits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "nonce_strategy": {
+          "enum": [
+            "counter",
+            "system-random",
+            "protocol-managed",
+            "fixed",
+            "non-cryptographic",
+            "unknown",
+            null
+          ]
+        },
+        "uniqueness_evidenced": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "random_source": {
+          "enum": [
+            "system-csprng",
+            "managed-provider",
+            "non-cryptographic",
+            "unknown",
+            null
+          ]
+        },
+        "authentication_order": {
+          "enum": [
+            "encrypt-then-mac",
+            "aead",
+            "none",
+            "unknown",
+            null
+          ]
+        },
+        "signature_hash": {
+          "enum": [
+            "sha256",
+            "sha384",
+            "sha512",
+            "sha1",
+            "md5",
+            null
+          ]
+        },
+        "purpose_bound_context": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "password_salt": {
+          "enum": [
+            "per-record-random",
+            "fixed",
+            "absent",
+            "unknown",
+            null
+          ]
+        },
+        "work_factor": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 100000000
+        },
+        "memory_kib": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "parallelism": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 128
+        },
+        "tls_min": {
+          "enum": [
+            "ssl3",
+            "tls1.0",
+            "tls1.1",
+            "tls1.2",
+            "tls1.3",
+            null
+          ]
+        },
+        "tls_max": {
+          "enum": [
+            "ssl3",
+            "tls1.0",
+            "tls1.1",
+            "tls1.2",
+            "tls1.3",
+            null
+          ]
+        },
+        "tls_role": {
+          "enum": [
+            "client",
+            "server",
+            null
+          ]
+        },
+        "peer_certificate_verified": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "peer_identity_verified": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "tls12_key_exchange": {
+          "enum": [
+            "ecdhe",
+            "dhe",
+            "static-rsa",
+            "static-dh",
+            "static-ecdh",
+            "anonymous",
+            "other",
+            null
+          ]
+        },
+        "tls12_aead_only": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "tls_auth": {
+          "enum": [
+            "certificate",
+            "pre-shared-key",
+            "unknown",
+            null
+          ]
+        },
+        "block_size": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "aead_direction": {
+          "enum": [
+            "seal",
+            "open",
+            "both",
+            null
+          ]
+        },
+        "tag_verified_before_use": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Operation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^O[0-9]{3,8}$"
+        },
+        "purpose": {
+          "enum": [
+            "encryption",
+            "signature",
+            "signature-verification",
+            "mac",
+            "security-digest",
+            "checksum",
+            "password-storage",
+            "key-derivation",
+            "key-agreement",
+            "randomness",
+            "transport"
+          ]
+        },
+        "algorithm": {
+          "enum": [
+            "aes-gcm",
+            "chacha20-poly1305",
+            "aes-gcm-siv",
+            "aes-cbc",
+            "aes-ctr",
+            "aes-ecb",
+            "des",
+            "3des",
+            "rc4",
+            "rsa-pss",
+            "rsa-pkcs1-v1_5",
+            "ed25519",
+            "ecdsa-p256",
+            "x25519",
+            "hmac-sha256",
+            "hmac-sha384",
+            "hmac-sha512",
+            "sha256",
+            "sha384",
+            "sha512",
+            "sha1",
+            "md5",
+            "argon2id",
+            "pbkdf2-sha256",
+            "scrypt",
+            "bcrypt",
+            "hkdf-sha256",
+            "csprng",
+            "tls",
+            "other",
+            null
+          ]
+        },
+        "key_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^K[0-9]{3,8}$"
+        },
+        "provider": {
+          "$ref": "#/$defs/Provider"
+        },
+        "settings": {
+          "$ref": "#/$defs/Settings"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^crypto-[a-f0-9]{64}$"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "algorithm",
+        "key_id",
+        "provider",
+        "settings",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "SampleNonce": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "operation_id": {
+          "type": "string",
+          "pattern": "^O[0-9]{3,8}$"
+        },
+        "nonce_label": {
+          "type": "string",
+          "pattern": "^N[0-9]{3,8}$"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^crypto-[a-f0-9]{64}$"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "operation_id",
+        "nonce_label",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "Inventory": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Key"
+          }
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Operation"
+          }
+        },
+        "synthetic_nonce_observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SampleNonce"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "keys",
+        "operations",
+        "synthetic_nonce_observations"
+      ],
+      "additionalProperties": false
+    },
+    "Mapping": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^CRY-[a-f0-9]{16}$"
+              },
+              "rule": {
+                "type": "string"
+              },
+              "subjects": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "result": {
+                "enum": [
+                  "consistent",
+                  "observed",
+                  "unknown"
+                ]
+              },
+              "priority": {
+                "enum": [
+                  "high",
+                  "medium"
+                ]
+              },
+              "reference": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "remediation": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^crypto-[a-f0-9]{64}$"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "rule",
+              "subjects",
+              "result",
+              "priority",
+              "reference",
+              "description",
+              "remediation",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "checks"
+      ],
+      "additionalProperties": false
+    },
+    "VectorResults": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "algorithm": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "operation_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "case": {
+                "type": "string"
+              },
+              "execution": {
+                "enum": [
+                  "cli-runtime",
+                  "supplied-attestation"
+                ]
+              },
+              "outcome": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "inconclusive"
+                ]
+              },
+              "reference": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^crypto-[a-f0-9]{64}$"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "algorithm",
+              "operation_id",
+              "case",
+              "execution",
+              "outcome",
+              "reference",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "results"
+      ],
+      "additionalProperties": false
+    },
+    "Claims": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "pattern": "^CRY-[a-f0-9]{16}$"
+              },
+              "claim_type": {
+                "type": "string"
+              },
+              "verdict": {
+                "enum": [
+                  "observed",
+                  "unknown"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^crypto-[a-f0-9]{64}$"
+                }
+              },
+              "reviewer_record": {
+                "type": "null"
+              },
+              "confidence_rationale": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "claim_id",
+              "claim_type",
+              "verdict",
+              "evidence_ids",
+              "reviewer_record",
+              "confidence_rationale"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "claims"
+      ],
+      "additionalProperties": false
+    },
+    "Run": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "plugin_id": {
+          "const": "flint-cryptography-review"
+        },
+        "plugin_version": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_locator": {
+                "enum": [
+                  "input:inventory",
+                  "builtin:vectors"
+                ]
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "source_locator",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "completed-with-gaps",
+            "self-check-failed"
+          ]
+        },
+        "coverage_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tool_versions": {
+          "type": "object",
+          "properties": {
+            "python": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "python"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "plugin_id",
+        "plugin_version",
+        "inputs",
+        "started_at",
+        "finished_at",
+        "status",
+        "coverage_gaps",
+        "tool_versions"
+      ],
+      "additionalProperties": false
+    },
+    "Evidence": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^crypto-[a-f0-9]{64}$"
+        },
+        "kind": {
+          "enum": [
+            "test",
+            "artifact"
+          ]
+        },
+        "source_locator": {
+          "enum": [
+            "input:inventory",
+            "builtin:vectors"
+          ]
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "json_pointer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "json_pointer"
+          ],
+          "additionalProperties": false
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observation": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schema_version",
+        "evidence_id",
+        "kind",
+        "source_locator",
+        "location",
+        "sha256",
+        "observation",
+        "limitations",
+        "retrieved_at"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

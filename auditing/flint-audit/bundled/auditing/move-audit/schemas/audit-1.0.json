@@ -1,0 +1,1392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/flint-research/skills/auditing/move-audit/schemas/audit-1.0.json",
+  "title": "Flint Move Audit v1 artifacts",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Run"
+    },
+    {
+      "$ref": "#/$defs/Evidence"
+    },
+    {
+      "$ref": "#/$defs/Findings"
+    },
+    {
+      "$ref": "#/$defs/Tests"
+    },
+    {
+      "$ref": "#/$defs/Claims"
+    },
+    {
+      "$ref": "#/$defs/Diff"
+    },
+    {
+      "$ref": "#/$defs/Inventory"
+    },
+    {
+      "$ref": "#/$defs/Authority"
+    },
+    {
+      "$ref": "#/$defs/Layouts"
+    }
+  ],
+  "$defs": {
+    "Evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "evidence_id",
+        "kind",
+        "source_locator",
+        "location",
+        "sha256",
+        "observation",
+        "limitations",
+        "retrieved_at"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^move-[0-9a-f]{64}$"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "artifact"
+          ]
+        },
+        "source_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file",
+                "start_line",
+                "end_line"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "start_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "end_line": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file",
+                "json_pointer"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "json_pointer": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "Run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "run_id",
+        "plugin_id",
+        "plugin_version",
+        "inputs",
+        "started_at",
+        "finished_at",
+        "tool_versions",
+        "status",
+        "coverage_gaps"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "plugin_id": {
+          "const": "flint-move-audit"
+        },
+        "plugin_version": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256",
+              "size_bytes"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "size_bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tool_versions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "completed-with-gaps"
+          ]
+        },
+        "coverage_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Findings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "findings"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claim_id",
+              "claim_type",
+              "evidence_ids",
+              "verdict",
+              "confidence_rationale",
+              "reviewer_record",
+              "title",
+              "summary",
+              "severity",
+              "discovered_by",
+              "remediation"
+            ],
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "pattern": "^MOVE-[0-9]{3,8}$"
+              },
+              "claim_type": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^move-[0-9a-f]{64}$"
+                }
+              },
+              "verdict": {
+                "enum": [
+                  "observed",
+                  "supported",
+                  "rejected",
+                  "unknown"
+                ]
+              },
+              "confidence_rationale": {
+                "type": "string"
+              },
+              "reviewer_record": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "reviewer",
+                      "rationale"
+                    ],
+                    "properties": {
+                      "reviewer": {
+                        "type": "string"
+                      },
+                      "rationale": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "severity": {
+                "enum": [
+                  "critical",
+                  "high",
+                  "medium",
+                  "low",
+                  "informational"
+                ]
+              },
+              "discovered_by": {
+                "type": "string"
+              },
+              "remediation": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "Tests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "test_runs"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "test_runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_run_id",
+              "tool",
+              "tool_version",
+              "outcome",
+              "property",
+              "evidence_ids"
+            ],
+            "properties": {
+              "test_run_id": {
+                "type": "string"
+              },
+              "tool": {
+                "type": "string"
+              },
+              "tool_version": {
+                "type": "string"
+              },
+              "outcome": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "inconclusive"
+                ]
+              },
+              "property": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^move-[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "run_id",
+        "claims"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claim_id",
+              "claim_type",
+              "evidence_ids",
+              "verdict",
+              "confidence_rationale",
+              "reviewer_record"
+            ],
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "pattern": "^MOVE-[0-9]{3,8}$"
+              },
+              "claim_type": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^move-[0-9a-f]{64}$"
+                }
+              },
+              "verdict": {
+                "enum": [
+                  "observed",
+                  "supported",
+                  "rejected",
+                  "unknown"
+                ]
+              },
+              "confidence_rationale": {
+                "type": "string"
+              },
+              "reviewer_record": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "reviewer",
+                      "rationale"
+                    ],
+                    "properties": {
+                      "reviewer": {
+                        "type": "string"
+                      },
+                      "rationale": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "Diff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "status",
+        "changes",
+        "evidence",
+        "limitations",
+        "dialect"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "status": {
+          "enum": [
+            "differences-observed",
+            "same-reported-surface"
+          ]
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "section",
+              "name",
+              "before",
+              "after",
+              "evidence_ids"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "before": {},
+              "after": {},
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^move-[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dialect": {
+          "enum": [
+            "sui",
+            "aptos"
+          ]
+        }
+      }
+    },
+    "Inventory": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "dialect",
+        "analysis_kind",
+        "source_scope",
+        "source_files",
+        "modules",
+        "abi_modules",
+        "manifest",
+        "coverage_gaps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "dialect": {
+          "enum": [
+            "sui",
+            "aptos"
+          ]
+        },
+        "analysis_kind": {
+          "const": "lexical-and-supplied-abi"
+        },
+        "source_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "module",
+              "evidence_ids"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "module": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^move-[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "abi_modules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AbiModule"
+          }
+        },
+        "manifest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Manifest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Manifest": {
+      "type": "object",
+      "required": [
+        "name",
+        "addresses",
+        "dependencies",
+        "evidence_ids",
+        "edition",
+        "upgrade_policy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "addresses": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "kind"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "git",
+                  "local",
+                  "on-chain",
+                  "other"
+                ]
+              }
+            }
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^move-[0-9a-f]{64}$"
+          }
+        },
+        "edition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "upgrade_policy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "AbiModule": {
+      "type": "object",
+      "required": [
+        "module",
+        "friends",
+        "functions",
+        "layouts",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "module": {
+          "type": "string"
+        },
+        "friends": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "functions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AbiFunction"
+          }
+        },
+        "layouts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AbiLayout"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^move-[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "AbiFunction": {
+      "type": "object",
+      "required": [
+        "name",
+        "visibility",
+        "entry",
+        "view",
+        "type_parameters",
+        "parameters",
+        "returns",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "visibility": {
+          "enum": [
+            "private",
+            "public",
+            "friend",
+            "package"
+          ]
+        },
+        "entry": {
+          "type": "boolean"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type_parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "abilities",
+              "phantom"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "abilities": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "copy",
+                    "drop",
+                    "store",
+                    "key"
+                  ]
+                }
+              },
+              "phantom": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "returns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^move-[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "AbiLayout": {
+      "type": "object",
+      "required": [
+        "name",
+        "kind",
+        "abilities",
+        "type_parameters",
+        "fields",
+        "variants",
+        "native",
+        "event",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "struct",
+            "enum"
+          ]
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "copy",
+              "drop",
+              "store",
+              "key"
+            ]
+          }
+        },
+        "type_parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "abilities",
+              "phantom"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "abilities": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "copy",
+                    "drop",
+                    "store",
+                    "key"
+                  ]
+                }
+              },
+              "phantom": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "fields"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "type"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "native": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^move-[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "Authority": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "dialect",
+        "functions",
+        "markers",
+        "friends",
+        "declaration_differences"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "dialect": {
+          "enum": [
+            "sui",
+            "aptos"
+          ]
+        },
+        "functions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceFunction"
+          }
+        },
+        "markers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "module",
+              "function",
+              "primitive",
+              "kind",
+              "test_only",
+              "evidence_ids"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "module": {
+                "type": "string"
+              },
+              "function": {
+                "type": "string"
+              },
+              "primitive": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "test_only": {
+                "type": "boolean"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^move-[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "friends": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "module",
+              "friend",
+              "evidence_ids"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "module": {
+                "type": "string"
+              },
+              "friend": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^move-[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "declaration_differences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "module",
+              "member",
+              "field",
+              "source",
+              "abi",
+              "evidence_ids"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "module": {
+                "type": "string"
+              },
+              "member": {
+                "type": "string"
+              },
+              "field": {
+                "type": "string"
+              },
+              "source": {},
+              "abi": {},
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^move-[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "SourceFunction": {
+      "type": "object",
+      "required": [
+        "module",
+        "name",
+        "visibility",
+        "entry",
+        "view_attribute",
+        "native",
+        "test_only",
+        "parameters",
+        "signature_sha256",
+        "acquires",
+        "authority_type_hints",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "module": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "visibility": {
+          "enum": [
+            "private",
+            "public",
+            "friend",
+            "package"
+          ]
+        },
+        "entry": {
+          "type": "boolean"
+        },
+        "view_attribute": {
+          "type": "boolean"
+        },
+        "native": {
+          "type": "boolean"
+        },
+        "test_only": {
+          "type": "boolean"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type",
+              "reference",
+              "evidence_ids"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": {
+                "type": "string"
+              },
+              "reference": {
+                "enum": [
+                  "mutable",
+                  "immutable",
+                  "value"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^move-[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "signature_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "acquires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authority_type_hints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^move-[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "Layouts": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "dialect",
+        "layouts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "dialect": {
+          "enum": [
+            "sui",
+            "aptos"
+          ]
+        },
+        "layouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "module",
+              "name",
+              "kind",
+              "abilities",
+              "generic_sha256",
+              "fields",
+              "variants",
+              "evidence_ids"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "module": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "struct",
+                  "enum"
+                ]
+              },
+              "abilities": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "copy",
+                    "drop",
+                    "store",
+                    "key"
+                  ]
+                }
+              },
+              "generic_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "type",
+                    "evidence_ids"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^move-[0-9a-f]{64}$"
+                      }
+                    }
+                  }
+                }
+              },
+              "variants": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "fields",
+                    "evidence_ids"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "name",
+                          "type",
+                          "evidence_ids"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "evidence_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "pattern": "^move-[0-9a-f]{64}$"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^move-[0-9a-f]{64}$"
+                      }
+                    }
+                  }
+                }
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^move-[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

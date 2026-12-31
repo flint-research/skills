@@ -1,0 +1,2217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flint Secure Architecture v1.0 records",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "path",
+        "line_start",
+        "line_end"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "owner",
+        "failure_domain"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "failure_domain": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "kind",
+        "zone",
+        "owner"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "actor",
+            "gateway",
+            "service",
+            "store",
+            "queue",
+            "control-plane",
+            "external"
+          ]
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "kind",
+        "owner"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "user",
+            "service",
+            "operator",
+            "external"
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "classification",
+        "owner"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "classification": {
+          "enum": [
+            "public",
+            "internal",
+            "sensitive",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "from",
+        "to",
+        "identity",
+        "assets",
+        "purpose"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "identity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "purpose": {
+          "enum": [
+            "application",
+            "storage",
+            "message",
+            "administration",
+            "dependency"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "kind",
+        "scope",
+        "target",
+        "status",
+        "owner",
+        "verification"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "authentication",
+            "authorization",
+            "transport-integrity",
+            "transit-confidentiality",
+            "storage-confidentiality",
+            "message-authenticity",
+            "message-integrity",
+            "audit-log",
+            "failure-isolation",
+            "retry-budget",
+            "privilege-separation",
+            "transition-authorization",
+            "state-invariant",
+            "progress-condition"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "flow",
+            "transition",
+            "requirement"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "documented",
+            "unknown"
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 480
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "from",
+        "to",
+        "actor",
+        "operation",
+        "privileged",
+        "assets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "actor": {
+          "$ref": "#/$defs/id"
+        },
+        "operation": {
+          "$ref": "#/$defs/id"
+        },
+        "privileged": {
+          "type": "boolean"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "kind",
+        "description",
+        "transition"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "safety",
+            "liveness"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "failure": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "description",
+        "transition"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "required": [
+        "platform",
+        "states",
+        "initial_state",
+        "transitions",
+        "requirements",
+        "economic_assumptions",
+        "failure_modes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "platform": {
+          "enum": [
+            "evm",
+            "solana",
+            "ton",
+            "move",
+            "generic"
+          ]
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "initial_state": {
+          "$ref": "#/$defs/id"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/transition"
+          },
+          "maxItems": 96
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirement"
+          },
+          "maxItems": 96
+        },
+        "economic_assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          },
+          "maxItems": 48
+        },
+        "failure_modes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/failure"
+          },
+          "maxItems": 48
+        }
+      }
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^architecture-[a-f0-9]{64}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "threatId": {
+      "type": "string",
+      "pattern": "^T-[a-f0-9]{64}$"
+    },
+    "zoneRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "owner",
+        "failure_domain",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "failure_domain": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "componentRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "kind",
+        "zone",
+        "owner",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "actor",
+            "gateway",
+            "service",
+            "store",
+            "queue",
+            "control-plane",
+            "external"
+          ]
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "identityRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "kind",
+        "owner",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "user",
+            "service",
+            "operator",
+            "external"
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "assetRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "classification",
+        "owner",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "classification": {
+          "enum": [
+            "public",
+            "internal",
+            "sensitive",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "flowRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "from",
+        "to",
+        "identity",
+        "assets",
+        "purpose",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "identity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "purpose": {
+          "enum": [
+            "application",
+            "storage",
+            "message",
+            "administration",
+            "dependency"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "controlRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "kind",
+        "scope",
+        "target",
+        "status",
+        "owner",
+        "verification",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "authentication",
+            "authorization",
+            "transport-integrity",
+            "transit-confidentiality",
+            "storage-confidentiality",
+            "message-authenticity",
+            "message-integrity",
+            "audit-log",
+            "failure-isolation",
+            "retry-budget",
+            "privilege-separation",
+            "transition-authorization",
+            "state-invariant",
+            "progress-condition"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "flow",
+            "transition",
+            "requirement"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "documented",
+            "unknown"
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 480
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "assumptionRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "description",
+        "evidence_ids",
+        "validation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "validation": {
+          "const": "unvalidated"
+        }
+      }
+    },
+    "transitionRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "from",
+        "to",
+        "actor",
+        "operation",
+        "privileged",
+        "assets",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "actor": {
+          "$ref": "#/$defs/id"
+        },
+        "operation": {
+          "$ref": "#/$defs/id"
+        },
+        "privileged": {
+          "type": "boolean"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "requirementRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "kind",
+        "description",
+        "transition",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "safety",
+            "liveness"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "failureRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "description",
+        "transition",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "protocolRecord": {
+      "type": "object",
+      "required": [
+        "platform",
+        "states",
+        "initial_state",
+        "transitions",
+        "requirements",
+        "economic_assumptions",
+        "failure_modes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "platform": {
+          "enum": [
+            "evm",
+            "solana",
+            "ton",
+            "move",
+            "generic"
+          ]
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "initial_state": {
+          "$ref": "#/$defs/id"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/transitionRecord"
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirementRecord"
+          }
+        },
+        "economic_assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumptionRecord"
+          }
+        },
+        "failure_modes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/failureRecord"
+          }
+        }
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "system",
+        "zones",
+        "components",
+        "identities",
+        "assets",
+        "flows",
+        "controls",
+        "assumptions",
+        "protocol",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "system": {
+          "$ref": "#/$defs/id"
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/zoneRecord"
+          }
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentRecord"
+          }
+        },
+        "identities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identityRecord"
+          }
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assetRecord"
+          }
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/flowRecord"
+          }
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/controlRecord"
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumptionRecord"
+          }
+        },
+        "protocol": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/protocolRecord"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "plugin_id",
+        "plugin_version",
+        "run_id",
+        "operation",
+        "status",
+        "started_at",
+        "finished_at",
+        "tools",
+        "inputs",
+        "coverage_gaps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "plugin_id": {
+          "const": "flint-secure-architecture"
+        },
+        "plugin_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^architecture-[a-f0-9]{32}$"
+        },
+        "operation": {
+          "enum": [
+            "review",
+            "diff"
+          ]
+        },
+        "status": {
+          "const": "completed"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tools": {
+          "type": "object",
+          "required": [
+            "python"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "python": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "locator",
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "locator": {
+                "type": "string",
+                "pattern": "^input:(current|before|after):(design|diagram|source:[1-9][0-9]?)$"
+              },
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 68
+        },
+        "coverage_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "required": [
+        "flow_id",
+        "from_zone",
+        "to_zone",
+        "relation",
+        "basis",
+        "failure_domain_relation",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "flow_id": {
+          "$ref": "#/$defs/id"
+        },
+        "from_zone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "to_zone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relation": {
+          "enum": [
+            "crossing",
+            "within-zone",
+            "unknown"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "assumed",
+            "unknown"
+          ]
+        },
+        "failure_domain_relation": {
+          "enum": [
+            "separate",
+            "shared",
+            "unknown"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "threat": {
+      "type": "object",
+      "required": [
+        "id",
+        "scope",
+        "entity_id",
+        "rule",
+        "stride",
+        "scenario",
+        "status",
+        "priority",
+        "review_owner",
+        "control_ids",
+        "control_options",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^T-[a-f0-9]{64}$"
+        },
+        "scope": {
+          "enum": [
+            "flow",
+            "transition"
+          ]
+        },
+        "entity_id": {
+          "$ref": "#/$defs/id"
+        },
+        "rule": {
+          "$ref": "#/$defs/id"
+        },
+        "stride": {
+          "enum": [
+            "spoofing",
+            "tampering",
+            "repudiation",
+            "information-disclosure",
+            "denial-of-service",
+            "elevation-of-privilege"
+          ]
+        },
+        "scenario": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "status": {
+          "enum": [
+            "open",
+            "unresolved",
+            "addressed-in-design"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "high",
+            "medium"
+          ]
+        },
+        "review_owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "control_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "control_options": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "authentication",
+              "authorization",
+              "transport-integrity",
+              "transit-confidentiality",
+              "storage-confidentiality",
+              "message-authenticity",
+              "message-integrity",
+              "audit-log",
+              "failure-isolation",
+              "retry-budget",
+              "privilege-separation",
+              "transition-authorization",
+              "state-invariant",
+              "progress-condition"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "id",
+        "scope",
+        "entity_id",
+        "reason",
+        "next_step",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^D-[a-f0-9]{64}$"
+        },
+        "scope": {
+          "enum": [
+            "flow",
+            "requirement",
+            "failure-mode",
+            "assumptions",
+            "economic_assumptions",
+            "control",
+            "diagram"
+          ]
+        },
+        "entity_id": {
+          "$ref": "#/$defs/id"
+        },
+        "reason": {
+          "$ref": "#/$defs/id"
+        },
+        "next_step": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "diagramLine": {
+      "type": "object",
+      "required": [
+        "line",
+        "from",
+        "to",
+        "node",
+        "flow_ids",
+        "status",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "node": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "flow_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "status": {
+          "enum": [
+            "matched",
+            "matched-node",
+            "ambiguous",
+            "unmatched",
+            "unmatched-node",
+            "unparsed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "required": [
+        "requirement_id",
+        "kind",
+        "transition_id",
+        "transition_scope",
+        "control_kind",
+        "control_ids",
+        "status",
+        "formalization",
+        "behavioral_review",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "safety",
+            "liveness"
+          ]
+        },
+        "transition_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transition_scope": {
+          "enum": [
+            "system",
+            "linked",
+            "missing"
+          ]
+        },
+        "control_kind": {
+          "enum": [
+            "authentication",
+            "authorization",
+            "transport-integrity",
+            "transit-confidentiality",
+            "storage-confidentiality",
+            "message-authenticity",
+            "message-integrity",
+            "audit-log",
+            "failure-isolation",
+            "retry-budget",
+            "privilege-separation",
+            "transition-authorization",
+            "state-invariant",
+            "progress-condition"
+          ]
+        },
+        "control_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "status": {
+          "enum": [
+            "open",
+            "unresolved",
+            "addressed-in-design"
+          ]
+        },
+        "formalization": {
+          "type": "object",
+          "required": [
+            "target",
+            "predicate_intent",
+            "scope"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "target": {
+              "const": "formal-verification.property-formalization"
+            },
+            "predicate_intent": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "scope": {
+              "enum": [
+                "transition",
+                "system"
+              ]
+            }
+          }
+        },
+        "behavioral_review": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "target",
+                "expected_behavior"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "target": {
+                  "enum": [
+                    "evm-audit",
+                    "solana-audit",
+                    "ton-audit",
+                    "move-audit"
+                  ]
+                },
+                "expected_behavior": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "claim_id",
+        "claim_type",
+        "threat_id",
+        "verdict",
+        "confidence_rationale",
+        "reviewer",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "pattern": "^C-[a-f0-9]{64}$"
+        },
+        "claim_type": {
+          "const": "architecture_control_review"
+        },
+        "threat_id": {
+          "type": "string",
+          "pattern": "^T-[a-f0-9]{64}$"
+        },
+        "verdict": {
+          "enum": [
+            "unknown",
+            "observed"
+          ]
+        },
+        "confidence_rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "reviewer": {
+          "const": "flint-secure-architecture"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": [
+        "collection",
+        "entity_id",
+        "status",
+        "changed_fields",
+        "tags",
+        "before",
+        "after",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "collection": {
+          "enum": [
+            "zones",
+            "components",
+            "identities",
+            "assets",
+            "flows",
+            "controls",
+            "assumptions",
+            "transitions",
+            "requirements",
+            "economic_assumptions",
+            "failure_modes",
+            "protocol",
+            "trust-boundaries",
+            "threats",
+            "decisions",
+            "traceability"
+          ]
+        },
+        "entity_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,65}$"
+        },
+        "status": {
+          "enum": [
+            "added",
+            "removed",
+            "changed"
+          ]
+        },
+        "changed_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "changed-evidence-basis",
+              "dependency-added",
+              "crossing-added",
+              "review-needed"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "before": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "after": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "evidence_id",
+        "kind",
+        "source_locator",
+        "location",
+        "sha256",
+        "observation",
+        "retrieved_at",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^architecture-[a-f0-9]{64}$"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "artifact",
+            "declaration",
+            "diagram"
+          ]
+        },
+        "source_locator": {
+          "type": "string",
+          "pattern": "^input:(current|before|after):(design|diagram|source:[1-9][0-9]?)$"
+        },
+        "location": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "observation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "boundaries": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/boundary"
+          }
+        }
+      }
+    },
+    "threats": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/threat"
+          }
+        }
+      }
+    },
+    "decisions": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decision"
+          }
+        }
+      }
+    },
+    "diagram": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagramLine"
+          }
+        }
+      }
+    },
+    "traceability": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trace"
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        }
+      }
+    },
+    "diff": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "compared",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "compared": {
+          "type": "boolean"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/change"
+          }
+        }
+      }
+    }
+  }
+}
