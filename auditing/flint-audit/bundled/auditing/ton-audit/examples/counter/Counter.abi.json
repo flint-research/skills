@@ -1,0 +1,16 @@
+{
+  "name": "Counter",
+  "receivers": [
+    {"receiver": "internal", "message": {"kind": "typed", "type": "SetCount"}}
+  ],
+  "types": [
+    {
+      "name": "SetCount",
+      "header": 1313821697,
+      "fields": [{"name": "value", "type": {"kind": "simple", "type": "uint", "format": 32}}]
+    }
+  ],
+  "getters": [
+    {"name": "currentCount", "arguments": [], "returnType": {"kind": "simple", "type": "int"}}
+  ]
+}
