@@ -8,6 +8,7 @@ These are the plugin versions in the Flint Research catalog on the default branc
 
 | Package | Catalog name | Version |
 |---|---|---|
+| [Flint Audit](../auditing/flint-audit/) | `flint-audit` | `0.1.0` |
 | [Solidity and EVM Audit](../auditing/evm-audit/) | `swarmsec-audit` | `0.2.0` |
 | [Solana Audit](../auditing/solana-audit/) | `flint-solana-audit` | `0.1.0` |
 | [TON Audit](../auditing/ton-audit/) | `flint-ton-audit` | `0.1.0` |

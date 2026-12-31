@@ -4,7 +4,29 @@ Defensive security review plugins for smart contracts, applications, cloud confi
 
 [Flint Research website](https://flintresear.ch/)
 
-## Choose a plugin
+## Start with Flint Audit
+
+[Flint Audit](auditing/flint-audit/) is the unified entry point. Ask it to audit a project you are authorized to review. It works out which domains apply, coordinates the matching specialist reviews, and writes one report. All ten specialists are bundled with it, so this is the only plugin you need to install.
+
+Claude Code:
+
+```text
+/plugin marketplace add flint-research/skills
+/plugin install flint-audit@flint-research
+```
+
+Codex:
+
+```sh
+codex plugin marketplace add flint-research/skills
+codex plugin add flint-audit@flint-research
+```
+
+Then ask, for example, "I own this repository. Audit it for security issues." See the [Flint Audit README](auditing/flint-audit/README.md) for domain selection, scope options, report contents and limitations.
+
+## Specialist plugins
+
+Each specialist is also an independent plugin with its own skills and CLI. Install one directly when you work in a single domain or want to call its skills by name. Flint Audit uses its own bundled copies, so both can be installed at once.
 
 | Plugin | Use it to review | Catalog name |
 |---|---|---|
@@ -19,7 +41,7 @@ Defensive security review plugins for smart contracts, applications, cloud confi
 | [Formal Verification](auditing/formal-verification/) | Boolean and linear-integer properties checked by exhaustive enumeration or optional Z3 | `flint-formal-verification` |
 | [Secure Architecture](auditing/secure-architecture/) | Trust boundaries, design-stage threat models, control decisions, and architecture diffs | `flint-secure-architecture` |
 
-## Install a plugin
+## Install a specialist plugin
 
 ### Codex
 
@@ -56,5 +78,6 @@ The sample reports an open ingress authorization decision and an omitted expiry 
 
 - [Release notes](docs/releases.md) lists the current package versions.
 - [Compatibility notes](docs/compatibility.md) records supported inputs and what has been verified.
-- [Repository architecture](docs/architecture.md) explains the package layout. The [capability registry](docs/capability-registry.json) maps each skill to its scope.
+- [Repository architecture](docs/architecture.md) explains the package layout, the Flint Audit bundle and capability routing. The [capability registry](docs/capability-registry.json) maps each skill to its scope.
+- Contributors who change a specialist package or the registry should run `python3 tools/build_flint_audit.py` and `python3 -m unittest discover -s tests` before committing.
 - [License](LICENSE) covers the repository. The EVM Audit package documents its [upstream provenance](auditing/evm-audit/#provenance).
