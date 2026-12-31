@@ -1,0 +1,6 @@
+[package]
+name = "AptosCounterExample"
+upgrade_policy = "compatible"
+
+[addresses]
+counter_demo = "0x42"

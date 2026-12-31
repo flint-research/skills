@@ -1,0 +1,14 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Billing", "version": "1.0.0"},
+  "paths": {
+    "/invoices/{invoice_id}": {
+      "get": {
+        "security": [{"bearer": []}],
+        "parameters": [{"name": "invoice_id", "in": "path", "required": true, "schema": {"type": "string", "maxLength": 64}}],
+        "responses": {"200": {"description": "Invoice", "content": {"application/json": {"schema": {"type": "object", "properties": {"id": {"type": "string"}}}}}}}
+      }
+    }
+  },
+  "components": {"securitySchemes": {"bearer": {"type": "http", "scheme": "bearer"}}}
+}

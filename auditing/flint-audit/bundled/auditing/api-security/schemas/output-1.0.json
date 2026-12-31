@@ -1,0 +1,722 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/flint-research/skills/auditing/api-security/schemas/output-1.0.json",
+  "title": "Flint API Security v1 output artifacts",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Endpoints"
+    },
+    {
+      "$ref": "#/$defs/Matrix"
+    },
+    {
+      "$ref": "#/$defs/Findings"
+    },
+    {
+      "$ref": "#/$defs/Claims"
+    },
+    {
+      "$ref": "#/$defs/Run"
+    },
+    {
+      "$ref": "#/$defs/Evidence"
+    }
+  ],
+  "$defs": {
+    "Controls": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "function_authorization": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "object_authorization": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "property_authorization": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "input_validation": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "resource_limits": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "safe_errors": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "outbound_destination_control": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "authentication",
+        "function_authorization",
+        "object_authorization",
+        "property_authorization",
+        "input_validation",
+        "resource_limits",
+        "safe_errors",
+        "outbound_destination_control"
+      ],
+      "additionalProperties": false
+    },
+    "Source": {
+      "type": "object",
+      "properties": {
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^api-[a-f0-9]{64}$"
+          }
+        }
+      },
+      "required": [
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "Contract": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "enum": [
+            "none-declared",
+            "anonymous-option",
+            "required-declared",
+            "unresolved"
+          ]
+        },
+        "authentication_scope": {
+          "enum": [
+            "operation",
+            "document",
+            "none"
+          ]
+        },
+        "query_api_key": {
+          "type": "boolean"
+        },
+        "transport_schemes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "responses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "response_schema_declared": {
+          "type": "boolean"
+        },
+        "response_schema_partial": {
+          "type": "boolean"
+        },
+        "security_evidence_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^api-[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parameter_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "request_body_declared": {
+          "type": "boolean"
+        },
+        "request_schema_declared": {
+          "type": "boolean"
+        },
+        "schema_partial": {
+          "type": "boolean"
+        },
+        "schema_contradictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "declared_upper_bounds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^api-[a-f0-9]{64}$"
+          }
+        },
+        "security_alternatives": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "apiKey",
+                    "http",
+                    "mutualTLS",
+                    "oauth2",
+                    "openIdConnect",
+                    "unresolved"
+                  ]
+                },
+                "location": {
+                  "enum": [
+                    "header",
+                    "query",
+                    "cookie",
+                    null
+                  ]
+                },
+                "http_scheme": {
+                  "enum": [
+                    "basic",
+                    "bearer",
+                    "digest",
+                    null
+                  ]
+                },
+                "scope_count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "type",
+                "location",
+                "http_scheme",
+                "scope_count"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "required": [
+        "authentication",
+        "authentication_scope",
+        "query_api_key",
+        "transport_schemes",
+        "responses",
+        "response_schema_declared",
+        "response_schema_partial",
+        "security_evidence_id",
+        "parameter_count",
+        "request_body_declared",
+        "request_schema_declared",
+        "schema_partial",
+        "schema_contradictions",
+        "declared_upper_bounds",
+        "evidence_ids",
+        "security_alternatives"
+      ],
+      "additionalProperties": false
+    },
+    "Endpoints": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "format": {
+          "enum": [
+            "openapi",
+            "graphql"
+          ]
+        },
+        "endpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "endpoint_id": {
+                "type": "string",
+                "pattern": "^API-[a-f0-9]{16}$"
+              },
+              "method": {
+                "type": "string"
+              },
+              "route": {
+                "type": "string"
+              },
+              "contract": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Contract"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Source"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^api-[a-f0-9]{64}$"
+                }
+              }
+            },
+            "required": [
+              "endpoint_id",
+              "method",
+              "route",
+              "contract",
+              "source",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "format",
+        "endpoints"
+      ],
+      "additionalProperties": false
+    },
+    "Policy": {
+      "type": "object",
+      "properties": {
+        "access": {
+          "enum": [
+            "public",
+            "authenticated",
+            "privileged",
+            "unknown"
+          ]
+        },
+        "object_scope": {
+          "enum": [
+            "tenant",
+            "object",
+            "not-applicable",
+            "unknown"
+          ]
+        },
+        "property_controls_required": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "outbound_requests": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "controls": {
+          "$ref": "#/$defs/Controls"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^api-[a-f0-9]{64}$"
+          }
+        }
+      },
+      "required": [
+        "access",
+        "object_scope",
+        "property_controls_required",
+        "outbound_requests",
+        "controls",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "Matrix": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "endpoint_id": {
+                "type": "string",
+                "pattern": "^API-[a-f0-9]{16}$"
+              },
+              "policy": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Policy"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^api-[a-f0-9]{64}$"
+                }
+              }
+            },
+            "required": [
+              "endpoint_id",
+              "policy",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "operations"
+      ],
+      "additionalProperties": false
+    },
+    "Findings": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "pattern": "^APIR-[a-f0-9]{16}$"
+              },
+              "claim_type": {
+                "type": "string"
+              },
+              "verdict": {
+                "enum": [
+                  "unknown",
+                  "observed"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^api-[a-f0-9]{64}$"
+                }
+              },
+              "reviewer_record": {
+                "type": "null"
+              },
+              "confidence_rationale": {
+                "type": "string"
+              },
+              "endpoint_id": {
+                "type": "string",
+                "pattern": "^API-[a-f0-9]{16}$"
+              },
+              "priority": {
+                "enum": [
+                  "high",
+                  "medium"
+                ]
+              },
+              "reference": {
+                "type": "string"
+              },
+              "remediation": {
+                "type": "string"
+              },
+              "regression_check": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "claim_id",
+              "claim_type",
+              "verdict",
+              "evidence_ids",
+              "reviewer_record",
+              "confidence_rationale",
+              "endpoint_id",
+              "priority",
+              "reference",
+              "remediation",
+              "regression_check"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "findings"
+      ],
+      "additionalProperties": false
+    },
+    "Claims": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "pattern": "^APIR-[a-f0-9]{16}$"
+              },
+              "claim_type": {
+                "type": "string"
+              },
+              "verdict": {
+                "enum": [
+                  "unknown",
+                  "observed"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^api-[a-f0-9]{64}$"
+                }
+              },
+              "reviewer_record": {
+                "type": "null"
+              },
+              "confidence_rationale": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "claim_id",
+              "claim_type",
+              "verdict",
+              "evidence_ids",
+              "reviewer_record",
+              "confidence_rationale"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "claims"
+      ],
+      "additionalProperties": false
+    },
+    "Run": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "plugin_id": {
+          "const": "flint-api-security"
+        },
+        "plugin_version": {
+          "type": "string"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_locator": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "source_locator",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "status": {
+          "const": "completed-with-gaps"
+        },
+        "coverage_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "plugin_id",
+        "plugin_version",
+        "started_at",
+        "finished_at",
+        "inputs",
+        "status",
+        "coverage_gaps"
+      ],
+      "additionalProperties": false
+    },
+    "Evidence": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^api-[a-f0-9]{64}$"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "artifact"
+          ]
+        },
+        "source_locator": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "location": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "json_pointer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "json_pointer"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "start_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "end_line": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "start_line",
+                "end_line"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "observation": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "evidence_id",
+        "kind",
+        "source_locator",
+        "sha256",
+        "location",
+        "observation",
+        "retrieved_at",
+        "limitations"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

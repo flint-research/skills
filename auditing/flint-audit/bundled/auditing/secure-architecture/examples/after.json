@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "system": "work-approval",
+  "zones": [
+    {
+      "id": "outside",
+      "basis": "stated",
+      "owner": null,
+      "failure_domain": null
+    },
+    {
+      "id": "front",
+      "basis": "stated",
+      "owner": "intake-team",
+      "failure_domain": "front"
+    },
+    {
+      "id": "processing",
+      "basis": "stated",
+      "owner": "work-team",
+      "failure_domain": "jobs"
+    },
+    {
+      "id": "vendor",
+      "basis": "stated",
+      "owner": null,
+      "failure_domain": "archive"
+    }
+  ],
+  "components": [
+    {
+      "id": "requester",
+      "basis": "stated",
+      "kind": "actor",
+      "zone": "outside",
+      "owner": null
+    },
+    {
+      "id": "intake",
+      "basis": "stated",
+      "kind": "gateway",
+      "zone": "front",
+      "owner": "intake-team"
+    },
+    {
+      "id": "queue",
+      "basis": "stated",
+      "kind": "queue",
+      "zone": "processing",
+      "owner": "work-team"
+    },
+    {
+      "id": "worker",
+      "basis": "stated",
+      "kind": "service",
+      "zone": "processing",
+      "owner": "work-team"
+    },
+    {
+      "id": "archive",
+      "basis": "stated",
+      "kind": "external",
+      "zone": "vendor",
+      "owner": null,
+      "source": {
+        "path": "design-notes.md",
+        "line_start": 9,
+        "line_end": 9
+      }
+    }
+  ],
+  "identities": [
+    {
+      "id": "requester-role",
+      "basis": "stated",
+      "kind": "user",
+      "owner": null
+    },
+    {
+      "id": "intake-service",
+      "basis": "stated",
+      "kind": "service",
+      "owner": "intake-team"
+    },
+    {
+      "id": "worker-service",
+      "basis": "stated",
+      "kind": "service",
+      "owner": "work-team"
+    }
+  ],
+  "assets": [
+    {
+      "id": "work-item",
+      "basis": "stated",
+      "classification": "internal",
+      "owner": "work-team"
+    }
+  ],
+  "flows": [
+    {
+      "id": "request",
+      "basis": "stated",
+      "from": "requester",
+      "to": "intake",
+      "identity": "requester-role",
+      "assets": [
+        "work-item"
+      ],
+      "purpose": "application",
+      "source": {
+        "path": "design-notes.md",
+        "line_start": 3,
+        "line_end": 3
+      }
+    },
+    {
+      "id": "enqueue",
+      "basis": "stated",
+      "from": "intake",
+      "to": "queue",
+      "identity": "intake-service",
+      "assets": [
+        "work-item"
+      ],
+      "purpose": "message",
+      "source": {
+        "path": "design-notes.md",
+        "line_start": 4,
+        "line_end": 4
+      }
+    },
+    {
+      "id": "consume",
+      "basis": "stated",
+      "from": "queue",
+      "to": "worker",
+      "identity": "intake-service",
+      "assets": [
+        "work-item"
+      ],
+      "purpose": "message",
+      "source": {
+        "path": "design-notes.md",
+        "line_start": 4,
+        "line_end": 4
+      }
+    },
+    {
+      "id": "archive-write",
+      "basis": "stated",
+      "from": "worker",
+      "to": "archive",
+      "identity": "worker-service",
+      "assets": [
+        "work-item"
+      ],
+      "purpose": "dependency",
+      "source": {
+        "path": "design-notes.md",
+        "line_start": 9,
+        "line_end": 9
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "ingress-policy",
+      "basis": "stated",
+      "kind": "authorization",
+      "scope": "flow",
+      "target": "request",
+      "status": "documented",
+      "owner": "intake-team",
+      "verification": "Confirm the intake policy lists requester scope and allowed operations.",
+      "source": {
+        "path": "design-notes.md",
+        "line_start": 5,
+        "line_end": 5
+      }
+    },
+    {
+      "id": "producer-attestation",
+      "basis": "stated",
+      "kind": "message-authenticity",
+      "scope": "flow",
+      "target": "consume",
+      "status": "documented",
+      "owner": "work-team",
+      "verification": "Confirm the consumer verifies the producer identity before accepting work.",
+      "source": {
+        "path": "design-notes.md",
+        "line_start": 6,
+        "line_end": 6
+      }
+    },
+    {
+      "id": "expiry-condition",
+      "basis": "stated",
+      "kind": "progress-condition",
+      "scope": "requirement",
+      "target": "expiry-progress",
+      "status": "documented",
+      "owner": "work-team",
+      "verification": "Confirm the delay and expiry conditions are defined after maintenance.",
+      "source": {
+        "path": "design-notes.md",
+        "line_start": 8,
+        "line_end": 8
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "queue-delay",
+      "basis": "assumed",
+      "description": "The queue may delay delivery during a maintenance window."
+    }
+  ],
+  "protocol": {
+    "platform": "generic",
+    "states": [
+      "queued",
+      "expired"
+    ],
+    "initial_state": "queued",
+    "transitions": [
+      {
+        "id": "expire",
+        "basis": "stated",
+        "from": "queued",
+        "to": "expired",
+        "actor": "worker-service",
+        "operation": "expire-work",
+        "privileged": false,
+        "assets": [
+          "work-item"
+        ],
+        "source": {
+          "path": "design-notes.md",
+          "line_start": 8,
+          "line_end": 8
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "id": "expiry-progress",
+        "basis": "stated",
+        "kind": "liveness",
+        "description": "Every queued item can expire.",
+        "transition": "expire",
+        "source": {
+          "path": "design-notes.md",
+          "line_start": 7,
+          "line_end": 7
+        }
+      }
+    ],
+    "economic_assumptions": [],
+    "failure_modes": [
+      {
+        "id": "expiry-delayed",
+        "basis": "stated",
+        "description": "Queue maintenance can delay an expiry decision.",
+        "transition": "expire"
+      }
+    ]
+  }
+}

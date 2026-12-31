@@ -14,6 +14,30 @@ The standalone `run`, `sandbox`, `tools` and `contractmap` CLI entry points are 
 
 The catalogs follow the documented host manifest formats. CLI and isolated package checks ran on Linux. Interactive Claude Code and ChatGPT installation, Windows, OpenCode, and model evaluation remain unverified.
 
+## Flint Audit
+
+`flint-audit` is a standalone Python 3.11+ package with one public skill. It contains generated copies of the ten specialist packages and needs no other plugin. It accepts every input format its bundled specialists accept, with the same limits.
+
+Verified on Linux:
+
+| Check | Result |
+|---|---|
+| Test suite | Passes on Python 3.11 and 3.13 |
+| Claude Code 2.1.358 install | All 11 catalog plugins install and enable together |
+| Claude Code 2.1.358 session | Plain-language requests selected the skill and produced a consolidated report on small fixture projects |
+| Codex CLI 0.180.0 install | `flint-audit`, `swarmsec-audit` and `flint-cloud-security` install together, and Codex lists the `security-audit` skill |
+| Isolation | Installed copies from both hosts plan, run and report with this repository hidden and the network off |
+
+Not verified: a Codex model session, ChatGPT installation, Windows, macOS, OpenCode, and audit accuracy on real projects. The fixtures are small and were written for these tests.
+
+Known constraints:
+
+- Both hosts copy a plugin's own directory into their cache. Codex 0.180.0 omitted symlinks from that copy, so the bundle contains real files.
+- Hosts list only skills under the plugin's root `skills/` directory. Bundled specialist skills do not appear by name. Install the standalone plugin if you need that.
+- A standalone specialist and Flint Audit can be installed together. `doctor` lists the standalone copies it finds and any second copy of Flint Audit.
+- Parallel domain reviews and independent verification need a host with subagents. Without them, domains are reviewed one at a time and claims stay unverified until another person or agent decides them.
+- The orchestrator does not start change reviews by itself. The reviewer runs the specialist's `diff` command with the supplied baseline.
+
 ## Solana Audit
 
 `flint-solana-audit` is listed in both repository catalogs. Its five workflows and Python 3.11+ helper run from a standalone package. The helper ingests current and legacy Anchor IDL flag names, supplied Cargo metadata v1 or Cargo.lock formats 2–4, and lexical Rust source. Native Solana dispatch and compiler-expanded account semantics require manual review. No build, validator or RPC access is needed.

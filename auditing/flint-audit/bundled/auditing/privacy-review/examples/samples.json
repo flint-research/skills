@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "samples": [
+    {"dataset_id":"D001","rows":[{"F001":"synthetic-account-1"},{"F001":"synthetic-account-2","F999":"synthetic-unmapped"}]}
+  ]
+}

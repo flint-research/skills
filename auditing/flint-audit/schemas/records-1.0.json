@@ -1,0 +1,1488 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/flint-research/skills/auditing/flint-audit/schemas/records-1.0.json",
+  "title": "Flint Audit v1 records",
+  "description": "plan.json, checks/*.json, findings/*.json, decisions/*.json and report.json.",
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "start_line",
+        "end_line",
+        "quote"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    },
+    "reviewer_record": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "reviewer",
+        "rationale"
+      ],
+      "properties": {
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "id",
+        "domain",
+        "title",
+        "category",
+        "summary",
+        "severity",
+        "severity_rationale",
+        "confidence",
+        "confidence_rationale",
+        "verdict",
+        "discovered_by",
+        "citations",
+        "reviewer_record",
+        "remediation",
+        "regression_test",
+        "limitations"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^FLINT-[0-9]{3,6}$"
+        },
+        "domain": {
+          "enum": [
+            "evm",
+            "solana",
+            "ton",
+            "move",
+            "api",
+            "cloud",
+            "privacy",
+            "cryptography",
+            "formal",
+            "architecture"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 4000
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "informational"
+          ]
+        },
+        "severity_rationale": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "confidence_rationale": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "verdict": {
+          "enum": [
+            "observed",
+            "supported",
+            "rejected",
+            "unknown"
+          ]
+        },
+        "discovered_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "reviewer_record": {
+          "$ref": "#/$defs/reviewer_record"
+        },
+        "remediation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "regression_test": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claims",
+        "verdict",
+        "severity",
+        "severity_rationale",
+        "confidence",
+        "confidence_rationale",
+        "rationale",
+        "remediation",
+        "regression_test",
+        "citations"
+      ],
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "minItems": 1
+        },
+        "verdict": {
+          "enum": [
+            "observed",
+            "supported",
+            "rejected",
+            "unknown"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "informational",
+            null
+          ]
+        },
+        "severity_rationale": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "confidence_rationale": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "remediation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "regression_test": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        }
+      }
+    },
+    "decisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "reviewer",
+        "decisions"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decision"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "path",
+        "start_line",
+        "end_line",
+        "pointer",
+        "sha256",
+        "problem"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start_line": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "end_line": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pointer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "problem": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "supplied": {
+          "type": "boolean"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "domain",
+        "native_id",
+        "native_verdict",
+        "severity",
+        "triage_priority",
+        "discovered_by",
+        "reviewer",
+        "record",
+        "citations"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "domain": {
+          "enum": [
+            "evm",
+            "solana",
+            "ton",
+            "move",
+            "api",
+            "cloud",
+            "privacy",
+            "cryptography",
+            "formal",
+            "architecture"
+          ]
+        },
+        "native_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "native_verdict": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "informational",
+            null
+          ]
+        },
+        "triage_priority": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "discovered_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "record": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        }
+      }
+    },
+    "applied_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "reviewer",
+        "verdict",
+        "claims",
+        "rationale",
+        "citations"
+      ],
+      "properties": {
+        "record": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "verdict": {
+          "enum": [
+            "observed",
+            "supported",
+            "rejected",
+            "unknown"
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "minItems": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "summary",
+        "category",
+        "weakness",
+        "domains",
+        "verdict",
+        "severity",
+        "severity_rationale",
+        "triage_priority",
+        "confidence",
+        "confidence_rationale",
+        "reviewer",
+        "review_rationale",
+        "remediation",
+        "regression_test",
+        "limitations",
+        "notes",
+        "merge_reasons",
+        "related",
+        "sources",
+        "decisions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^FA-[0-9a-f]{12}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "weakness": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "evm",
+              "solana",
+              "ton",
+              "move",
+              "api",
+              "cloud",
+              "privacy",
+              "cryptography",
+              "formal",
+              "architecture"
+            ]
+          },
+          "minItems": 1
+        },
+        "verdict": {
+          "enum": [
+            "supported",
+            "unverified",
+            "conflicted",
+            "rejected"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "informational",
+            null
+          ]
+        },
+        "severity_rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "triage_priority": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unrated"
+          ]
+        },
+        "confidence_rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "review_rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "remediation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "regression_test": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "merge_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 1
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/applied_decision"
+          }
+        }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "reason"
+      ],
+      "properties": {
+        "domain": {
+          "enum": [
+            "evm",
+            "solana",
+            "ton",
+            "move",
+            "api",
+            "cloud",
+            "privacy",
+            "cryptography",
+            "formal",
+            "architecture"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "check_id",
+        "status",
+        "note",
+        "reviewer",
+        "outputs",
+        "handoffs",
+        "missing_inputs",
+        "updated_at"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "check_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "completed",
+            "skipped",
+            "unavailable",
+            "incomplete",
+            "failed"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "handoffs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/handoff"
+          }
+        },
+        "missing_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "updated_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    },
+    "revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commit",
+        "tree_sha256",
+        "files"
+      ],
+      "properties": {
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tree_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "files": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "domain_choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "selected",
+        "reason",
+        "signals"
+      ],
+      "properties": {
+        "domain": {
+          "enum": [
+            "evm",
+            "solana",
+            "ton",
+            "move",
+            "api",
+            "cloud",
+            "privacy",
+            "cryptography",
+            "formal",
+            "architecture"
+          ]
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "signals": {
+          "type": "object"
+        }
+      }
+    },
+    "unsupported": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "count",
+        "examples"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "plugin",
+        "helper",
+        "after",
+        "capabilities"
+      ],
+      "properties": {
+        "domain": {
+          "enum": [
+            "evm",
+            "solana",
+            "ton",
+            "move",
+            "api",
+            "cloud",
+            "privacy",
+            "cryptography",
+            "formal",
+            "architecture"
+          ]
+        },
+        "plugin": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "helper": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "after": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "evm",
+              "solana",
+              "ton",
+              "move",
+              "api",
+              "cloud",
+              "privacy",
+              "cryptography",
+              "formal",
+              "architecture"
+            ]
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "stage",
+              "purpose",
+              "skill"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "stage": {
+                "enum": [
+                  "map",
+                  "review",
+                  "change",
+                  "verify",
+                  "report"
+                ]
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "skill": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            }
+          }
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "plugin_id",
+        "plugin_version",
+        "run_id",
+        "created_at",
+        "status",
+        "authorization",
+        "scope",
+        "revision",
+        "mode",
+        "bundle",
+        "domains",
+        "tasks",
+        "waves",
+        "shared_files",
+        "boundaries",
+        "limitations"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "plugin_id": {
+          "const": "flint-audit"
+        },
+        "plugin_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "ambiguous",
+            "unsupported"
+          ]
+        },
+        "authorization": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "project",
+            "targets",
+            "excluded",
+            "baseline"
+          ],
+          "properties": {
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "minItems": 1
+            },
+            "excluded": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "baseline": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "mode": {
+          "enum": [
+            "auto",
+            "full",
+            "explicit"
+          ]
+        },
+        "bundle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/domain_choice"
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/task"
+          }
+        },
+        "waves": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "evm",
+                "solana",
+                "ton",
+                "move",
+                "api",
+                "cloud",
+                "privacy",
+                "cryptography",
+                "formal",
+                "architecture"
+              ]
+            }
+          }
+        },
+        "shared_files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "domains"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "domains": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "evm",
+                    "solana",
+                    "ton",
+                    "move",
+                    "api",
+                    "cloud",
+                    "privacy",
+                    "cryptography",
+                    "formal",
+                    "architecture"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "boundaries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "domains",
+              "owner",
+              "concern"
+            ],
+            "properties": {
+              "domains": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "evm",
+                    "solana",
+                    "ton",
+                    "move",
+                    "api",
+                    "cloud",
+                    "privacy",
+                    "cryptography",
+                    "formal",
+                    "architecture"
+                  ]
+                }
+              },
+              "owner": {
+                "enum": [
+                  "evm",
+                  "solana",
+                  "ton",
+                  "move",
+                  "api",
+                  "cloud",
+                  "privacy",
+                  "cryptography",
+                  "formal",
+                  "architecture"
+                ]
+              },
+              "concern": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "specialist_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "domain",
+        "path",
+        "native_run_id",
+        "coverage_gaps"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "domain": {
+          "enum": [
+            "evm",
+            "solana",
+            "ton",
+            "move",
+            "api",
+            "cloud",
+            "privacy",
+            "cryptography",
+            "formal",
+            "architecture"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "native_run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coverage_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "plugin_id",
+        "plugin_version",
+        "run_id",
+        "generated_at",
+        "status",
+        "statement",
+        "disclaimer",
+        "authorization",
+        "scope",
+        "revision",
+        "mode",
+        "domains",
+        "coverage",
+        "findings",
+        "conflicts",
+        "hypotheses",
+        "rejected",
+        "model_results",
+        "limitations"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "plugin_id": {
+          "const": "flint-audit"
+        },
+        "plugin_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "generated_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "incomplete"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "disclaimer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "authorization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "project",
+            "targets",
+            "excluded",
+            "baseline"
+          ],
+          "properties": {
+            "project": {
+              "type": "string"
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "excluded": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "baseline": {
+              "type": "boolean"
+            }
+          }
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "mode": {
+          "enum": [
+            "auto",
+            "full",
+            "explicit"
+          ]
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/domain_choice"
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "files_in_scope",
+            "paths_not_read",
+            "unsupported",
+            "checks",
+            "specialist_runs"
+          ],
+          "properties": {
+            "files_in_scope": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "paths_not_read": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unsupported": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unsupported"
+              }
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/check"
+              }
+            },
+            "specialist_runs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/specialist_run"
+              }
+            }
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          }
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          }
+        },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          }
+        },
+        "model_results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "run",
+              "property_id",
+              "status",
+              "engine",
+              "record"
+            ],
+            "properties": {
+              "run": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "property_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "status": {
+                "enum": [
+                  "proven-under-assumptions",
+                  "bounded-only"
+                ]
+              },
+              "engine": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "record": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
