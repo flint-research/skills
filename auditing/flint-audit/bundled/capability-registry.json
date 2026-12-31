@@ -1,0 +1,1474 @@
+{
+  "schema_version": "1.1",
+  "plugins": [
+    {
+      "id": "flint-evm-audit",
+      "package_name": "swarmsec-audit",
+      "category": "auditing",
+      "path": "auditing/evm-audit",
+      "dependencies": [],
+      "routing": {
+        "domain": "evm",
+        "helper": "scripts/swarmsec.py",
+        "after": [],
+        "signals": {
+          "solidity": {
+            "primary": true,
+            "extensions": [
+              ".sol"
+            ]
+          },
+          "defi": {
+            "primary": false,
+            "extensions": [
+              ".sol"
+            ],
+            "content": "\\b(I?ERC4626|totalAssets|convertTo(Shares|Assets)|liquidat\\w*|latestRoundData|getReserves|flashLoan\\w*|AggregatorV3Interface|IUniswap\\w+|IOracle|collateral\\w*)\\b"
+          },
+          "tests": {
+            "primary": false,
+            "names": [
+              "*.t.sol"
+            ]
+          },
+          "build-config": {
+            "primary": false,
+            "names": [
+              "foundry.toml",
+              "hardhat.config.*",
+              "truffle-config.js"
+            ]
+          },
+          "build-artifact": {
+            "primary": false,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "abi",
+                "deployedBytecode"
+              ]
+            ]
+          },
+          "runtime-hex": {
+            "primary": false,
+            "extensions": [
+              ".hex"
+            ]
+          },
+          "audit-report": {
+            "primary": false,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "generator",
+                "findings",
+                "dismissed",
+                "coverage_gaps"
+              ]
+            ]
+          }
+        }
+      },
+      "capabilities": [
+        {
+          "id": "evm-audit.audit",
+          "purpose": "Orchestrate scoped contract review and independent finding verification.",
+          "skill": "auditing/evm-audit/skills/audit/SKILL.md",
+          "routing_description": "Review an authorized local Solidity or EVM codebase across contracts. Use for a full scoped source review that needs evidence, mitigations, and coverage. Route narrow DeFi, change-only, bytecode, and existing-report requests to the corresponding specialized skill.",
+          "inputs": "A local checkout, authorized Solidity scope, and revision. Record the compiler version and supplied artifacts when available.",
+          "output": "A scoped report with substantiated issues, unresolved hypotheses, rejected claims and coverage. Name the smallest remediation and a protective regression assertion for each supported issue.",
+          "routing": {
+            "stage": "review"
+          }
+        },
+        {
+          "id": "evm-audit.defi-audit",
+          "purpose": "Analyze accounting, solvency, economic assumptions and oracle dependencies.",
+          "skill": "auditing/evm-audit/skills/defi-audit/SKILL.md",
+          "routing_description": "Review authorized Solidity DeFi accounting, solvency, rounding, oracle and liquidation assumptions. Use for local protocol implementation and supplied designs. Send token-market due diligence or transfer tracing to their own domains.",
+          "inputs": "Scoped Solidity and intended economic rules, including asset units, decimal conventions, supported assets and oracle assumptions.",
+          "output": "An accounting and dependency map, cited exceptions, affected guarantees and proposed controls. Specify the configuration and units behind each conclusion.",
+          "routing": {
+            "stage": "review",
+            "when": [
+              "defi"
+            ]
+          }
+        },
+        {
+          "id": "evm-audit.attack-surface",
+          "purpose": "Inventory entry points, privileges, external calls and proxy relationships.",
+          "skill": "auditing/evm-audit/skills/attack-surface/SKILL.md",
+          "routing_description": "Inventory externally reachable entry points, roles, external call boundaries and proxies in authorized local Solidity. Use for a contract surface map before an audit. Send requests for protocol tracing or external scanning to the appropriate domain.",
+          "inputs": "Scoped local Solidity files and any supplied ABI, deployment mapping or role configuration.",
+          "output": "An entry-point and trust-boundary inventory with source references, authorization assumptions and gaps. Escalate issues to verify.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "evm-audit.invariants",
+          "purpose": "Specify and optionally test behavioral invariants in isolated fixtures.",
+          "skill": "auditing/evm-audit/skills/invariants/SKILL.md",
+          "routing_description": "Specify defensive behavioral invariants for authorized Solidity code or review results of supplied local regression tests. Use for accounting, access-control, state-transition, and upgrade properties. Route mathematical proof requests to Formal Verification.",
+          "inputs": "Bounded local code and intended behaviors. If supplied, include results of tests from an authorized offline environment.",
+          "output": "A property table with predicates, assumptions, protective regression assertions, observed outcomes and remaining coverage gaps.",
+          "routing": {
+            "stage": "review",
+            "when": [
+              "defi",
+              "tests"
+            ]
+          }
+        },
+        {
+          "id": "evm-audit.verify",
+          "purpose": "Falsify or substantiate an individual finding.",
+          "skill": "auditing/evm-audit/skills/verify/SKILL.md",
+          "routing_description": "Independently check a specific defensive finding against authorized Solidity source, the intended guarantee, and supplied evidence. Use for claim review and confidence decisions. Use audit for whole-project review or audit-quality-review for a supplied report.",
+          "inputs": "One finding record, authorized local source, intended guarantee, and any independent review or tool records.",
+          "output": "A v1 finding with a clear verdict, reviewer rationale, cited evidence and remediation. Record what remains unknown.",
+          "routing": {
+            "stage": "verify"
+          }
+        },
+        {
+          "id": "evm-audit.diff-audit",
+          "purpose": "Review changes including storage layouts and impacted unchanged callers.",
+          "skill": "auditing/evm-audit/skills/diff-audit/SKILL.md",
+          "routing_description": "Review a local Solidity Git change and related unchanged callers, with optional compiler storage layouts. Use for pull request diffs and EVM upgrade comparisons. Use audit for whole-project review or bytecode-review for runtime artifacts.",
+          "inputs": "Authorized local Git root, revision range, and optional storage-layout artifacts at both revisions.",
+          "output": "A change-scoped report with attributed findings, review of impacted callers, storage-layout differences and explicit gaps.",
+          "routing": {
+            "stage": "change"
+          }
+        },
+        {
+          "id": "evm-audit.report",
+          "purpose": "Render validated audit findings and coverage.",
+          "skill": "auditing/evm-audit/skills/report/SKILL.md",
+          "routing_description": "Validate and render a completed local Solidity audit run into legacy v1 Markdown and JSON reports and evidence records. Use for audit-run output or drafts. Use audit-quality-review for an existing supplied report.",
+          "inputs": "An audit run with scoped source and v1 finding records, plus a caller-selected source root for custom output locations.",
+          "output": "`report.md`, `report.json`, `evidence.jsonl`, and `claims.json` in the run directory.",
+          "routing": {
+            "stage": "report"
+          }
+        },
+        {
+          "id": "evm-audit.bytecode-review",
+          "purpose": "Compare authorized bytecode/build artifacts and flag unverifiable source assumptions.",
+          "skill": "auditing/evm-audit/skills/bytecode-review/SKILL.md",
+          "routing_description": "Compare supplied local EVM deployed runtime hex against a Solidity build artifact or solc standard JSON output. Use for byte comparison and artifact provenance review. Use diff-audit for source changes or storage comparisons.",
+          "inputs": "A local Foundry-style artifact or Solidity standard JSON output and a separate file containing supplied deployed runtime hex.",
+          "output": "JSON comparing local runtimes with a provenance summary. A match establishes equality of the supplied bytes only.",
+          "routing": {
+            "stage": "review",
+            "requires": [
+              "build-artifact",
+              "runtime-hex"
+            ]
+          }
+        },
+        {
+          "id": "evm-audit.audit-quality-review",
+          "purpose": "Check supplied audit reports against actual cited source and scope.",
+          "skill": "auditing/evm-audit/skills/audit-quality-review/SKILL.md",
+          "routing_description": "Check a supplied Solidity audit report for v1 schema, source citations, scope, duplicate claims, verdict and severity rationale. Use with a local authorized source revision. Send a fresh code review to audit.",
+          "inputs": "A v1 report JSON and the matching authorized local Solidity checkout. Preserve any original review notes separately.",
+          "output": "A report quality assessment with corroborated citations, disagreements, duplication candidates and unresolved evidence gaps.",
+          "routing": {
+            "stage": "review",
+            "requires": [
+              "audit-report"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "flint-solana-audit",
+      "package_name": "flint-solana-audit",
+      "category": "auditing",
+      "path": "auditing/solana-audit",
+      "dependencies": [],
+      "routing": {
+        "domain": "solana",
+        "helper": "scripts/solana_audit.py",
+        "after": [],
+        "signals": {
+          "program": {
+            "primary": true,
+            "extensions": [
+              ".rs"
+            ],
+            "content": "\\b(anchor_lang|solana_program|pinocchio|declare_id!)"
+          },
+          "manifest": {
+            "primary": true,
+            "names": [
+              "Cargo.toml"
+            ],
+            "content": "(?m)^[ \\t]*\\\"?(anchor-lang|solana-program|pinocchio)\\b"
+          },
+          "anchor-config": {
+            "primary": false,
+            "names": [
+              "Anchor.toml"
+            ]
+          },
+          "cpi": {
+            "primary": false,
+            "extensions": [
+              ".rs"
+            ],
+            "content": "\\b(CpiContext|invoke_signed|invoke|anchor_spl|spl_token(_2022)?)\\b"
+          },
+          "idl": {
+            "primary": false,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "instructions",
+                "metadata"
+              ],
+              [
+                "instructions",
+                "name",
+                "version"
+              ]
+            ]
+          },
+          "findings": {
+            "primary": false,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "schema_version",
+                "findings"
+              ]
+            ],
+            "content": "\\\"claim_id\\\"\\s*:\\s*\\\"SOL-"
+          }
+        }
+      },
+      "capabilities": [
+        {
+          "id": "solana-audit.solana-review",
+          "purpose": "Scoped review with evidence-linked findings, protective controls and coverage gaps.",
+          "skill": "auditing/solana-audit/skills/solana-review/SKILL.md",
+          "routing_description": "Review an authorized local Solana Rust or Anchor program end to end. Use for scoped instruction, account, state and dependency review. Route Solidity to EVM Audit and general system design to Secure Architecture.",
+          "inputs": "Local Solana Rust scope and any supplied Anchor IDL, Cargo lockfile or metadata, runtime version, and documented guarantees.",
+          "output": "Scoped review with evidence-linked findings, protective controls and coverage gaps.",
+          "routing": {
+            "stage": "review"
+          }
+        },
+        {
+          "id": "solana-audit.account-model",
+          "purpose": "An account graph with declaration differences, evidence IDs and open questions about effective constraints.",
+          "skill": "auditing/solana-audit/skills/account-model/SKILL.md",
+          "routing_description": "Map account order, ownership checks, signer and writable declarations, authorities, and PDA seed metadata for authorized Solana instructions. Use when the user needs an account model, not transaction tracing or account balance analysis.",
+          "inputs": "A scoped Solana Rust program or supplied Anchor IDL, plus the intended address and authority relationships when available.",
+          "output": "An account graph with declaration differences, evidence IDs and open questions about effective constraints.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "solana-audit.cpi-review",
+          "purpose": "A list of CPI boundaries with validated target identity assumptions, privileges, token semantics, evidence and coverage gaps.",
+          "skill": "auditing/solana-audit/skills/cpi-review/SKILL.md",
+          "routing_description": "Review CPI trust boundaries for authorized Solana Rust code. Use for program identity, forwarded writable accounts, signer scope, and SPL Token or Token-2022 integration. Route historical transfers to Blockchain Forensics.",
+          "inputs": "Authorized Solana source, relevant interfaces and supplied dependency, token and deployment configuration.",
+          "output": "A list of CPI boundaries with validated target identity assumptions, privileges, token semantics, evidence and coverage gaps.",
+          "routing": {
+            "stage": "review",
+            "when": [
+              "cpi"
+            ]
+          }
+        },
+        {
+          "id": "solana-audit.solana-diff",
+          "purpose": "Evidence-linked declaration differences and an assessment of compatibility risks and missing deployment or migration evidence.",
+          "skill": "auditing/solana-audit/skills/solana-diff/SKILL.md",
+          "routing_description": "Compare two authorized Solana revisions for instruction, account order, signer, writable, PDA, and serialized layout changes. Use for Anchor interface and upgrade review. Route full reviews to Solana Review and EVM changes to EVM Audit.",
+          "inputs": "Two local revisions with corresponding Anchor IDLs and optional matching Rust source.",
+          "output": "Evidence-linked declaration differences and an assessment of compatibility risks and missing deployment or migration evidence.",
+          "routing": {
+            "stage": "change"
+          }
+        },
+        {
+          "id": "solana-audit.solana-verify",
+          "purpose": "A validated audit run with report, claim and evidence records.",
+          "skill": "auditing/solana-audit/skills/solana-verify/SKILL.md",
+          "routing_description": "Independently assess and render a specific authorized Solana finding or finding set. Use for source span, digest, reviewer rationale, remediation and evidence review. Route new source-wide review to Solana Review.",
+          "inputs": "The authorized Rust revision, source-backed claim records and optional supplied protective regression outcomes.",
+          "output": "A validated audit run with report, claim and evidence records.",
+          "routing": {
+            "stage": "verify"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flint-ton-audit",
+      "package_name": "flint-ton-audit",
+      "category": "auditing",
+      "path": "auditing/ton-audit",
+      "dependencies": [],
+      "routing": {
+        "domain": "ton",
+        "helper": "scripts/ton_audit.py",
+        "after": [],
+        "signals": {
+          "source": {
+            "primary": true,
+            "extensions": [
+              ".tact",
+              ".tolk",
+              ".fc",
+              ".func"
+            ]
+          },
+          "abi": {
+            "primary": false,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "receivers",
+                "getters"
+              ],
+              [
+                "abi_schema_version",
+                "unique_types"
+              ]
+            ]
+          },
+          "findings": {
+            "primary": false,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "schema_version",
+                "findings"
+              ]
+            ],
+            "content": "\\\"claim_id\\\"\\s*:\\s*\\\"TON-"
+          }
+        }
+      },
+      "capabilities": [
+        {
+          "id": "ton-audit.ton-review",
+          "purpose": "A source-cited TON audit with reviewed claims and documented coverage.",
+          "skill": "auditing/ton-audit/skills/ton-review/SKILL.md",
+          "routing_description": "Review an authorized local TON contract written in Tact, Tolk, or FunC. Use for scoped TON message, state, and authority review. Route Solidity and Solana source to their chain-specific audit plugins.",
+          "inputs": "Local TON contract source, optional ABI, compiler information, and intended contract guarantees.",
+          "output": "A source-cited TON audit with reviewed claims and documented coverage.",
+          "routing": {
+            "stage": "review"
+          }
+        },
+        {
+          "id": "ton-audit.ton-message-flow",
+          "purpose": "A source-backed message and action inventory with sender assumptions, failure handling and coverage gaps.",
+          "skill": "auditing/ton-audit/skills/ton-message-flow/SKILL.md",
+          "routing_description": "Review internal, external, and bounced message handling in authorized TON source. Use for sender authorization, replay guards, value, and action-phase send modes. Route historical transaction tracing to Blockchain Forensics.",
+          "inputs": "Scoped Tact, Tolk, or FunC source, plus the intended senders, message formats and value behavior.",
+          "output": "A source-backed message and action inventory with sender assumptions, failure handling and coverage gaps.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "ton-audit.ton-state-model",
+          "purpose": "A state and layout map with protective properties, authority checks, and explicit encoding limitations.",
+          "skill": "auditing/ton-audit/skills/ton-state-model/SKILL.md",
+          "routing_description": "Map TON contract storage, cell layouts, serialization, lifecycle, and value accounting in an authorized workspace. Use for state and upgrade review. Route historical chain state or balance reconstruction to Blockchain Forensics.",
+          "inputs": "Local TON source, expected invariants and any supplied compiler ABI or serialized layout description.",
+          "output": "A state and layout map with protective properties, authority checks, and explicit encoding limitations.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "ton-audit.ton-diff",
+          "purpose": "Evidence-linked declaration differences with manual compatibility and migration conclusions identified.",
+          "skill": "auditing/ton-audit/skills/ton-diff/SKILL.md",
+          "routing_description": "Compare two authorized TON revisions for receiver, send, getter, message-tag, and serialized layout changes. Use for local TON interface and upgrade review. Route bytecode-only analyses and other chains separately.",
+          "inputs": "Two authorized local versions with matching ABI families, TON source on both sides, or both.",
+          "output": "Evidence-linked declaration differences with manual compatibility and migration conclusions identified.",
+          "routing": {
+            "stage": "change"
+          }
+        },
+        {
+          "id": "ton-audit.ton-verify",
+          "purpose": "A validated report and portable evidence, findings and claims records.",
+          "skill": "auditing/ton-audit/skills/ton-verify/SKILL.md",
+          "routing_description": "Independently verify and render findings for authorized TON source. Use for exact source citations, evidence digests, reviewer decisions, and remediation. Route new whole-contract review to TON Review.",
+          "inputs": "The matching source revision, scoped findings, and optional pre-existing protective regression results.",
+          "output": "A validated report and portable evidence, findings and claims records.",
+          "routing": {
+            "stage": "verify"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flint-move-audit",
+      "package_name": "flint-move-audit",
+      "category": "auditing",
+      "path": "auditing/move-audit",
+      "dependencies": [],
+      "routing": {
+        "domain": "move",
+        "helper": "scripts/move_audit.py",
+        "after": [],
+        "signals": {
+          "source": {
+            "primary": true,
+            "extensions": [
+              ".move"
+            ]
+          },
+          "manifest": {
+            "primary": false,
+            "names": [
+              "Move.toml"
+            ]
+          },
+          "sui": {
+            "primary": false,
+            "names": [
+              "*.move",
+              "Move.toml"
+            ],
+            "content": "\\bsui::|\\bUID\\b|\\bTxContext\\b|(?m:^[ \\t]*Sui\\s*=)|\\[dependencies\\.Sui\\]"
+          },
+          "aptos": {
+            "primary": false,
+            "names": [
+              "*.move",
+              "Move.toml"
+            ],
+            "content": "\\baptos_(framework|std|token\\w*)::|\\b(move_to|move_from|borrow_global(_mut)?|acquires)\\b|\\bAptos(Framework|Stdlib|Token\\w*)\\b"
+          },
+          "abi": {
+            "primary": false,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "exposed_functions",
+                "structs"
+              ],
+              [
+                "exposedFunctions",
+                "structs"
+              ]
+            ]
+          },
+          "findings": {
+            "primary": false,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "schema_version",
+                "findings"
+              ]
+            ],
+            "content": "\\\"claim_id\\\"\\s*:\\s*\\\"MOVE-"
+          }
+        }
+      },
+      "capabilities": [
+        {
+          "id": "move-audit.move-review",
+          "purpose": "A scoped Move audit with reviewed findings, remediations and coverage gaps.",
+          "skill": "auditing/move-audit/skills/move-review/SKILL.md",
+          "routing_description": "Review an authorized local Sui or Aptos Move package end to end. Use for scoped Move authority, resource, object and interface review. Route other chains to their respective audit packages.",
+          "inputs": "An authorized Move package, chain dialect, optional local ABI exports and Move.toml, and intended security properties.",
+          "output": "A scoped Move audit with reviewed findings, remediations and coverage gaps.",
+          "routing": {
+            "stage": "review"
+          }
+        },
+        {
+          "id": "move-audit.move-authority",
+          "purpose": "A source-linked authority map with entry points, required authorities, upgrade controls and unresolved custody evidence.",
+          "skill": "auditing/move-audit/skills/move-authority/SKILL.md",
+          "routing_description": "Map entry visibility, signer parameters, capability custody, object authority and upgrade authorization for scoped Sui or Aptos Move. Use for authorization review of local source. Route historical transaction tracing to Blockchain Forensics.",
+          "inputs": "Local Move source and the expected roles, trusted package identities, object ownership modes or signer relationships.",
+          "output": "A source-linked authority map with entry points, required authorities, upgrade controls and unresolved custody evidence.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "move-audit.move-resource-model",
+          "purpose": "A layout and lifecycle record with serialization assumptions, accounting properties and source evidence.",
+          "skill": "auditing/move-audit/skills/move-resource-model/SKILL.md",
+          "routing_description": "Review abilities, resource and object layouts, storage transitions, and asset accounting in authorized Move modules. Use for Sui object or Aptos resource analysis. Route market analysis and historical balances separately.",
+          "inputs": "Scoped Move modules, intended resource or object lifecycle, and available ABI type declarations.",
+          "output": "A layout and lifecycle record with serialization assumptions, accounting properties and source evidence.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "move-audit.move-diff",
+          "purpose": "Evidence-linked changes and an assessment of compatibility risks, migration needs and coverage gaps.",
+          "skill": "auditing/move-audit/skills/move-diff/SKILL.md",
+          "routing_description": "Compare two authorized revisions of the same Sui or Aptos Move package for changed functions, layouts, abilities, friends and manifest declarations. Use for local interface or upgrade review. Route cross-chain provenance to the appropriate domain.",
+          "inputs": "Two local versions of the same dialect with scoped source modules, local ABI exports, or both.",
+          "output": "Evidence-linked changes and an assessment of compatibility risks, migration needs and coverage gaps.",
+          "routing": {
+            "stage": "change"
+          }
+        },
+        {
+          "id": "move-audit.move-verify",
+          "purpose": "A validated Move report and portable evidence and claim records.",
+          "skill": "auditing/move-audit/skills/move-verify/SKILL.md",
+          "routing_description": "Independently review and render findings for authorized Sui or Aptos Move source. Use for exact citations, hashes, verdict, reviewer rationale and remediation. Route an initial full-package review to Move Review.",
+          "inputs": "The authorized source revision, scoped finding records and optional supplied protective regression outcomes.",
+          "output": "A validated Move report and portable evidence and claim records.",
+          "routing": {
+            "stage": "verify"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flint-privacy-review",
+      "package_name": "flint-privacy-review",
+      "category": "auditing",
+      "path": "auditing/privacy-review",
+      "dependencies": [],
+      "routing": {
+        "domain": "privacy",
+        "helper": "scripts/privacy_review.py",
+        "after": [
+          "api",
+          "cloud"
+        ],
+        "signals": {
+          "inventory": {
+            "primary": true,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "datasets",
+                "purposes",
+                "retention"
+              ]
+            ]
+          },
+          "personal-data": {
+            "primary": true,
+            "extensions": [
+              ".py",
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".mjs",
+              ".java",
+              ".kt",
+              ".go",
+              ".rb",
+              ".php",
+              ".cs",
+              ".rs",
+              ".sql",
+              ".prisma",
+              ".graphql",
+              ".gql",
+              ".proto"
+            ],
+            "content": "(?i)\\b(email_?address|phone_?number|date_?of_?birth|birth_?date|social_?security\\w*|passport_?(number|id)|national_?id|home_?address|first_?name|last_?name|full_?name)\\b|\\bemail\\b\\\"?\\s*[:=]?\\s*(str\\b|string\\b|EmailStr|varchar|text\\b|citext|Column\\(|models\\.|z\\.string)"
+          }
+        }
+      },
+      "capabilities": [
+        {
+          "id": "privacy-review.data-inventory",
+          "purpose": "A category-only inventory with evidence, unknown classifications and coverage gaps.",
+          "skill": "auditing/privacy-review/skills/data-inventory/SKILL.md",
+          "routing_description": "Classify personal-data categories, purposes and stores from authorized schemas and data inventories. Use for privacy engineering inventories or aggregate checks of synthetic samples. Route live extraction, individual profiling and identity resolution outside this workflow.",
+          "inputs": "A scoped data inventory or schema, declared systems and purposes, and optional synthetic or redacted samples.",
+          "output": "A category-only inventory with evidence, unknown classifications and coverage gaps.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "privacy-review.privacy-flow-review",
+          "purpose": "An evidence-linked flow map, retention matrix and list of missing lifecycle declarations.",
+          "skill": "auditing/privacy-review/skills/privacy-flow-review/SKILL.md",
+          "routing_description": "Map personal-data transfers, storage, retention and deletion paths from authorized architecture and policy metadata. Use for privacy engineering review of processors, copies and downstream reach. Route API authorization and cloud IAM implementation reviews to their own audits.",
+          "inputs": "A data inventory, declared processing flows, recipient roles and available retention or deletion policies.",
+          "output": "An evidence-linked flow map, retention matrix and list of missing lifecycle declarations.",
+          "routing": {
+            "stage": "review"
+          }
+        },
+        {
+          "id": "privacy-review.minimization-review",
+          "purpose": "Evidence-linked minimization observations with unresolved purpose and scope questions.",
+          "skill": "auditing/privacy-review/skills/minimization-review/SKILL.md",
+          "routing_description": "Compare declared personal-data collection, access, logging and transfers against purpose-specific field allowlists. Use for engineering review of data necessity or scope. Route legal basis decisions and individual consent determinations for separate assessment.",
+          "inputs": "Declared dataset fields and categories, purpose-specific allowlists, and collection, flow or access metadata.",
+          "output": "Evidence-linked minimization observations with unresolved purpose and scope questions.",
+          "routing": {
+            "stage": "review"
+          }
+        },
+        {
+          "id": "privacy-review.privacy-controls",
+          "purpose": "A control checklist and proposed synthetic checks tied to evidence and scope.",
+          "skill": "auditing/privacy-review/skills/privacy-controls/SKILL.md",
+          "routing_description": "Recommend and verify privacy engineering controls for scoped data processing, minimization, retention or deletion findings. Use for remediation checklists and synthetic verification plans. Route compliance certification and live data changes outside this workflow.",
+          "inputs": "A reviewed privacy inventory, evidence-linked observations and intended control behavior.",
+          "output": "A control checklist and proposed synthetic checks tied to evidence and scope.",
+          "routing": {
+            "stage": "report"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flint-cryptography-review",
+      "package_name": "flint-cryptography-review",
+      "category": "auditing",
+      "path": "auditing/cryptography-review",
+      "dependencies": [],
+      "routing": {
+        "domain": "cryptography",
+        "helper": "scripts/crypto_review.py",
+        "after": [],
+        "signals": {
+          "inventory": {
+            "primary": true,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "keys",
+                "operations",
+                "synthetic_nonce_observations"
+              ]
+            ]
+          },
+          "usage": {
+            "primary": true,
+            "extensions": [
+              ".py",
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".mjs",
+              ".java",
+              ".kt",
+              ".go",
+              ".rb",
+              ".php",
+              ".cs",
+              ".rs"
+            ],
+            "content": "\\bcreate(Cipher|Decipher)(iv)?\\(|\\bCipher\\.getInstance\\(|\\bfrom cryptography\\b|\\b(AESGCM|ChaCha20Poly1305|PBKDF2HMAC|Fernet)\\b|\\bpbkdf2_hmac\\b|\\b(argon2|bcrypt|scrypt)\\b|\\\"crypto/(aes|cipher|rsa|ecdsa|ed25519|hmac|tls)\\\"|\\bcrypto\\.subtle\\b|\\b(aes_gcm|chacha20poly1305|ed25519_dalek)::|\\b(jwt|jsonwebtoken|jose)\\b"
+          },
+          "tls-config": {
+            "primary": true,
+            "names": [
+              "*.conf",
+              "*.cnf",
+              "*.py",
+              "*.js",
+              "*.jsx",
+              "*.ts",
+              "*.tsx",
+              "*.mjs",
+              "*.java",
+              "*.kt",
+              "*.go",
+              "*.rb",
+              "*.php",
+              "*.cs",
+              "*.rs"
+            ],
+            "content": "(?m)^[ \\t]*ssl_(protocols|ciphers)\\b|\\bPROTOCOL_TLS\\w*|\\bminimum_version\\s*=|\\bMinVersion:\\s*tls\\."
+          },
+          "test-vectors": {
+            "primary": false,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "testGroups",
+                "numberOfTests"
+              ]
+            ]
+          }
+        }
+      },
+      "capabilities": [
+        {
+          "id": "cryptography-review.crypto-inventory",
+          "purpose": "A scoped configuration inventory with opaque key identifiers, source pointers and unresolved facts.",
+          "skill": "auditing/cryptography-review/skills/crypto-inventory/SKILL.md",
+          "routing_description": "Inventory primitives, libraries, logical keys, nonce and IV lifecycle, and cryptographic boundaries from authorized source and configuration. Use for cryptographic scope and configuration inventories. Route whole-protocol and wallet business logic to their domain audits.",
+          "inputs": "Authorized source or configuration, protocol scope, library and version information, and purpose and key-lifecycle metadata.",
+          "output": "A scoped configuration inventory with opaque key identifiers, source pointers and unresolved facts.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "cryptography-review.crypto-misuse-review",
+          "purpose": "Evidence-linked configuration deviations, unresolved implementation questions, and corrective controls.",
+          "skill": "auditing/cryptography-review/skills/crypto-misuse-review/SKILL.md",
+          "routing_description": "Review authorized uses of established cryptographic primitives for configuration and API misuse, including nonce allocation, authentication, randomness, KDF context and TLS. Use for defensive cryptography implementation review. Route primitive design and formal proofs elsewhere.",
+          "inputs": "A scoped inventory, the applicable protocol specification and versioned provider documentation.",
+          "output": "Evidence-linked configuration deviations, unresolved implementation questions, and corrective controls.",
+          "routing": {
+            "stage": "review"
+          }
+        },
+        {
+          "id": "cryptography-review.test-vector-review",
+          "purpose": "Recorded vector outcomes with clear provenance and separate executable and supplied coverage.",
+          "skill": "auditing/cryptography-review/skills/test-vector-review/SKILL.md",
+          "routing_description": "Review approved cryptographic known-answer and negative tests for authorized implementations. Use for test provenance, expected rejection and recorded results. Route exploratory cryptanalysis and formal proof outside this workflow.",
+          "inputs": "Published or synthetic test definitions, the intended operation, and optional sanitized outcome metadata.",
+          "output": "Recorded vector outcomes with clear provenance and separate executable and supplied coverage.",
+          "routing": {
+            "stage": "review",
+            "when": [
+              "test-vectors",
+              "inventory"
+            ]
+          }
+        },
+        {
+          "id": "cryptography-review.crypto-report",
+          "purpose": "A cryptography review report with evidence, remedial actions and explicit unresolved coverage.",
+          "skill": "auditing/cryptography-review/skills/crypto-report/SKILL.md",
+          "routing_description": "Report verified cryptographic configuration observations and unresolved assumptions for authorized source and configuration. Use for defensive cryptography review reports with evidence and remediation. Route protocol-wide reports to the appropriate domain.",
+          "inputs": "A validated inventory, spec mapping, recorded outcomes and scoped review conclusions.",
+          "output": "A cryptography review report with evidence, remedial actions and explicit unresolved coverage.",
+          "routing": {
+            "stage": "report"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flint-api-security",
+      "package_name": "flint-api-security",
+      "category": "auditing",
+      "path": "auditing/api-security",
+      "dependencies": [],
+      "routing": {
+        "domain": "api",
+        "helper": "scripts/api_review.py",
+        "after": [],
+        "signals": {
+          "openapi": {
+            "primary": true,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "openapi",
+                "paths"
+              ]
+            ]
+          },
+          "openapi-yaml": {
+            "primary": true,
+            "extensions": [
+              ".yaml",
+              ".yml"
+            ],
+            "content": "(?m)^(openapi|swagger):\\s*['\\\"]?[23]"
+          },
+          "graphql-introspection": {
+            "primary": true,
+            "extensions": [
+              ".json"
+            ],
+            "content": "\\\"__schema\\\"\\s*:"
+          },
+          "graphql-schema": {
+            "primary": true,
+            "extensions": [
+              ".graphql",
+              ".gql"
+            ],
+            "content": "\\b(type|extend\\s+type)\\s+(Query|Mutation|Subscription)\\b"
+          },
+          "routes": {
+            "primary": true,
+            "extensions": [
+              ".py",
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".mjs",
+              ".java",
+              ".kt",
+              ".go",
+              ".rb",
+              ".php",
+              ".cs",
+              ".rs"
+            ],
+            "content": "@\\w+\\.(get|post|put|patch|delete|route)\\(|\\b(app|router|fastify|server)\\.(get|post|put|patch|delete)\\(\\s*['\\\"`]/|@(Get|Post|Put|Patch|Delete|Request)Mapping\\b|@(Rest)?Controller\\b|\\.(GET|POST|PUT|PATCH|DELETE|HandleFunc)\\(\\s*\\\"/|\\burlpatterns\\s*=|\\bRoute::(get|post|put|patch|delete)\\("
+          },
+          "fastapi": {
+            "primary": false,
+            "extensions": [
+              ".py"
+            ],
+            "content": "\\bFastAPI\\("
+          },
+          "policy": {
+            "primary": false,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "schema_version",
+                "operations"
+              ]
+            ],
+            "json_without": [
+              "keys"
+            ]
+          }
+        }
+      },
+      "capabilities": [
+        {
+          "id": "api-security.api-inventory",
+          "purpose": "A source-linked endpoint inventory with declarations, unresolved references and coverage gaps.",
+          "skill": "auditing/api-security/skills/api-inventory/SKILL.md",
+          "routing_description": "Inventory authorized application API routes, methods, request and response declarations and documented authentication. Use for local OpenAPI or GraphQL exports and source registration review. Route privacy inventories and cloud IAM to their own review workflows.",
+          "inputs": "A scoped OpenAPI JSON file or GraphQL introspection export and optional authorized route source.",
+          "output": "A source-linked endpoint inventory with declarations, unresolved references and coverage gaps.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "api-security.api-authz-review",
+          "purpose": "An authorization matrix with cited discrepancies and unverified enforcement.",
+          "skill": "auditing/api-security/skills/api-authz-review/SKILL.md",
+          "routing_description": "Review expected API caller identity, operation privileges, object ownership, tenant scope and property authorization against authorized policies and handler source. Use for application API authorization. Route cloud IAM and agent tool authority to their own audits.",
+          "inputs": "An API inventory, authorized handler or middleware source, and documented caller, role and object policy.",
+          "output": "An authorization matrix with cited discrepancies and unverified enforcement.",
+          "routing": {
+            "stage": "review"
+          }
+        },
+        {
+          "id": "api-security.api-input-review",
+          "purpose": "Evidence-linked observations on request bounds, response declarations and operational control gaps.",
+          "skill": "auditing/api-security/skills/api-input-review/SKILL.md",
+          "routing_description": "Review application API input validation, response property controls, error behavior, resource limits and outbound destination policy from authorized contracts and source. Use for API request and response review. Route data retention and minimization inventories to Privacy Review.",
+          "inputs": "Scoped OpenAPI or GraphQL declarations and available local source and control metadata.",
+          "output": "Evidence-linked observations on request bounds, response declarations and operational control gaps.",
+          "routing": {
+            "stage": "review"
+          }
+        },
+        {
+          "id": "api-security.api-regression",
+          "purpose": "A defensive regression plan with expected controls, evidence links and outstanding coverage.",
+          "skill": "auditing/api-security/skills/api-regression/SKILL.md",
+          "routing_description": "Design authorized local API regression checks with synthetic identities or mock services. Use for expected authentication, access, validation and resource-control behavior. Route live probing and exploit testing outside this workflow.",
+          "inputs": "An API inventory and findings with a documented expected control and scoped local test setup.",
+          "output": "A defensive regression plan with expected controls, evidence links and outstanding coverage.",
+          "routing": {
+            "stage": "report"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flint-cloud-security",
+      "package_name": "flint-cloud-security",
+      "category": "auditing",
+      "path": "auditing/cloud-security",
+      "dependencies": [],
+      "routing": {
+        "domain": "cloud",
+        "helper": "scripts/flint-cloud-security.py",
+        "after": [],
+        "signals": {
+          "terraform": {
+            "primary": true,
+            "extensions": [
+              ".tf"
+            ]
+          },
+          "terraform-json": {
+            "primary": true,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "format_version",
+                "resource_changes"
+              ],
+              [
+                "format_version",
+                "planned_values"
+              ],
+              [
+                "format_version",
+                "values"
+              ]
+            ]
+          },
+          "cloudformation": {
+            "primary": true,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "Resources"
+              ]
+            ],
+            "content": "\\\"Type\\\"\\s*:\\s*\\\"AWS::"
+          },
+          "cloudformation-yaml": {
+            "primary": true,
+            "extensions": [
+              ".yaml",
+              ".yml"
+            ],
+            "content": "(?m)^[ \\t]+Type:\\s*['\\\"]?AWS::"
+          },
+          "kubernetes": {
+            "primary": true,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "apiVersion",
+                "kind"
+              ]
+            ]
+          },
+          "kubernetes-yaml": {
+            "primary": true,
+            "extensions": [
+              ".yaml",
+              ".yml"
+            ],
+            "content": "(?m)^apiVersion:[ \\t]*\\S"
+          },
+          "aws-policy": {
+            "primary": true,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "Version",
+                "Statement"
+              ]
+            ]
+          },
+          "other-iac": {
+            "primary": true,
+            "names": [
+              "Pulumi.yaml",
+              "cdk.json",
+              "*.bicep",
+              "serverless.yml",
+              "serverless.yaml"
+            ]
+          },
+          "iam": {
+            "primary": false,
+            "extensions": [
+              ".tf",
+              ".json",
+              ".yaml",
+              ".yml"
+            ],
+            "content": "\\baws_iam_|\\bgoogle_\\w+_iam_|\\bazurerm_role_|\\bAWS::IAM::|\\brbac\\.authorization\\.k8s\\.io\\b|\\\"Statement\\\"\\s*:"
+          }
+        }
+      },
+      "capabilities": [
+        {
+          "id": "cloud-security.cloud-inventory",
+          "purpose": "An evidence-linked resource inventory with opaque resource IDs, supported controls and unreviewed coverage.",
+          "skill": "auditing/cloud-security/skills/cloud-inventory/SKILL.md",
+          "routing_description": "Inventory resources, network declarations and identity-bearing objects from authorized local Terraform plan or state JSON, CloudFormation JSON or Kubernetes manifests. Use for cloud configuration inventory. Route application API contracts to API Security and data-processing inventories to Privacy Review.",
+          "inputs": "A scoped infrastructure artifact, its source and version, and the account, stack or cluster scope it represents.",
+          "output": "An evidence-linked resource inventory with opaque resource IDs, supported controls and unreviewed coverage.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "cloud-security.iam-review",
+          "purpose": "Evidence-linked policy declarations and unresolved conditions, attachments and policy layers.",
+          "skill": "auditing/cloud-security/skills/iam-review/SKILL.md",
+          "routing_description": "Review principal, action and resource declarations in authorized AWS policy JSON or supported Terraform, CloudFormation and Kubernetes artifacts. Use for cloud IAM and Kubernetes RBAC review. Route caller, tenant and object permissions in application handlers to API Security.",
+          "inputs": "Sanitized AWS IAM policy JSON or an authorized configuration artifact with identity and policy declarations.",
+          "output": "Evidence-linked policy declarations and unresolved conditions, attachments and policy layers.",
+          "routing": {
+            "stage": "review",
+            "when": [
+              "iam",
+              "aws-policy"
+            ]
+          }
+        },
+        {
+          "id": "cloud-security.cloud-config-review",
+          "purpose": "Evidence-linked posture observations, prioritized follow-up and unresolved controls.",
+          "skill": "auditing/cloud-security/skills/cloud-config-review/SKILL.md",
+          "routing_description": "Review declared cloud and Kubernetes exposure, encryption, logging and admission settings from authorized Terraform, CloudFormation or Kubernetes JSON. Use for infrastructure configuration baselines. Route TLS implementation and primitive use to Cryptography Review.",
+          "inputs": "A scoped configuration artifact, provider version and the baseline or deployment policy applicable to it.",
+          "output": "Evidence-linked posture observations, prioritized follow-up and unresolved controls.",
+          "routing": {
+            "stage": "review",
+            "when": [
+              "terraform",
+              "terraform-json",
+              "cloudformation",
+              "cloudformation-yaml",
+              "kubernetes",
+              "kubernetes-yaml",
+              "other-iac"
+            ]
+          }
+        },
+        {
+          "id": "cloud-security.cloud-diff",
+          "purpose": "A two-sided evidence record of added, removed and changed scoped resource projections.",
+          "skill": "auditing/cloud-security/skills/cloud-diff/SKILL.md",
+          "routing_description": "Compare authorized before and after Terraform, CloudFormation, Kubernetes or AWS IAM JSON for supported posture and permission changes. Use for infrastructure changes and cloud IAM regressions. Route application endpoint changes to API Security.",
+          "inputs": "Before and after artifacts in the same format and scope, with their version and environment context.",
+          "output": "A two-sided evidence record of added, removed and changed scoped resource projections.",
+          "routing": {
+            "stage": "change"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flint-formal-verification",
+      "package_name": "flint-formal-verification",
+      "category": "auditing",
+      "path": "auditing/formal-verification",
+      "dependencies": [],
+      "routing": {
+        "domain": "formal",
+        "helper": "scripts/flint-formal-verification.py",
+        "after": [
+          "evm",
+          "solana",
+          "ton",
+          "move"
+        ],
+        "signals": {
+          "model": {
+            "primary": true,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "abstraction",
+                "variables",
+                "properties"
+              ]
+            ]
+          },
+          "external-spec": {
+            "primary": false,
+            "extensions": [
+              ".tla",
+              ".smt2",
+              ".als",
+              ".dfy",
+              ".lean",
+              ".spec"
+            ]
+          }
+        },
+        "cross_cutting": true
+      },
+      "capabilities": [
+        {
+          "id": "formal-verification.property-formalization",
+          "purpose": "A typed property declaration, model-to-source mapping, and a list of assumptions that need agreement.",
+          "skill": "auditing/formal-verification/skills/property-formalization/SKILL.md",
+          "routing_description": "Formalize an explicit requirement or mathematical invariant as a Boolean or linear-integer predicate with source mapping and stated assumptions. Route requests for fuzzing or framework invariant tests to EVM Audit or Solana Audit.",
+          "inputs": "An approved requirement, the relevant source lines, and the intended domain and semantics.",
+          "output": "A typed property declaration, model-to-source mapping, and a list of assumptions that need agreement.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "formal-verification.proof-plan",
+          "purpose": "A proof plan with assumptions, engine, explicit search bounds and decision criteria.",
+          "skill": "auditing/formal-verification/skills/proof-plan/SKILL.md",
+          "routing_description": "Choose a verification engine and explicit bounds for supplied mathematical properties. Use for proof obligations, model abstraction and feasibility plans. Route general security auditing and test coverage to the relevant audit plugin.",
+          "inputs": "A typed model, property IDs, approved assumptions, and the precision the conclusion needs.",
+          "output": "A proof plan with assumptions, engine, explicit search bounds and decision criteria.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "formal-verification.proof-run-review",
+          "purpose": "A checked receipt with feasibility, negated-property result, and any locally validated mathematical counterexample.",
+          "skill": "auditing/formal-verification/skills/proof-run-review/SKILL.md",
+          "routing_description": "Check proof receipts and replay returned assignments in an authorized local mathematical model. Use for Z3 or exhaustive-check verdicts, vacuity, timeouts, and model counterexamples. Route deployed behavior and software test reproduction to the relevant audit plugin.",
+          "inputs": "The approved model, scoped source, engine, search bounds, and time budget or the matching local run artifacts.",
+          "output": "A checked receipt with feasibility, negated-property result, and any locally validated mathematical counterexample.",
+          "routing": {
+            "stage": "review"
+          }
+        },
+        {
+          "id": "formal-verification.proof-report",
+          "purpose": "An evidence-linked proof summary with explicit bounds, uncertainty and model-to-source review gaps.",
+          "skill": "auditing/formal-verification/skills/proof-report/SKILL.md",
+          "routing_description": "Report recorded mathematical verification results with source mapping, assumptions, bounds, engine versions and evidence. Use for a scoped proof summary after a model check. Route whole-system audit and compliance conclusions to the relevant review plugin.",
+          "inputs": "A validated model and the results and evidence from its matching proof run.",
+          "output": "An evidence-linked proof summary with explicit bounds, uncertainty and model-to-source review gaps.",
+          "routing": {
+            "stage": "report"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flint-secure-architecture",
+      "package_name": "flint-secure-architecture",
+      "category": "auditing",
+      "path": "auditing/secure-architecture",
+      "dependencies": [],
+      "routing": {
+        "domain": "architecture",
+        "helper": "scripts/flint-secure-architecture.py",
+        "after": [
+          "evm",
+          "solana",
+          "ton",
+          "move",
+          "api",
+          "cloud",
+          "privacy",
+          "cryptography"
+        ],
+        "signals": {
+          "design-model": {
+            "primary": true,
+            "extensions": [
+              ".json"
+            ],
+            "json_keys": [
+              [
+                "system",
+                "zones",
+                "components",
+                "flows"
+              ]
+            ]
+          },
+          "design-notes": {
+            "primary": true,
+            "names": [
+              "*architecture*.md",
+              "*ARCHITECTURE*.md",
+              "*threat-model*.md",
+              "*threat_model*.md",
+              "*.mmd"
+            ]
+          },
+          "service-topology": {
+            "primary": false,
+            "names": [
+              "docker-compose*.yml",
+              "docker-compose*.yaml",
+              "compose.yml",
+              "compose.yaml"
+            ]
+          }
+        },
+        "cross_cutting": true,
+        "activate_with": {
+          "count": 2,
+          "domains": [
+            "evm",
+            "solana",
+            "ton",
+            "move",
+            "api",
+            "cloud"
+          ]
+        }
+      },
+      "capabilities": [
+        {
+          "id": "secure-architecture.system-model",
+          "purpose": "A normalized design model with source mappings, trust-boundary evidence and unresolved design assumptions.",
+          "skill": "auditing/secure-architecture/skills/system-model/SKILL.md",
+          "routing_description": "Normalize architecture for an authorized design review from design notes, data-flow diagrams and topology. Use for trust zones, identities, asset flows, external dependencies and protocol assumptions. Route live cloud inventory and IAM configuration to Cloud Security.",
+          "inputs": "Design notes or diagrams with scope, actors, data classifications, deployment zones and ownership.",
+          "output": "A normalized design model with source mappings, trust-boundary evidence and unresolved design assumptions.",
+          "routing": {
+            "stage": "map"
+          }
+        },
+        {
+          "id": "secure-architecture.threat-model",
+          "purpose": "An evidence-linked register of STRIDE-style design questions with open, unresolved and addressed-in-design status.",
+          "skill": "auditing/secure-architecture/skills/threat-model/SKILL.md",
+          "routing_description": "Review authorized design-level security scenarios tied to declared data flows and protocol transitions. Use for STRIDE questions, trust crossings and design coverage. Route implementation vulnerabilities and live endpoint behavior to the owning audit plugin.",
+          "inputs": "A scoped design model with assets, identities, trust zones and declared controls.",
+          "output": "An evidence-linked register of STRIDE-style design questions with open, unresolved and addressed-in-design status.",
+          "routing": {
+            "stage": "review"
+          }
+        },
+        {
+          "id": "secure-architecture.design-controls",
+          "purpose": "A linked control plan and draft ADRs with defensive alternatives and confirmation criteria.",
+          "skill": "auditing/secure-architecture/skills/design-controls/SKILL.md",
+          "routing_description": "Map architectural design risks and requirements to control choices, accountable owners and confirmation criteria. Use for design-stage control plans and draft ADRs. Route deployed control settings to Cloud Security and mathematical proof to Formal Verification.",
+          "inputs": "A reviewed design register, stated requirements, owner information and constraints on proposed controls.",
+          "output": "A linked control plan and draft ADRs with defensive alternatives and confirmation criteria.",
+          "routing": {
+            "stage": "report"
+          }
+        },
+        {
+          "id": "secure-architecture.architecture-diff",
+          "purpose": "A two-sided evidence-linked record of design changes and the resulting unresolved decisions.",
+          "skill": "auditing/secure-architecture/skills/architecture-diff/SKILL.md",
+          "routing_description": "Compare before and after architecture design snapshots for changed trust boundaries, dependencies, assumptions, control decisions and protocol requirements. Use for design change reviews. Route source implementation diffs and infrastructure-as-code diffs to their owning audit plugins.",
+          "inputs": "Two design models for the same system with stable IDs and any supporting before and after diagrams or design notes.",
+          "output": "A two-sided evidence-linked record of design changes and the resulting unresolved decisions.",
+          "routing": {
+            "stage": "change"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flint-audit",
+      "package_name": "flint-audit",
+      "category": "auditing",
+      "path": "auditing/flint-audit",
+      "dependencies": [
+        "flint-evm-audit",
+        "flint-solana-audit",
+        "flint-ton-audit",
+        "flint-move-audit",
+        "flint-privacy-review",
+        "flint-cryptography-review",
+        "flint-api-security",
+        "flint-cloud-security",
+        "flint-formal-verification",
+        "flint-secure-architecture"
+      ],
+      "capabilities": [
+        {
+          "id": "flint-audit.security-audit",
+          "purpose": "Select, coordinate and consolidate the specialist reviews that apply to one project.",
+          "skill": "auditing/flint-audit/skills/security-audit/SKILL.md",
+          "routing_description": "Run an authorized security audit of a local project across smart contracts, APIs, cloud configuration, privacy, cryptography, formal models and architecture. Use when the request names no single specialist, spans several domains, or asks for one consolidated report. Selects and coordinates bundled Flint Research reviews.",
+          "inputs": "An authorized local project, its scope, and any supplied artifacts, baseline revision or domain selection.",
+          "output": "A scoped audit plan, the original specialist records, and one report with supported findings, hypotheses, rejected claims, coverage and limitations.",
+          "routing": {
+            "stage": "orchestrate"
+          }
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "domains": [
+        "evm",
+        "cryptography"
+      ],
+      "owner": "evm",
+      "concern": "On-chain signature recovery, replay protection and permit handling"
+    },
+    {
+      "domains": [
+        "api",
+        "cloud"
+      ],
+      "owner": "api",
+      "concern": "Caller, tenant and object permissions enforced in application handlers"
+    },
+    {
+      "domains": [
+        "cloud",
+        "api"
+      ],
+      "owner": "cloud",
+      "concern": "IAM, RBAC, gateway exposure and network policy declarations"
+    },
+    {
+      "domains": [
+        "api",
+        "privacy"
+      ],
+      "owner": "privacy",
+      "concern": "Purpose, retention, deletion and minimization of personal data in requests, responses and logs"
+    },
+    {
+      "domains": [
+        "cloud",
+        "cryptography"
+      ],
+      "owner": "cryptography",
+      "concern": "TLS versions, cipher suites and key lifecycle where a provider setting declares them"
+    },
+    {
+      "domains": [
+        "api",
+        "cryptography"
+      ],
+      "owner": "cryptography",
+      "concern": "Token signing algorithms, password hashing and session key handling"
+    },
+    {
+      "domains": [
+        "architecture",
+        "cloud"
+      ],
+      "owner": "cloud",
+      "concern": "Deployed control settings behind a design decision"
+    },
+    {
+      "domains": [
+        "formal",
+        "evm"
+      ],
+      "owner": "evm",
+      "concern": "Whether a checked model matches the Solidity implementation"
+    },
+    {
+      "domains": [
+        "formal",
+        "solana"
+      ],
+      "owner": "solana",
+      "concern": "Whether a checked model matches the Rust implementation"
+    },
+    {
+      "domains": [
+        "formal",
+        "ton"
+      ],
+      "owner": "ton",
+      "concern": "Whether a checked model matches the TON implementation"
+    },
+    {
+      "domains": [
+        "formal",
+        "move"
+      ],
+      "owner": "move",
+      "concern": "Whether a checked model matches the Move implementation"
+    }
+  ],
+  "unsupported": [
+    {
+      "label": "Vyper",
+      "extensions": [
+        ".vy"
+      ]
+    },
+    {
+      "label": "Cairo",
+      "extensions": [
+        ".cairo"
+      ]
+    },
+    {
+      "label": "Clarity",
+      "extensions": [
+        ".clar"
+      ]
+    },
+    {
+      "label": "TEAL",
+      "extensions": [
+        ".teal"
+      ]
+    },
+    {
+      "label": "LIGO",
+      "extensions": [
+        ".ligo",
+        ".mligo",
+        ".jsligo"
+      ]
+    },
+    {
+      "label": "Scilla",
+      "extensions": [
+        ".scilla"
+      ]
+    },
+    {
+      "label": "Sway",
+      "extensions": [
+        ".sw"
+      ]
+    },
+    {
+      "label": "Aiken",
+      "extensions": [
+        ".ak"
+      ]
+    }
+  ]
+}
