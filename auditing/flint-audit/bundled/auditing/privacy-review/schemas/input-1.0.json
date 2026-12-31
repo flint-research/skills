@@ -1,0 +1,466 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/flint-research/skills/auditing/privacy-review/schemas/input-1.0.json",
+  "title": "Flint Privacy Review metadata contract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "systems",
+    "purposes",
+    "datasets",
+    "flows",
+    "retention",
+    "deletion",
+    "access"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/System"
+      },
+      "maxItems": 256,
+      "minItems": 1
+    },
+    "purposes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Purpose"
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Dataset"
+      },
+      "maxItems": 256,
+      "minItems": 1
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Flow"
+      },
+      "maxItems": 1024,
+      "minItems": 0
+    },
+    "retention": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Retention"
+      },
+      "maxItems": 1024,
+      "minItems": 0
+    },
+    "deletion": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Deletion"
+      },
+      "maxItems": 1024,
+      "minItems": 0
+    },
+    "access": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Access"
+      },
+      "maxItems": 1024,
+      "minItems": 0
+    }
+  },
+  "$defs": {
+    "System": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "boundary",
+        "role",
+        "transfer_reviewed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "kind": {
+          "enum": [
+            "service",
+            "store",
+            "log",
+            "analytics",
+            "backup",
+            "vendor",
+            "recipient",
+            "unknown"
+          ]
+        },
+        "boundary": {
+          "enum": [
+            "internal",
+            "external",
+            "unknown"
+          ]
+        },
+        "role": {
+          "enum": [
+            "internal",
+            "processor",
+            "independent-recipient",
+            "unknown"
+          ]
+        },
+        "transfer_reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "Purpose": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "necessary_field_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^P[0-9]{3,8}$"
+        },
+        "category": {
+          "enum": [
+            "service",
+            "security",
+            "analytics",
+            "support",
+            "marketing",
+            "recordkeeping",
+            "other",
+            "unknown"
+          ]
+        },
+        "necessary_field_ids": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "pattern": "^F[0-9]{3,8}$"
+          },
+          "maxItems": 256,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    },
+    "Field": {
+      "type": "object",
+      "required": [
+        "id",
+        "category"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^F[0-9]{3,8}$"
+        },
+        "category": {
+          "enum": [
+            "identity",
+            "contact",
+            "account",
+            "usage",
+            "device",
+            "precise-location",
+            "health",
+            "biometric",
+            "financial",
+            "authentication-secret",
+            "other-personal",
+            "non-personal",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "Dataset": {
+      "type": "object",
+      "required": [
+        "id",
+        "origin_system_id",
+        "origin_persists",
+        "purpose_id",
+        "fields"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^D[0-9]{3,8}$"
+        },
+        "origin_system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "origin_persists": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "purpose_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^P[0-9]{3,8}$"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Field"
+          },
+          "maxItems": 256,
+          "minItems": 1
+        }
+      }
+    },
+    "Flow": {
+      "type": "object",
+      "required": [
+        "id",
+        "dataset_id",
+        "from_system_id",
+        "to_system_id",
+        "kind",
+        "persists",
+        "purpose_id",
+        "field_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^X[0-9]{3,8}$"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^D[0-9]{3,8}$"
+        },
+        "from_system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "to_system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "kind": {
+          "enum": [
+            "process",
+            "store",
+            "log",
+            "backup",
+            "share",
+            "export",
+            "replicate"
+          ]
+        },
+        "persists": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "purpose_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^P[0-9]{3,8}$"
+        },
+        "field_ids": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "pattern": "^F[0-9]{3,8}$"
+          },
+          "maxItems": 256,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    },
+    "Retention": {
+      "type": "object",
+      "required": [
+        "id",
+        "dataset_id",
+        "system_id",
+        "duration_days",
+        "trigger",
+        "disposal"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^R[0-9]{3,8}$"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^D[0-9]{3,8}$"
+        },
+        "system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "duration_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 365250
+        },
+        "trigger": {
+          "enum": [
+            "collection",
+            "last-activity",
+            "account-close",
+            "case-close",
+            "backup-created",
+            null
+          ]
+        },
+        "disposal": {
+          "enum": [
+            "delete",
+            "irreversibly-deidentify",
+            "expire",
+            "manual",
+            null
+          ]
+        }
+      }
+    },
+    "Deletion": {
+      "type": "object",
+      "required": [
+        "id",
+        "dataset_id",
+        "from_system_id",
+        "to_system_id",
+        "mechanism"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^E[0-9]{3,8}$"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^D[0-9]{3,8}$"
+        },
+        "from_system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "to_system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "mechanism": {
+          "enum": [
+            "event",
+            "job",
+            "manual",
+            "vendor-request",
+            null
+          ]
+        }
+      }
+    },
+    "Access": {
+      "type": "object",
+      "required": [
+        "id",
+        "dataset_id",
+        "system_id",
+        "audience",
+        "reviewed",
+        "purpose_id",
+        "field_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^A[0-9]{3,8}$"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^D[0-9]{3,8}$"
+        },
+        "system_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{3,8}$"
+        },
+        "audience": {
+          "enum": [
+            "service",
+            "support",
+            "engineering",
+            "analytics",
+            "vendor",
+            "unknown"
+          ]
+        },
+        "reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "purpose_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^P[0-9]{3,8}$"
+        },
+        "field_ids": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "pattern": "^F[0-9]{3,8}$"
+          },
+          "maxItems": 256,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

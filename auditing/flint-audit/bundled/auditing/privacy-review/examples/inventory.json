@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "systems": [
+    {"id":"S001","kind":"service","boundary":"internal","role":"internal","transfer_reviewed":null},
+    {"id":"S002","kind":"store","boundary":"internal","role":"internal","transfer_reviewed":null},
+    {"id":"S003","kind":"log","boundary":"external","role":"unknown","transfer_reviewed":false}
+  ],
+  "purposes": [
+    {"id":"P001","category":"service","necessary_field_ids":["F001"]},
+    {"id":"P002","category":"security","necessary_field_ids":["F001"]}
+  ],
+  "datasets": [
+    {"id":"D001","origin_system_id":"S001","origin_persists":false,"purpose_id":"P001","fields":[
+      {"id":"F001","category":"account"},{"id":"F002","category":"precise-location"}
+    ]}
+  ],
+  "flows": [
+    {"id":"X001","dataset_id":"D001","from_system_id":"S001","to_system_id":"S002","kind":"store","persists":true,
+     "purpose_id":"P001","field_ids":["F001"]},
+    {"id":"X002","dataset_id":"D001","from_system_id":"S001","to_system_id":"S003","kind":"log","persists":true,
+     "purpose_id":"P002","field_ids":["F002"]}
+  ],
+  "retention": [
+    {"id":"R001","dataset_id":"D001","system_id":"S002","duration_days":30,"trigger":"collection","disposal":"delete"}
+  ],
+  "deletion": [
+    {"id":"E001","dataset_id":"D001","from_system_id":"S001","to_system_id":"S002","mechanism":"job"}
+  ],
+  "access": [
+    {"id":"A001","dataset_id":"D001","system_id":"S002","audience":"service","reviewed":true,
+     "purpose_id":"P001","field_ids":["F001"]}
+  ]
+}

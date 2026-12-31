@@ -1,0 +1,736 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flint Cloud Security v1.0 records",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "resourceId": {
+      "type": "string",
+      "pattern": "^RES-[a-f0-9]{64}$"
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^cloud-[a-f0-9]{64}$"
+    },
+    "findingId": {
+      "type": "string",
+      "pattern": "^F-[a-f0-9]{64}$"
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "run_id",
+        "plugin_id",
+        "plugin_version",
+        "operation",
+        "format",
+        "inputs",
+        "started_at",
+        "finished_at",
+        "tools",
+        "status",
+        "coverage_gaps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^cloud-[a-f0-9]{32}$"
+        },
+        "plugin_id": {
+          "const": "flint-cloud-security"
+        },
+        "plugin_version": {
+          "type": "string",
+          "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
+        },
+        "operation": {
+          "enum": [
+            "review",
+            "diff"
+          ]
+        },
+        "format": {
+          "enum": [
+            "terraform",
+            "cloudformation",
+            "kubernetes",
+            "aws-policy"
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "locator",
+              "sha256",
+              "evidence_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "locator": {
+                "enum": [
+                  "input:current",
+                  "input:before",
+                  "input:after"
+                ]
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "evidence_id": {
+                "$ref": "#/$defs/evidenceId"
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tools": {
+          "type": "object",
+          "required": [
+            "python"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "python": {
+              "type": "string"
+            }
+          }
+        },
+        "status": {
+          "const": "completed"
+        },
+        "coverage_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        }
+      }
+    },
+    "iam": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/iamEdge"
+          }
+        }
+      }
+    },
+    "posture": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        }
+      }
+    },
+    "diff": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "compared",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "compared": {
+          "type": "boolean"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/change"
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        }
+      }
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "explicit_at_rest_encryption": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "unrestricted_ingress": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "unrestricted_admin_ingress": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "iam_statements_read": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "trail_logging": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "anonymous_blob_access_configurable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "storage_public_network": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "gcs_uniform_bucket_access": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "network_policy_applies_ingress": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "network_policy_applies_egress": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "storage_acl": {
+          "enum": [
+            "public",
+            "authenticated",
+            "restricted",
+            null
+          ]
+        },
+        "s3_public_access_block": {
+          "enum": [
+            "enabled",
+            "incomplete",
+            null
+          ]
+        },
+        "gcs_public_access_prevention": {
+          "enum": [
+            "enforced",
+            "inherited",
+            null
+          ]
+        },
+        "pod_security_enforce": {
+          "enum": [
+            "privileged",
+            "baseline",
+            "restricted",
+            null
+          ]
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "required": [
+        "resource_id",
+        "resource_type",
+        "conditional",
+        "controls",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "$ref": "#/$defs/resourceId"
+        },
+        "resource_type": {
+          "type": "string"
+        },
+        "conditional": {
+          "type": "boolean"
+        },
+        "controls": {
+          "$ref": "#/$defs/controls"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "resourceProjection": {
+      "type": "object",
+      "required": [
+        "resource_type",
+        "conditional",
+        "controls",
+        "iam_statement_ids",
+        "finding_rules"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resource_type": {
+          "type": "string"
+        },
+        "conditional": {
+          "type": "boolean"
+        },
+        "controls": {
+          "$ref": "#/$defs/controls"
+        },
+        "iam_statement_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "finding_rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9-]+$"
+          }
+        }
+      }
+    },
+    "iamEdge": {
+      "type": "object",
+      "required": [
+        "edge_id",
+        "resource_id",
+        "ordinal",
+        "effect",
+        "principal_scope",
+        "action_scope",
+        "resource_scope",
+        "condition",
+        "principal_id",
+        "action_id",
+        "resource_scope_id",
+        "condition_id",
+        "shadowed_by_explicit_deny",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "edge_id": {
+          "type": "string",
+          "pattern": "^IAM-[a-f0-9]{64}$"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/resourceId"
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "effect": {
+          "enum": [
+            "allow",
+            "deny",
+            "binding",
+            "unknown"
+          ]
+        },
+        "principal_scope": {
+          "enum": [
+            "implicit",
+            "public",
+            "authenticated",
+            "named",
+            "excluded",
+            "unknown"
+          ]
+        },
+        "action_scope": {
+          "enum": [
+            "wildcard",
+            "explicit",
+            "excluded",
+            "unknown"
+          ]
+        },
+        "resource_scope": {
+          "enum": [
+            "wildcard",
+            "explicit",
+            "excluded",
+            "unknown"
+          ]
+        },
+        "condition": {
+          "enum": [
+            "unconditional",
+            "conditional",
+            "unknown"
+          ]
+        },
+        "principal_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "action_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resource_scope_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "condition_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shadowed_by_explicit_deny": {
+          "enum": [
+            true,
+            null
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": [
+        "finding_id",
+        "resource_id",
+        "rule",
+        "severity",
+        "summary",
+        "follow_up",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "finding_id": {
+          "$ref": "#/$defs/findingId"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/resourceId"
+        },
+        "rule": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]+$"
+        },
+        "severity": {
+          "enum": [
+            "high",
+            "medium",
+            "info"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "follow_up": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": [
+        "resource_id",
+        "status",
+        "before",
+        "after",
+        "added_finding_rules",
+        "removed_finding_rules",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "$ref": "#/$defs/resourceId"
+        },
+        "status": {
+          "enum": [
+            "added",
+            "removed",
+            "changed"
+          ]
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/resourceProjection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/resourceProjection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "added_finding_rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9-]+$"
+          }
+        },
+        "removed_finding_rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9-]+$"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "claim_id",
+        "claim_type",
+        "verdict",
+        "finding_id",
+        "evidence_ids",
+        "confidence_rationale",
+        "reviewer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "pattern": "^C-[a-f0-9]{64}$"
+        },
+        "claim_type": {
+          "const": "configuration_observation"
+        },
+        "verdict": {
+          "enum": [
+            "observed",
+            "unknown"
+          ]
+        },
+        "finding_id": {
+          "$ref": "#/$defs/findingId"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "confidence_rationale": {
+          "type": "string"
+        },
+        "reviewer": {
+          "const": "flint-cloud-security"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "evidence_id",
+        "kind",
+        "source_locator",
+        "location",
+        "sha256",
+        "observation",
+        "retrieved_at",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "evidence_id": {
+          "$ref": "#/$defs/evidenceId"
+        },
+        "kind": {
+          "enum": [
+            "artifact",
+            "declaration"
+          ]
+        },
+        "source_locator": {
+          "enum": [
+            "input:current",
+            "input:before",
+            "input:after"
+          ]
+        },
+        "location": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    }
+  }
+}
