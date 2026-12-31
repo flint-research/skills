@@ -5,6 +5,13 @@
   },
   "plugins": [
     {
+      "name": "flint-audit",
+      "source": "./auditing/flint-audit",
+      "description": "Unified security audit that selects and coordinates bundled specialists for smart contracts, APIs, cloud, privacy, cryptography, formal models and architecture.",
+      "category": "security",
+      "homepage": "https://flintresear.ch/"
+    },
+    {
       "name": "swarmsec-audit",
       "source": "./auditing/evm-audit",
       "description": "Defensive review for scoped Solidity and EVM projects, with evidence validation and offline reporting.",
