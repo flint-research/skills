@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "operations": [
+    {
+      "method": "GET", "route": "/health", "access": "public", "object_scope": "not-applicable",
+      "property_controls_required": false, "outbound_requests": false, "source": null,
+      "controls": {"authentication": null, "function_authorization": null, "object_authorization": null,
+        "property_authorization": null, "input_validation": true, "resource_limits": true,
+        "safe_errors": true, "outbound_destination_control": null}
+    },
+    {
+      "method": "GET", "route": "/tasks/{task_id}", "access": "authenticated", "object_scope": "tenant",
+      "property_controls_required": true, "outbound_requests": false, "source": null,
+      "controls": {"authentication": true, "function_authorization": null, "object_authorization": true,
+        "property_authorization": true, "input_validation": true, "resource_limits": true,
+        "safe_errors": true, "outbound_destination_control": null}
+    },
+    {
+      "method": "PATCH", "route": "/tasks/{task_id}", "access": "privileged", "object_scope": "tenant",
+      "property_controls_required": true, "outbound_requests": false, "source": null,
+      "controls": {"authentication": true, "function_authorization": null, "object_authorization": true,
+        "property_authorization": true, "input_validation": null, "resource_limits": null,
+        "safe_errors": true, "outbound_destination_control": null}
+    }
+  ]
+}
