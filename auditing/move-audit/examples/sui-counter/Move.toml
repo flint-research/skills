@@ -1,6 +1,0 @@
-[package]
-name = "SuiCounterExample"
-edition = "2024"
-
-[addresses]
-counter_demo = "0x42"
